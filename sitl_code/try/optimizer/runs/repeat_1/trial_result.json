@@ -1,0 +1,89 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/repeat_1",
+  "status": "INVALID_SIM",
+  "reasons": [
+    "spawn check did not pass"
+  ],
+  "warnings": [],
+  "n": 5,
+  "enemy_spawn": [
+    100.0,
+    100.0
+  ],
+  "seed": null,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.999254306473794,
+  "spawn_check_ok": false,
+  "loop_ms": {
+    "mean": 3.2,
+    "p95": 5.19,
+    "max": 6.62
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 14.0,
+    "first_engage": 31.2,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 6,
+    "disengagements": 5,
+    "wp_advances": 5
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "engage_geometry": {
+    "range_m": 85.3,
+    "bearing_from_swarm_deg": 67.8,
+    "enemy_speed": 3.0,
+    "enemy_heading_deg": 235.5,
+    "aspect_deg": 12.3
+  }
+}

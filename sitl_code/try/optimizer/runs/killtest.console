@@ -1,0 +1,41 @@
+[isolated stack 3] netns/mountns/pidns up | ROS_DOMAIN_ID=13 GZ_PARTITION=stack3
+==============================================================
+ trial      : killtest
+ drones     : 5 swarm + 1 enemy (px4_5) = 6 vehicles
+ duration   : 60s
+ world      : default (headless, server-only)
+ ROS domain : 13   gz partition: stack3
+ config     : built-in defaults
+ enemy seed : unseeded
+ logs       : /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/killtest
+==============================================================
+
+[1/4] micro-XRCE-DDS agent
+  started xrce-agent             pid=93      log=xrce_agent.log
+
+[2/4] PX4 SITL x 6 (+ headless gazebo)
+  started px4_0                  pid=102     log=px4_0.log
+  ready   gazebo world           (2s)
+  started px4_1                  pid=488     log=px4_1.log
+  started px4_2                  pid=764     log=px4_2.log
+  started px4_3                  pid=966     log=px4_3.log
+  started px4_4                  pid=1207    log=px4_4.log
+  started px4_5(enemy)           pid=1652    log=px4_5.log
+
+  configuring vehicles for headless arming (NAV_DLL_ACT=0)
+    px4_0 NAV_DLL_ACT=0
+    px4_1 NAV_DLL_ACT=0
+    px4_2 NAV_DLL_ACT=0
+    px4_3 NAV_DLL_ACT=0
+    px4_4 NAV_DLL_ACT=0
+    px4_5 NAV_DLL_ACT=0
+  ready   px4_0 telemetry        (0s)
+  ready   px4_5 telemetry        (8s)
+
+[3/4] verifying telemetry actually flows
+  ready   px4_0 publishing real samples
+
+  verifying spawn poses against the nodes' table
+    spawn check ok: Gazebo agrees with the nodes' spawn table
+
+  settling for 8s before starting control nodes

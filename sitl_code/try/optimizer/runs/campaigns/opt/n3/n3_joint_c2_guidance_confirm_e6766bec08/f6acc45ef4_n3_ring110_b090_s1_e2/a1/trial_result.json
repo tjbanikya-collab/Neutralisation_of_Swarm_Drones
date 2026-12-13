@@ -1,0 +1,92 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n3/n3_joint_c2_guidance_confirm_e6766bec08/f6acc45ef4_n3_ring110_b090_s1_e2/a1",
+  "status": "INVALID_SIM",
+  "reasons": [
+    "F-18: px4_1 armed but never left the ground (start-up fault, not parameter-dependent)",
+    "swarm never fully airborne",
+    "px4_1 never left the ground (ground truth max -0.01 m, armed=True)"
+  ],
+  "warnings": [],
+  "n": 3,
+  "enemy_spawn": [
+    109.0,
+    -0.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9994425609116515,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 1.68,
+    "p95": 2.68,
+    "max": 2.89
+  },
+  "guard_hits": 12,
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": null,
+    "enemy_airborne": 13.99,
+    "first_engage": 24.8,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 2,
+    "disengagements": 1,
+    "wp_advances": 0
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 81.7,
+    "bearing_from_swarm_deg": 96.2,
+    "enemy_speed": 2.99,
+    "enemy_heading_deg": 249.8,
+    "aspect_deg": 26.4
+  },
+  "role_churn": {
+    "changes": 0,
+    "snapshots": 35,
+    "per_drone_per_min": 0.0
+  },
+  "f18_grounded": [
+    "px4_1"
+  ],
+  "metrics": {
+    "error": "swarm never fully airborne",
+    "source": "groundtruth",
+    "config_source": "config_full.json"
+  }
+}

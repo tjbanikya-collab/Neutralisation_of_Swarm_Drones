@@ -1,0 +1,29 @@
+{
+  "n": 5,
+  "duration": 90,
+  "stop_on_kill": 5,
+  "scenario": "ring110_b135",
+  "seed": 1,
+  "params": {},
+  "enemy_spawn": [
+    76.78,
+    -78.28
+  ],
+  "id": "n5_b135_block",
+  "attempt": 1,
+  "slot": 1,
+  "cmd": [
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/run_isolated.sh",
+    "1",
+    "-c",
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/rework_check/n5_b135_block/a1/swarm_config.yaml",
+    "-o",
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/rework_check/n5_b135_block/a1",
+    "-d",
+    "90",
+    "--seed",
+    "1",
+    "--stop-on-kill",
+    "5"
+  ]
+}

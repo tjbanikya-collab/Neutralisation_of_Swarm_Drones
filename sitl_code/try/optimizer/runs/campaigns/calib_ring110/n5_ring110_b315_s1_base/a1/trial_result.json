@@ -1,0 +1,105 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/calib_ring110/n5_ring110_b315_s1_base/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "COLLISION: px4_0-px4_3 0.27 m apart at t=19.5 s"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    -78.78,
+    77.28
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 1,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 1.000649421474537,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.73,
+    "p95": 5.48,
+    "max": 6.62
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.98,
+    "first_engage": 23.2,
+    "kill": 29.4,
+    "engage_to_kill_s": 6.2,
+    "engagements": 1,
+    "disengagements": 0,
+    "wp_advances": 3
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "engage_geometry": {
+    "range_m": 83.7,
+    "bearing_from_swarm_deg": 340.1,
+    "enemy_speed": 3.06,
+    "enemy_heading_deg": 154.4,
+    "aspect_deg": 5.7
+  },
+  "min_separation": {
+    "m": 0.27,
+    "pair": [
+      "px4_0",
+      "px4_3"
+    ],
+    "t_s": 19.5,
+    "rho_safe": 3.0
+  },
+  "kill_check": {
+    "closest": "px4_4",
+    "dist_2d": 0.91,
+    "dist_3d": 0.92,
+    "geometry_verified": true,
+    "genuine": true
+  }
+}

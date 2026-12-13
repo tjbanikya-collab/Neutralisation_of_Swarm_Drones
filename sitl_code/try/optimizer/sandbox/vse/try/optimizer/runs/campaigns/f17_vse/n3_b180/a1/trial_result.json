@@ -1,0 +1,98 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/sandbox/vse/try/optimizer/runs/campaigns/f17_vse/n3_b180/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "near miss (ground truth): px4_0-px4_1 0.54 m apart at t=58.5 s"
+  ],
+  "n": 3,
+  "enemy_spawn": [
+    -1.0,
+    -110.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9996561182953064,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 1.85,
+    "p95": 2.87,
+    "max": 3.53
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.82,
+    "first_engage": 32.9,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 6,
+    "disengagements": 5,
+    "wp_advances": 5
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 85.4,
+    "bearing_from_swarm_deg": 236.3,
+    "enemy_speed": 2.95,
+    "enemy_heading_deg": 344.8,
+    "aspect_deg": 71.5
+  },
+  "role_churn": {
+    "changes": 6,
+    "snapshots": 40,
+    "per_drone_per_min": 2.31
+  },
+  "contacts": [],
+  "avoidance": {
+    "time_frac": 0.0208,
+    "effort_mean": 0.0032,
+    "effort_p95": 0.0,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 0.54,
+    "pair": [
+      "px4_0",
+      "px4_1"
+    ],
+    "t_s": 58.5,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  }
+}

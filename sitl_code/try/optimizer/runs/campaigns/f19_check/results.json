@@ -1,0 +1,88 @@
+[
+  {
+    "id": "n5_b090",
+    "attempt": 1,
+    "slot": 1,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 151.3,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/f19_check/n5_b090/a1",
+    "trial": {
+      "n": 5,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b090",
+      "seed": 1,
+      "params": {},
+      "enemy_spawn": [
+        109.0,
+        -0.5
+      ],
+      "id": "n5_b090"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_0-px4_3 1.20 m (rho_safe 3.0 m)",
+        "1 overrun(s) before airborne"
+      ],
+      "kill_s": null,
+      "first_engage_s": 22.7,
+      "engage_to_kill_s": null,
+      "engagements": 7,
+      "disengagements": 6,
+      "engage_geometry": {
+        "range_m": 85.0,
+        "bearing_from_swarm_deg": 120.0,
+        "enemy_speed": 3.04,
+        "enemy_heading_deg": 276.2,
+        "aspect_deg": 23.8
+      },
+      "kill_check": null,
+      "loop_ms": {
+        "mean": 3.74,
+        "p95": 5.78,
+        "max": 6.82
+      },
+      "rtf_min": 0.9993247063296977,
+      "min_separation": {
+        "m": 1.2,
+        "pair": [
+          "px4_0",
+          "px4_3"
+        ],
+        "t_s": 27.1,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.1037,
+        "effort_mean": 0.014,
+        "effort_p95": 0.133,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 14,
+        "snapshots": 49,
+        "per_drone_per_min": 2.55
+      },
+      "guard_hits": 87,
+      "phase3": {
+        "centroid_offset": 0.992,
+        "enclosed_frac": 0.0,
+        "crossing_offset": 0.97,
+        "flaps": 1,
+        "fast_reengagements": 6,
+        "exit_causes": {
+          "risk_trail": 1,
+          "futility": 5
+        },
+        "abort_time_lost_s": 9.118,
+        "form_err_m": 0.077
+      }
+    }
+  }
+]

@@ -1,0 +1,25 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.42; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#8a8984", fillcolor="#f4f3ef", penwidth=1.1, margin="0.18,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+  subgraph cluster_opt { label="Layer 3 — search  (optimize.py)"; fontname="Helvetica-Bold"; fontsize=11; color="#2a78d6"; style="rounded"; fontcolor="#2a78d6";
+    ss [label="search_space.yaml\n5 blocks of tunables"]; ev [label="optimize.yaml\n8-trial evaluation set"];
+    tpe [label="Optuna TPE study per block\n(SQLite, constant liar)", fillcolor="#dbe8f8"];
+    st [label="state.json\nincumbent · step · history"];
+  }
+  subgraph cluster_camp { label="Layer 2 — campaign  (campaign.py)"; fontname="Helvetica-Bold"; fontsize=11; color="#eb6834"; style="rounded"; fontcolor="#c4501f";
+    cp [label="batch: 2 candidates θ × 8 scenarios = 16 trials\nqueue → 4 isolated stacks\nvalidate · stagger 20 s · retry sim faults · manifest.jsonl", fillcolor="#fbe3d9"];
+  }
+  subgraph cluster_trial { label="Layer 1 — one real trial  (run_isolated.sh → run_trial.sh)"; fontname="Helvetica-Bold"; fontsize=11; color="#1baf7a"; style="rounded"; fontcolor="#12805a";
+    sim [label="Gazebo Harmonic + (N+1) × PX4 v1.17 SITL\n+ XRCE agent", fillcolor="#d8f1e7"];
+    sw [label="code_swarm_go2.py\n(swarm node, params θ)", fillcolor="#d8f1e7"];
+    en [label="code_enemy_go{X}.py\n(1 enemy)", fillcolor="#d8f1e7"];
+    rec [label="recorders\ntelemetry · setpoints · Gazebo ground truth"];
+  }
+  subgraph cluster_score { label="scoring (offline, from files)"; fontname="Helvetica-Bold"; fontsize=11; color="#8a8984"; style="rounded,dashed";
+    ts [label="trial_summary.py + metrics.py\nverdict + SPEC §5 metrics"]; co [label="cost.py + cost_weights.yaml\nscalar cost + Pareto vector"];
+  }
+  ss -> tpe; ev -> tpe; tpe -> cp;
+  cp -> sim [label=" 1 trial per stack"]; sim -> sw [dir=both]; sim -> en [dir=both]; sim -> rec;
+  rec -> ts; ts -> co; co -> tpe [label="  mean cost per θ", constraint=false]; tpe -> st;
+}

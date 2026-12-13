@@ -1,0 +1,71 @@
+{
+ "n": 5,
+ "mode": "joint_smoke",
+ "incumbent": {
+  "rho_disengage": 63.99384540289793,
+  "risk_trail_enter": 0.9206164408790256,
+  "futility_exit": 0.9734363277746769,
+  "cutoff_radius_scale": 0.15,
+  "formation_k": 1.0,
+  "risk_trail_exit": 1.0,
+  "block_ready_tol": 5.0,
+  "block_max_wait_s": 10.0,
+  "rho_engage": 58.740439790453905,
+  "alpha_wing_deg": 30.0,
+  "block_standoff": 20.0,
+  "dp_range_exit": 20.0,
+  "omega_max_deg": 42.0502319045504,
+  "futility_enter": 0.7060368421798411,
+  "formation_margin": 1.05,
+  "reduced_team_risk": 0.5,
+  "k_yaw": 1.301667528370766,
+  "futility_window_s": 3.94394924547204,
+  "block_brake_accel": 3.0,
+  "futility_closing_ref": 2.1242124987230824,
+  "formation_speed_frac": 0.8,
+  "dp_range_enter": 30.0,
+  "staging_speed_frac": 0.6,
+  "alpha_faker_deg": 65.0,
+  "block_close_speed": 6.0
+ },
+ "incumbent_cost": 0.5443737702004796,
+ "step": 2,
+ "history": [
+  {
+   "step": 0,
+   "cycle": 1,
+   "block": "yaw",
+   "best_cost": 0.4063976596300763,
+   "incumbent_cost_measured": 0.4078134799876726,
+   "adopted": true,
+   "kill_rate": 0.5,
+   "fail_rate": 0.0
+  },
+  {
+   "step": 1,
+   "cycle": 1,
+   "block": "hysteresis",
+   "best_cost": 0.5443737702004796,
+   "incumbent_cost_measured": 0.5736203949209915,
+   "adopted": true,
+   "kill_rate": 0.5,
+   "fail_rate": 0.125
+  }
+ ],
+ "block_winners": {
+  "yaw": {
+   "k_yaw": 1.301667528370766,
+   "omega_max_deg": 42.0502319045504
+  },
+  "hysteresis": {
+   "rho_engage": 58.740439790453905,
+   "rho_disengage": 63.99384540289793,
+   "risk_trail_enter": 0.9206164408790256,
+   "risk_trail_exit": 1.0,
+   "futility_enter": 0.7060368421798411,
+   "futility_exit": 0.9734363277746769,
+   "futility_window_s": 3.94394924547204,
+   "futility_closing_ref": 2.1242124987230824
+  }
+ }
+}

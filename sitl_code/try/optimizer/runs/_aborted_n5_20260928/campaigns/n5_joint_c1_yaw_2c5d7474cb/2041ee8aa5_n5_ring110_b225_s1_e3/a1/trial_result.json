@@ -1,0 +1,94 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n5/n5_joint_c1_yaw_2c5d7474cb/2041ee8aa5_n5_ring110_b225_s1_e3/a1",
+  "status": "FLIGHT_FAIL",
+  "reasons": [
+    "swarm never fully airborne",
+    "px4_0 never left the ground (ground truth max 0.17 m, armed=True)",
+    "px4_1 never left the ground (ground truth max 0.17 m, armed=True)",
+    "px4_2 never left the ground (ground truth max 0.17 m, armed=True)",
+    "px4_3 never left the ground (ground truth max 0.17 m, armed=True)",
+    "px4_4 never left the ground (ground truth max 0.17 m, armed=True)"
+  ],
+  "warnings": [],
+  "n": 5,
+  "enemy_spawn": [
+    -78.78,
+    -78.28
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": null,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 1.7,
+    "p95": 4.12,
+    "max": 4.47
+  },
+  "guard_hits": 0,
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": null,
+    "enemy_airborne": null,
+    "first_engage": null,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 0,
+    "disengagements": 0,
+    "wp_advances": 0
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "metrics": {
+    "error": "swarm never fully airborne",
+    "source": "groundtruth",
+    "config_source": "config_full.json"
+  }
+}

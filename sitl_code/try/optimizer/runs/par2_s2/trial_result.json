@@ -1,0 +1,88 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/par2_s2",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "1 overrun(s) before airborne"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    100.0,
+    100.0
+  ],
+  "seed": null,
+  "diagnostic_only": true,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9998690171587522,
+  "spawn_check_ok": false,
+  "loop_ms": {
+    "mean": 2.56,
+    "p95": 4.64,
+    "max": 5.99
+  },
+  "node_errors": 0,
+  "events": {
+    "swarm_airborne": 14.3,
+    "enemy_airborne": 13.99,
+    "first_engage": 31.2,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 6,
+    "disengagements": 5,
+    "wp_advances": 5
+  },
+  "overruns": {
+    "total": 1,
+    "after_airborne": 0
+  },
+  "engage_geometry": {
+    "range_m": 84.8,
+    "bearing_from_swarm_deg": 64.4,
+    "enemy_speed": 3.0,
+    "enemy_heading_deg": 231.2,
+    "aspect_deg": 13.2
+  }
+}

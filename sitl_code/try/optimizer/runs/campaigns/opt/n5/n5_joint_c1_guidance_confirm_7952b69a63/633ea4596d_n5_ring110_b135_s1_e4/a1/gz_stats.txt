@@ -1,0 +1,5 @@
+sim_time { sec: 53 nsec: 604000000 } real_time { sec: 57 nsec: 262978153 } iterations: 13401 real_time_factor: 0.99970983422061743 step_size { nsec: 4000000 } 
+sim_time { sec: 68 nsec: 728000000 } real_time { sec: 72 nsec: 386979568 } iterations: 17182 real_time_factor: 1.0003313597629215 step_size { nsec: 4000000 } 
+sim_time { sec: 83 nsec: 856000000 } real_time { sec: 87 nsec: 514982025 } iterations: 20964 real_time_factor: 0.99918965718802055 step_size { nsec: 4000000 } 
+sim_time { sec: 99 nsec: 64000000 } real_time { sec: 102 nsec: 727094306 } iterations: 24766 real_time_factor: 0.99988626293759086 step_size { nsec: 4000000 } 
+sim_time { sec: 114 nsec: 180000000 } real_time { sec: 117 nsec: 843099460 } iterations: 28545 real_time_factor: 0.99856605913907626 step_size { nsec: 4000000 } 

@@ -1,0 +1,101 @@
+[isolated stack 1] netns/mountns/pidns up | ROS_DOMAIN_ID=11 GZ_PARTITION=stack1
+==============================================================
+ trial      : gt_test
+ drones     : 5 swarm + 1 enemy (px4_5) = 6 vehicles
+ duration   : 45s
+ world      : default (headless, server-only)
+ ROS domain : 11   gz partition: stack1
+ config     : built-in defaults
+ enemy seed : 1
+ logs       : /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/gt_test
+==============================================================
+
+[1/4] micro-XRCE-DDS agent
+  started xrce-agent             pid=93      log=xrce_agent.log
+
+[2/4] PX4 SITL x 6 (+ headless gazebo)
+  started px4_0                  pid=102     log=px4_0.log
+  ready   gazebo world           (2s)
+  started px4_1                  pid=467     log=px4_1.log
+  started px4_2                  pid=764     log=px4_2.log
+  started px4_3                  pid=966     log=px4_3.log
+  started px4_4                  pid=1207    log=px4_4.log
+  started px4_5(enemy)           pid=1652    log=px4_5.log
+
+  configuring vehicles for headless arming (NAV_DLL_ACT=0)
+    px4_0 NAV_DLL_ACT=0
+    px4_1 NAV_DLL_ACT=0
+    px4_2 NAV_DLL_ACT=0
+    px4_3 NAV_DLL_ACT=0
+    px4_4 NAV_DLL_ACT=0
+    px4_5 NAV_DLL_ACT=0
+  ready   px4_0 telemetry        (0s)
+  ready   px4_5 telemetry        (8s)
+
+[3/4] verifying telemetry actually flows
+  ready   px4_0 publishing real samples
+
+  verifying spawn poses against the nodes' table
+    spawn check ok: Gazebo agrees with the nodes' spawn table
+
+  settling for 8s before starting control nodes
+
+[4/4] control nodes
+  started recorder               pid=3504    log=recorder.log
+  started groundtruth            pid=3506    log=groundtruth.log
+  started swarm-node             pid=3508    log=swarm_node.log
+  started enemy-node             pid=3510    log=enemy_node.log
+
+-- running for 45s --
+  5s / 45s  10s / 45s  15s / 45s  20s / 45s  25s / 45s  30s / 45s  35s / 45s  40s / 45s  45s / 45s
+
+-- teardown --
+  TERM cpu-sampler (pgid 3513)
+  TERM enemy-node (pgid 3510)
+  TERM swarm-node (pgid 3508)
+  TERM groundtruth (pgid 3506)
+  TERM recorder (pgid 3504)
+  TERM px4_5(enemy) (pgid 1652)
+  TERM px4_4 (pgid 1207)
+  TERM px4_3 (pgid 966)
+  TERM px4_2 (pgid 764)
+  TERM px4_1 (pgid 467)
+  TERM px4_0 (pgid 102)
+  TERM xrce-agent (pgid 93)
+  KILL cpu-sampler (group survived TERM for 8s)
+  KILL xrce-agent (group survived TERM for 8s)
+/home/tanjoy/Algorithm/sitl_code/try/optimizer/run_trial.sh: line 223:    93 Killed                  "$@" > "$log" 2>&1 < /dev/null
+/home/tanjoy/Algorithm/sitl_code/try/optimizer/run_trial.sh: line 223:  3513 Killed                  ( while true; do
+    date +%s; top -b -n1 -w 200 | sed -n '8,24p'; sleep 2;
+done ) > "$OUTDIR/cpu.log" 2>&1
+-- logs in /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/gt_test --
+
+=============================== SUMMARY ===============================
+-- swarm node --
+[INFO] [1789988205.796715832] [swarm_node]: Swarm node up | N=5 | config: built-in defaults
+[INFO] [1789988205.897874187] [swarm_node]: GPS-IMU init | swarm ENU centre (-1.0, -0.5) | starting at WP 4
+  WP advances     : 5
+  engagements     : 3
+  disengagements  : 2
+  neutralizations : 0
+  last timing     :
+     [INFO] [1789988246.000567364] [swarm_node]: [TIMING] N=5 loop ms mean=3.48 p95=5.43 max=6.23 budget=100 overruns=1 arm_cmds=50 rejected_samples=0
+  loop overruns   : 1   <-- REAL-TIME BUDGET MISSED
+  errors          : 0   (+1 expected shutdown exception)
+  stale-position  : 0
+-- vehicles --
+  px4_0    ok             accel_timeouts=0 gcs_fail=3
+  px4_1    ok             accel_timeouts=0 gcs_fail=2
+  px4_2    ok             accel_timeouts=0 gcs_fail=1
+  px4_3    ok             accel_timeouts=0 gcs_fail=0
+  px4_4    ok             accel_timeouts=0 gcs_fail=0
+  px4_5    ok             accel_timeouts=0 gcs_fail=0
+-- enemy node --
+[INFO] [1789988205.710920752] [enemy_node]: [Enemy] N=5 swarm drones, self=px4_5 | config: built-in defaults
+  [INFO] [1789988245.715650076] [enemy_node]: [Enemy] mode=FLEE | ENU pos=(68.9, 55.5) | target=(52.5, -4.6) | vel_enu=(4.83, 8.75) | swarm_c=(56.7, 33.4)
+=======================================================================
+-- verdict --
+  OK           kill=Nones engage=31.4s geom={'range_m': 85.2, 'bearing_from_swarm_deg': 66.6, 'enemy_speed': 3.01, 'enemy_heading_deg': 218.4, 'aspect_deg': 28.2} kill_check=None
+    ~ COLLISION: px4_1-px4_4 0.53 m apart at t=34.9 s
+    ~ 1 overrun(s) before airborne
+full logs: /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/gt_test

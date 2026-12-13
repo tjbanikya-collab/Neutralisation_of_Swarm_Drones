@@ -1,0 +1,101 @@
+# Output of: python3 find_scenarios.py --timeline   (every trial flown with these exact values)
+
+N=4: 32 trials flown with exactly these values
+
+enemy scenario      seed status       kill eng ret minsep  spawn
+go1   ring110_b045  2    OK             35   1   0   2.76  [76.78, 77.28]
+      engage 19, KILL 35
+      [validation_opt/v_n4_final_b045_e1/a1]
+go1   ring110_b135  2    OK             48   2   1    2.5  [76.78, -78.28]
+      engage 27, return 41 (risk_trail), engage 42, KILL 48
+      [validation_opt/v_n4_final_b135_e1/a1]
+go1   ring110_b225  2    OK             44   1   0   4.72  [-78.78, -78.28]
+      engage 36, KILL 44
+      [validation_opt/v_n4_final_b225_e1/a1]
+go1   ring110_b315  2    OK             46   1   0   1.19  [-78.78, 77.28]
+      engage 38, KILL 46
+      [validation_opt/v_n4_final_b315_e1/a1]
+go2   ring110_b000  1    OK              -   2   1   1.97  [-1.0, 109.5]
+      engage 18, return 46 (risk_trail), engage 81
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b000_s1_e2/a1]
+go2   ring110_b000  1    OK              -   2   1   1.91  [-1.0, 109.5]
+      engage 18, return 49 (risk_trail), engage 83
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b000_s1_e2/a1]
+go2   ring110_b045  2    OK              -   2   1   2.38  [76.78, 77.28]
+      engage 19, return 47 (risk_trail), engage 83
+      [validation_opt/v_n4_final_b045_e2/a1]
+go2   ring110_b090  1    OK             36   1   1   0.99  [109.0, -0.5]
+      engage 23, return 35 (risk_trail), KILL 36
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b090_s1_e2/a1]
+go2   ring110_b090  1    OK             36   2   1   1.04  [109.0, -0.5]
+      engage 23, return 35 (risk_trail), engage 36, KILL 36
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b090_s1_e2/a1]
+go2   ring110_b135  2    OK             41   2   1   2.93  [76.78, -78.28]
+      engage 27, return 39 (risk_trail), engage 40, KILL 41
+      [validation_opt/v_n4_final_b135_e2/a1]
+go2   ring110_b180  1    OK             42   1   0   2.14  [-1.0, -110.5]
+      engage 32, KILL 42
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b180_s1_e2/a1]
+go2   ring110_b180  1    OK             48   1   0   2.15  [-1.0, -110.5]
+      engage 32, KILL 48
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b180_s1_e2/a1]
+go2   ring110_b225  2    OK              -   2   2   3.65  [-78.78, -78.28]
+      engage 36, return 48 (risk_trail), engage 49, return 59 (risk_trail)
+      [validation_opt/v_n4_final_b225_e2/a1]
+go2   ring110_b270  1    OK             47   1   0   5.25  [-111.0, -0.5]
+      engage 36, KILL 47
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b270_s1_e2/a1]
+go2   ring110_b270  1    OK             47   1   0    5.3  [-111.0, -0.5]
+      engage 36, KILL 47
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b270_s1_e2/a1]
+go2   ring110_b315  2    OK             46   1   0   1.39  [-78.78, 77.28]
+      engage 38, KILL 46
+      [validation_opt/v_n4_final_b315_e2/a1]
+go3   ring110_b000  2    OK              -   2   2   2.65  [-1.0, 109.5]
+      engage 18, return 51 (risk_trail), engage 52, return 54 (futility)
+      [validation_opt/v_n4_final_b000_e3/a1]
+go3   ring110_b045  1    OK             38   1   0   2.13  [76.78, 77.28]
+      engage 19, KILL 38
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b045_s1_e3/a1]
+go3   ring110_b045  1    OK             38   1   0   3.23  [76.78, 77.28]
+      engage 19, KILL 38
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b045_s1_e3/a1]
+go3   ring110_b090  2    OK              -   2   2   1.04  [109.0, -0.5]
+      engage 23, return 40 (risk_trail), engage 41, return 52 (risk_trail)
+      [validation_opt/v_n4_final_b090_e3/a1]
+go3   ring110_b180  2    OK              -   5   4    2.6  [-1.0, -110.5]
+      engage 33, return 45 (risk_trail), engage 46, return 56 (risk_trail), engage 57, return 59 (futility), engage 60, return 61 (futility), engage 89
+      [validation_opt/v_n4_final_b180_e3/a1]
+go3   ring110_b225  1    OK             47   1   0   1.21  [-78.78, -78.28]
+      engage 34, KILL 47
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b225_s1_e3/a1]
+go3   ring110_b225  1    OK              -   2   2   1.53  [-78.78, -78.28]
+      engage 34, return 52 (risk_trail), engage 53, return 54 (futility)
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b225_s1_e3/a1]
+go3   ring110_b270  2    OK             50   1   0   5.14  [-111.0, -0.5]
+      engage 36, KILL 50
+      [validation_opt/v_n4_final_b270_e3/a1]
+go4   ring110_b000  2    OK             40   1   0   3.27  [-1.0, 109.5]
+      engage 18, KILL 40
+      [validation_opt/v_n4_final_b000_e4/a1]
+go4   ring110_b090  2    OK             47   2   1   1.37  [109.0, -0.5]
+      engage 23, return 42 (risk_trail), engage 43, KILL 47
+      [validation_opt/v_n4_final_b090_e4/a1]
+go4   ring110_b135  1    OK             53   2   1   2.45  [76.78, -78.28]
+      engage 27, return 38 (risk_trail), engage 39, KILL 53
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b135_s1_e4/a1]
+go4   ring110_b135  1    OK             53   2   1   5.14  [76.78, -78.28]
+      engage 27, return 38 (risk_trail), engage 39, KILL 53
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b135_s1_e4/a1]
+go4   ring110_b180  2    OK              -   3   3   2.28  [-1.0, -110.5]
+      engage 33, return 44 (risk_trail), engage 45, return 64 (risk_trail), engage 65, return 76 (risk_trail)
+      [validation_opt/v_n4_final_b180_e4/a1]
+go4   ring110_b270  2    OK             47   1   0   4.64  [-111.0, -0.5]
+      engage 36, KILL 47
+      [validation_opt/v_n4_final_b270_e4/a1]
+go4   ring110_b315  1    OK             57   1   0   3.34  [-78.78, 77.28]
+      engage 37, KILL 57
+      [opt/n4/n4_joint_c2_switching_d8c838a94d/d93021cd4f_n4_ring110_b315_s1_e4/a1]
+go4   ring110_b315  1    OK             57   1   0   3.63  [-78.78, 77.28]
+      engage 37, KILL 57
+      [opt/n4/n4_joint_c2_switching_confirm_3aae4325fd/d93021cd4f_n4_ring110_b315_s1_e4/a1]

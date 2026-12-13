@@ -1,0 +1,98 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/calib_ring110/n5_ring110_b180_s1_base/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "COLLISION: px4_0-px4_3 0.15 m apart at t=19.7 s"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    -1.0,
+    -110.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9989241586811004,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 3.03,
+    "p95": 5.13,
+    "max": 6.46
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 14.3,
+    "first_engage": 18.4,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 8,
+    "disengagements": 7,
+    "wp_advances": 1
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "engage_geometry": {
+    "range_m": 82.3,
+    "bearing_from_swarm_deg": 175.1,
+    "enemy_speed": 3.11,
+    "enemy_heading_deg": 342.5,
+    "aspect_deg": 12.6
+  },
+  "min_separation": {
+    "m": 0.15,
+    "pair": [
+      "px4_0",
+      "px4_3"
+    ],
+    "t_s": 19.7,
+    "rho_safe": 3.0
+  }
+}

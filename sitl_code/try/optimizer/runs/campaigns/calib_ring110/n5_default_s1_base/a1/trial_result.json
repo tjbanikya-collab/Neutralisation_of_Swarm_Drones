@@ -1,0 +1,98 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/calib_ring110/n5_default_s1_base/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "COLLISION: px4_1-px4_3 0.13 m apart at t=36.0 s"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    100.0,
+    100.0
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9906661908166731,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 1.85,
+    "p95": 2.99,
+    "max": 3.63
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.9,
+    "first_engage": 31.2,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 8,
+    "disengagements": 8,
+    "wp_advances": 5
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "engage_geometry": {
+    "range_m": 85.1,
+    "bearing_from_swarm_deg": 66.5,
+    "enemy_speed": 3.02,
+    "enemy_heading_deg": 218.4,
+    "aspect_deg": 28.1
+  },
+  "min_separation": {
+    "m": 0.13,
+    "pair": [
+      "px4_1",
+      "px4_3"
+    ],
+    "t_s": 36.0,
+    "rho_safe": 3.0
+  }
+}

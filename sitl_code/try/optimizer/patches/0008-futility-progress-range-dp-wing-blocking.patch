@@ -1,0 +1,501 @@
+--- a/swarm_config.py	2026-09-24 18:48:03.543362685 +0530
++++ b/swarm_config.py	2026-09-24 18:58:07.829506775 +0530
+@@ -82,8 +82,21 @@
+     # (entry == exit) so this change is behaviour-neutral until tuned.
+     'risk_trail_enter':     0.85,
+     'risk_trail_exit':      0.85,
++    # CHANGE 2026-09-24 (approved by user, DECISIONS 2026-09-24): futility
++    # gets a real dead-band (exit 0.8 > enter 0.7; was 0.7/0.7, zero width)
++    # and its terms are now tunable -- see Neutralization_Behaviour.futility_cal.
++    #   futility_dist_scale: distance at which the range term saturates
++    #     (was a hardcoded 60 m, shorter than rho_engage = 80 m).
++    #   futility_window_s / futility_closing_ref: the progress term. Rate
++    #     at which the nearest drone's gap to the enemy shrank over the last
++    #     window_s seconds; closing at closing_ref m/s scores 0, a constant
++    #     gap 0.5, opening at closing_ref m/s scores 1. Replaces the enemy-
++    #     heading term, which assumed a particular enemy behaviour.
+     'futility_enter':       0.7,
+-    'futility_exit':        0.7,
++    'futility_exit':        0.8,
++    'futility_dist_scale':  100.0,
++    'futility_window_s':    2.0,
++    'futility_closing_ref': 2.0,
+ 
+     # block 3 -- guidance laws
+     'alpha_wing_deg':       30.0,
+@@ -91,8 +104,30 @@
+     'cutoff_radius_scale':  0.15,
+     'cutoff_radius_min':    4.0,
+     'cutoff_radius_max':    12.0,
+-    'dp_switch_enter':      0.5,    # risk_trail at which PP -> DP
+-    'dp_switch_exit':       0.5,    # risk_trail at which DP -> PP
++    # CHANGE 2026-09-24 (approved by user): the PP/DP switch now keys on
++    # RANGE -- nearest attacker to the enemy -- with a dead-band, instead of
++    # risk_trail >= 0.5 (distance travelled). The old dp_switch_enter/exit
++    # keys were never read (0.5 was hardcoded) and are removed.
++    #   gap > dp_range_enter -> DP (cut-off points ahead of the enemy)
++    #   gap < dp_range_exit  -> PP (cordon + direct pursuit to finish)
++    'dp_range_enter':       30.0,   # [m]
++    'dp_range_exit':        20.0,   # [m]
++    # Attacker count drops to 3 (rest support) at this risk_trail -- the
++    # route-exposure part of the old 0.5 switch, now its own key.
++    'reduced_team_risk':    0.5,
++    # CHANGE 2026-09-24 (approved by user): wing blocking. 'block' = main +
++    # wings take evenly spaced stations around the enemy (largest bearing
++    # gap minimised) at block_standoff, wings orbiting to theirs rather than
++    # cutting through; all close together once in place. Uses only what
++    # the swarm observes (enemy position/velocity) -- no model of how a
++    # particular enemy reacts. 'cordon' = previous behaviour.
++    'wing_mode':            'block',
++    'block_standoff':       20.0,   # [m] station radius around the enemy
++    'block_ready_tol':      5.0,    # [m] "at station" tolerance
++    'block_max_wait_s':     10.0,    # [s] close anyway after this long
++    'block_close_speed':    6.0,    # [m/s] close early if the enemy moves faster
++    'block_orbit_step_deg': 40.0,   # [deg] how far round the ring each aim point leads
++    'block_brake_accel':    3.0,    # [m/s^2] inward-speed cap: must stop AT the standoff
+ 
+     # blocks 4/5 -- formation & staging
+     'formation_d':          5.0,
+--- a/code_swarm_go2.py	2026-09-24 18:48:03.544362451 +0530
++++ b/code_swarm_go2.py	2026-09-24 18:58:07.829506775 +0530
+@@ -68,12 +68,29 @@
+     # boundary could abort an engagement it had just entered. Now
+     # two-sided, same Schmitt-trigger pattern as rho_engage/rho_disengage:
+     # ENTER needs the value below *_enter, EXIT needs it above *_exit.
+-    # Defaults keep enter == exit, so this is behaviour-neutral until the
+-    # optimizer separates them.
++    # CHANGE 2026-09-24 (approved by user): futility now has a real
++    # dead-band by default (enter 0.7 / exit 0.8) and a new progress-based
++    # definition -- see Neutralization_Behaviour.futility_cal. risk_trail
++    # still enter == exit (0.85).
+     risk_trail_enter = _CFG.risk_trail_enter
+     risk_trail_exit  = _CFG.risk_trail_exit
+     futility_enter   = _CFG.futility_enter
+     futility_exit    = _CFG.futility_exit
++    futility_dist_scale  = _CFG.futility_dist_scale
++    futility_window_s    = _CFG.futility_window_s
++    futility_closing_ref = _CFG.futility_closing_ref
++    # CHANGE 2026-09-24 (approved by user): range-based PP/DP dead-band,
++    # team-reduction threshold, wing blocking -- see swarm_config.
++    dp_range_enter       = _CFG.dp_range_enter
++    dp_range_exit        = _CFG.dp_range_exit
++    reduced_team_risk    = _CFG.reduced_team_risk
++    wing_mode            = _CFG.wing_mode
++    block_standoff       = _CFG.block_standoff
++    block_ready_tol      = _CFG.block_ready_tol
++    block_max_wait_s     = _CFG.block_max_wait_s
++    block_close_speed    = _CFG.block_close_speed
++    block_orbit_step_deg = _CFG.block_orbit_step_deg
++    block_brake_accel    = _CFG.block_brake_accel
+ 
+     # ── Flight-phase gate (F-7) ─────────────────────────────────────────
+     takeoff_alt          = _CFG.takeoff_alt
+@@ -445,8 +462,11 @@
+         # ── Risk trail, futility, and detection count ───────────────────────
+         risk_trail = Neutralization_Behaviour.swarm_form(
+             dpos_2d, self.current_wp_idx)
++        # CHANGE 2026-09-24 (approved by user): t and p passed so futility
++        # uses measured closing progress + the configured distance scale.
+         futility = Neutralization_Behaviour.futility_cal(
+-            dpos_2d, self.epos_2d, self.evel_2d)
++            dpos_2d, self.epos_2d, self.evel_2d,
++            t=self.counter * self.p.DT, p=self.p)
+ 
+         # ── Hysteretic detection counts ───────────────────────────────────────
+         # engage_count    : drones that see the enemy within rho_engage.
+@@ -604,6 +624,14 @@
+                         self.epos_2d, self.evel_2d,
+                         risk_trail, self.p, self.current_wp_idx, self.profiles,
+                         t=self.counter * self.p.DT)
++                # CHANGE 2026-09-24 (approved by user): log wing-blocking
++                # phase changes (position -> close, and why) for the metrics.
++                _bp = Neutralization_Behaviour.get_block_phase()
++                if _bp != getattr(self, '_last_block_phase', (None, None)):
++                    self._last_block_phase = _bp
++                    if _bp[0] is not None:
++                        self.get_logger().info(
++                            f'Block phase={_bp[0]} reason={_bp[1]}')
+         except Exception as exc:
+             self.get_logger().error(
+                 f'Mode-switch error: {exc} — falling back to patrol')
+--- a/Neutralization_Behaviour.py	2026-09-24 18:48:03.544362451 +0530
++++ b/Neutralization_Behaviour.py	2026-09-24 18:58:07.829506775 +0530
+@@ -14,6 +14,14 @@
+ _pre_attack_wp = None
+ _pre_attack_pos = None
+ 
++# CHANGE 2026-09-24 (approved by user): per-engagement state for the new
++# range-based PP/DP dead-band, the wing-blocking phase, and the futility
++# progress history. All cleared by reset_pre_attack() (disengage / kill).
++from collections import deque
++_move_law = None
++_block = {'phase': None, 't0': None, 'assign': None, 'reason': None}
++_gap_hist = deque()
++
+ # Capped closing speed (fraction of v_max) attackers use while the group
+ # hasn't yet formed up around its cordon slots -- see formation_readiness()
+ # for the theory behind the margin that gates when this stops applying.
+@@ -21,8 +29,16 @@
+ 
+ 
+ def reset_pre_attack():
+-    global _pre_attack_wp, _pre_attack_pos
++    global _pre_attack_wp, _pre_attack_pos, _move_law
+     _pre_attack_wp, _pre_attack_pos = None, None
++    _move_law = None
++    _block.update(phase=None, t0=None, assign=None, reason=None)
++    _gap_hist.clear()
++
++
++def get_block_phase():
++    """(phase, reason) of the wing-blocking stage, for the node's log."""
++    return _block['phase'], _block['reason']
+ 
+ 
+ def get_pre_attack_state():
+@@ -58,43 +74,85 @@
+     return (max_dist - 15.0) / 85.0
+ 
+ 
+-def futility_cal(dpos_2d, epos_2d, evel_2d, w1=0.5, w2=0.4, w3=0.0, dist_scale=60.0):
++def futility_cal(dpos_2d, epos_2d, evel_2d, w1=0.5, w2=0.4, w3=0.0, dist_scale=60.0,
++                 t=None, p=None):
+     """
+-    futility = w1 * distance_term + w2 * heading_term + w3 * elevation_term
+-
+-    - distance_term : how far the intruder already is from the swarm
+-      centroid, normalised against the sensor's practical range
+-      (dist_scale ~ rho_det_max order of magnitude).
+-    - heading_term  : how aligned the intruder's velocity is with the
+-      vector pointing AWAY from the swarm. Already fleeing outward scores
+-      near 1 (more futile to commit resources chasing it down); already
+-      closing in on the swarm scores near 0.
+-    - elevation_term: placeholder for a future 3D extension. w3=0 while the
+-      model stays 2D -- kept as an explicit term rather than omitted so the
+-      formula doesn't need restructuring when that changes.
++    futility = w1 * distance_term + w2 * progress_term + w3 * elevation_term
+ 
+-    futility > 0.7 -> prefer disengage/avoid over committing to neutralise.
++    - distance_term : how far the intruder is from the swarm centroid,
++      normalised by p.futility_dist_scale (default 100 m).
++    - progress_term : is the chase getting anywhere? Rate at which the
++      NEAREST drone's gap to the enemy shrank over the last
++      p.futility_window_s seconds. Closing at p.futility_closing_ref m/s
++      -> 0, constant gap -> 0.5, opening at that rate -> 1. 0.5 until a
++      full window of history exists.
++    - elevation_term: placeholder for a future 3D extension (w3 = 0).
++
++    futility > futility_exit -> disengage; entry needs < futility_enter.
++
++    CHANGE 2026-09-24 (approved by user, DECISIONS 2026-09-24): the second
++    term used to be a HEADING term -- how directly the enemy's velocity
++    pointed away from the swarm centroid. That encodes one enemy's
++    behaviour: the SITL enemy always flees straight away from the centroid,
++    so the term sat at ~1 and futility became a hidden ~36 m range trigger
++    (validation_v1: 235 aborts at median 35.6 m, a drone within 20 m of the
++    enemy in 185 of them). Measured progress makes no assumption about how
++    the enemy moves. dist_scale also 60 -> 100 m (was below rho_engage).
++    With t/p omitted (standalone callers) the old heading form is kept.
+     """
+     swarm_centroid = np.mean(dpos_2d, axis=1)
+     dist_vec = epos_2d - swarm_centroid
+     dist = np.linalg.norm(dist_vec)
++    if p is not None:
++        dist_scale = getattr(p, 'futility_dist_scale', dist_scale)
+     dist_term = min(dist / dist_scale, 1.0)
+ 
+-    speed = np.linalg.norm(evel_2d)
+-    if speed > 0.5 and dist > 1e-5:
+-        cos_theta = np.dot(evel_2d, dist_vec) / (speed * dist)
+-        heading_term = (cos_theta + 1.0) / 2.0
++    if t is None or p is None:
++        speed = np.linalg.norm(evel_2d)
++        if speed > 0.5 and dist > 1e-5:
++            cos_theta = np.dot(evel_2d, dist_vec) / (speed * dist)
++            second_term = (cos_theta + 1.0) / 2.0
++        else:
++            second_term = 0.5
+     else:
+-        heading_term = 0.5  # unknown / near-stationary -> neutral
++        window = getattr(p, 'futility_window_s', 2.0)
++        c_ref = max(getattr(p, 'futility_closing_ref', 2.0), 1e-3)
++        gap = float(np.min(np.linalg.norm(dpos_2d - epos_2d[:, None], axis=0)))
++        _gap_hist.append((t, gap))
++        while len(_gap_hist) > 1 and _gap_hist[1][0] <= t - window:
++            _gap_hist.popleft()
++        t_old, gap_old = _gap_hist[0]
++        if t - t_old >= 0.8 * window:
++            closing = (gap_old - gap) / (t - t_old)
++            second_term = float(np.clip(0.5 - closing / (2.0 * c_ref), 0.0, 1.0))
++        else:
++            second_term = 0.5
+ 
+     elevation_term = 0.0  # TBD if/when the model goes 3D
+ 
+-    return w1 * dist_term + w2 * heading_term + w3 * elevation_term
++    return w1 * dist_term + w2 * second_term + w3 * elevation_term
+ 
+ 
+-def decision_movement(risk_trail):
++def decision_movement(gap, p):
++    """PP/DP from RANGE with a dead-band.
+ 
+-    return 'DP' if risk_trail >= 0.5 else 'PP'
++    CHANGE 2026-09-24 (approved by user): was `'DP' if risk_trail >= 0.5`
++    -- distance TRAVELLED, so every long chase changed tactic half-way
++    regardless of where the enemy was, and the dp_switch_* config keys were
++    never read. Now: gap = nearest attacker to the enemy; DP (cut-off
++    points ahead of it) while far, PP (cordon + direct pursuit) once close.
++    Latched per engagement; reset_pre_attack() clears it.
++    """
++    global _move_law
++    enter = getattr(p, 'dp_range_enter', 30.0)
++    exit_ = getattr(p, 'dp_range_exit', 20.0)
++    if _move_law is None:
++        _move_law = 'DP' if gap > enter else 'PP'
++    elif _move_law == 'PP' and gap > enter:
++        _move_law = 'DP'
++    elif _move_law == 'DP' and gap < exit_:
++        _move_law = 'PP'
++    return _move_law
+ 
+ 
+ def formation_readiness(dpos_2d, atk_idx, cordon_points, margin=1.05):
+@@ -215,6 +273,161 @@
+     return {sup[r]: ring[c] for r, c in zip(r_ind, c_ind)}
+ 
+ 
++def _wrap(a):
++    return (a + np.pi) % (2.0 * np.pi) - np.pi
++
++
++def _unit(a):
++    return np.array([np.cos(a), np.sin(a)])
++
++
++def _block_guidance(dpos_2d, epos_2d, evel_2d, main_i, wings, p, t, fakers=()):
++    """CHANGE 2026-09-24 (approved by user): wings block the escape paths.
++
++    Before this, wing slots were +/-30 deg either side of the enemy's
++    VELOCITY at <= 12 m (cordon_formation / Deviated_Pursuit): with the
++    enemy moving away that puts every slot ahead of it, which a pursuer no
++    faster than the enemy cannot reach, and all attackers stayed on one
++    side -- validation_v1 never enclosed the enemy (attacker bearing gap
++    > 180 deg in every engagement).
++
++    Now main + wings take evenly spaced stations round the enemy's lead
++    point at p.block_standoff: main keeps its own bearing, the m-1 wings
++    take the others (m = 1 + wings: 1 wing -> opposite side, 2 wings ->
++    +/-120 deg), which minimises the largest bearing gap -- every escape
++    direction has an attacker near it. Wings ORBIT to their stations (aim
++    point stepped block_orbit_step_deg round the ring) instead of cutting
++    across the enemy; main holds at standoff. Once all are within
++    block_ready_tol -- or after block_max_wait_s, or if the enemy is
++    moving faster than block_close_speed -- all close together on an
++    intercept course (_intercept_cmd), latched until the engagement ends.
++
++    Deliberately enemy-agnostic (user, 2026-09-24: this enemy is one type
++    of many): only observed position and velocity are used, nothing about
++    how or when a particular enemy reacts. Standoff and timings are
++    search parameters, not values fitted to the SITL enemy.
++    """
++    from itertools import permutations
++    R = p.block_standoff
++    centre = cordon_formation.predicted_intercept_point(epos_2d, evel_2d)
++    rel_m = dpos_2d[:, main_i] - centre
++    beta = np.arctan2(rel_m[1], rel_m[0])
++    m = 1 + len(wings)
++    station_ang = [beta + 2.0 * np.pi * j / m for j in range(1, m)]
++
++    # Wing -> station: least total angular travel; keep the previous
++    # assignment unless the new one saves > 30 deg (no swapping on ties).
++    bear = {w: np.arctan2(*(dpos_2d[:, w] - centre)[::-1]) for w in wings}
++    def cost(perm):
++        return sum(abs(_wrap(station_ang[k] - bear[w])) for w, k in zip(wings, perm))
++    best = min(permutations(range(len(wings))), key=cost)
++    prev = _block['assign']
++    if prev is not None and set(prev) == set(wings):
++        prev_perm = tuple(prev[w] for w in wings)
++        if cost(prev_perm) <= cost(best) + np.deg2rad(30.0):
++            best = prev_perm
++    _block['assign'] = {w: k for w, k in zip(wings, best)}
++    target_ang = {w: station_ang[k] for w, k in _block['assign'].items()}
++    target_ang[main_i] = beta
++    stations = {i: centre + R * _unit(a) for i, a in target_ang.items()}
++
++    if _block['phase'] is None:
++        _block.update(phase='position', t0=t, reason=None)
++    if _block['phase'] == 'position':
++        members = [main_i] + list(wings)
++        if all(np.linalg.norm(dpos_2d[:, i] - stations[i]) <= p.block_ready_tol
++               for i in members):
++            _block.update(phase='close', reason='in_place')
++        elif t - _block['t0'] >= p.block_max_wait_s:
++            _block.update(phase='close', reason='timeout')
++        elif np.linalg.norm(evel_2d) > p.block_close_speed:
++            _block.update(phase='close', reason='enemy_fast')
++
++    out = {}
++    if _block['phase'] == 'close':
++        for i in [main_i] + list(wings):
++            out[i] = _intercept_cmd(dpos_2d[:, i], epos_2d, evel_2d, p)
++        return out
++
++    out[main_i] = patrol_behaviour.saturate(
++        1.5 * (stations[main_i] - dpos_2d[:, main_i]), p.v_max)
++    # Fakers hold at standoff on their own bearing while the ring forms,
++    # then return to their feint laws in the close phase (not returned
++    # here then). Without this, at N >= 6 the fakers' feints reached the
++    # enemy first and set it running before the wings were in place
++    # (kinematic check 2026-09-24: close reason 'enemy_fast' at N=8).
++    for f in fakers:
++        rel = dpos_2d[:, f] - centre
++        hold = centre + R * rel / max(np.linalg.norm(rel), 1e-6)
++        out[f] = patrol_behaviour.saturate(1.5 * (hold - dpos_2d[:, f]), p.v_max)
++    # Shortest route to a station that stays outside the standoff circle:
++    # tangent line, then arc. The aim point is on the circle, stepped round
++    # from the wing's own bearing by the tangent angle acos(R/r) (~90 deg
++    # when far, 0 on the circle), at least block_orbit_step_deg, and never
++    # past the station itself.
++    step = np.deg2rad(p.block_orbit_step_deg)
++    for w in wings:
++        rel = dpos_2d[:, w] - centre
++        r = max(np.linalg.norm(rel), 1e-6)
++        phi = np.arctan2(rel[1], rel[0])
++        dphi = _wrap(target_ang[w] - phi)
++        lead = max(np.arccos(min(R / r, 1.0)), step)
++        aim = (centre + R * _unit(phi + np.sign(dphi) * lead)
++               if abs(dphi) > lead else stations[w])
++        out[w] = patrol_behaviour.saturate(1.5 * (aim - dpos_2d[:, w]), p.v_max)
++
++    # Nobody may overshoot INTO the standoff circle while positioning.
++    # Measured (rework_check, n8_b000_block, ground truth): drones arriving
++    # at v_max overshot the 20 m standoff to 13-15 m -- the station gain
++    # only brakes within ~7 m and PX4 lags the command by ~0.6 s -- which
++    # set the enemy running before the ring had formed (close reason
++    # 'enemy_fast' in every engagement). Cap the INWARD radial speed to
++    # what can still stop at the circle: v*lag + v^2/(2a) <= r - R.
++    a, lag = p.block_brake_accel, 0.6   # lag: PX4 response fitted in Phase 3
++    for i, v in out.items():
++        rel = dpos_2d[:, i] - centre
++        r = max(np.linalg.norm(rel), 1e-6)
++        rhat = rel / r
++        v_in = -float(v @ rhat)
++        room = max(r - R, 0.0)
++        v_allow = a * (-lag + np.sqrt(lag * lag + 2.0 * room / a))
++        if v_in > v_allow:
++            out[i] = v + (v_in - v_allow) * rhat
++    return out
++
++
++def _intercept_cmd(pos, epos, evel, p, finish_radius=5.0):
++    """CHANGE 2026-09-24 (approved by user): closing law for the blocking
++    group. Aims at the earliest point where a pursuer at v_max meets the
++    enemy if the enemy holds its OBSERVED velocity -- solves
++    |epos + evel*tau - pos| = v_max*tau for the smallest tau > 0. Pure
++    pursuit falls behind any enemy as fast as the drone unless the enemy
++    runs into it; an intercept aim lets a wing that is ahead or to the side
++    cut the enemy off. No solution (the pursuer cannot catch it on its
++    current course), or already inside finish_radius -> pure pursuit.
++    """
++    r = epos - pos
++    if np.linalg.norm(r) < finish_radius:
++        return PP_FF.f_pure_pursuit(pos, epos, p.v_max)
++    a = float(evel @ evel - p.v_max ** 2)
++    b = float(2.0 * (r @ evel))
++    c = float(r @ r)
++    tau = None
++    if abs(a) < 1e-6:
++        if b < 0.0:
++            tau = -c / b
++    else:
++        disc = b * b - 4.0 * a * c
++        if disc >= 0.0:
++            roots = [(-b - np.sqrt(disc)) / (2.0 * a), (-b + np.sqrt(disc)) / (2.0 * a)]
++            pos_roots = [x for x in roots if x > 0.0]
++            tau = min(pos_roots) if pos_roots else None
++    if tau is None:
++        return PP_FF.f_pure_pursuit(pos, epos, p.v_max)
++    aim = epos + evel * tau - pos
++    return p.v_max * aim / max(np.linalg.norm(aim), 1e-6)
++
++
+ def execute_neutralization(dpos_2d, dvel_2d, epos_2d, evel_2d, risk_trail, p,
+                             current_wp_idx, profiles, t=0.0):
+     """
+@@ -249,7 +462,20 @@
+     slots, best_perm = patrol_behaviour.calculate_dynamic_formation(
+         dpos_2d, roles, current_wp_idx, p)
+ 
+-    move_law = decision_movement(risk_trail)
++    # CHANGE 2026-09-24 (approved by user): range-based, was risk_trail >= 0.5.
++    gap = (min(np.linalg.norm(dpos_2d[:, i] - epos_2d) for i in atk_idx)
++           if atk_idx else np.inf)
++    move_law = decision_movement(gap, p)
++
++    # CHANGE 2026-09-24 (approved by user): wing blocking -- see
++    # _block_guidance. Takes over main + wings; fakers keep their laws.
++    wings = [i for i in atk_idx if sub_roles.get(i) == 'wing']
++    mains = [i for i in atk_idx if sub_roles.get(i) == 'main']
++    block_vel = {}
++    if getattr(p, 'wing_mode', 'cordon') == 'block' and wings and mains:
++        fakers = [i for i in atk_idx if sub_roles.get(i) == 'faker']
++        block_vel = _block_guidance(dpos_2d, epos_2d, evel_2d, mains[0], wings, p, t,
++                                    fakers=fakers)
+     # Scale the cutoff/cordon arc with the sensor's practical detection
+     # range rather than a fixed default (documentation Ch. 3). Shared by
+     # both DP's cutoff points and PP's cordon points for now -- see
+@@ -276,6 +502,9 @@
+             nav_vec = slots[:, best_perm[i]] - dpos_2d[:, i]
+             vel_cmds[:, i] = patrol_behaviour.saturate(1.5 * nav_vec, p.v_max)
+ 
++        elif roles[i] == 1 and i in block_vel:
++            vel_cmds[:, i] = block_vel[i]
++
+         elif roles[i] == 1:
+             if move_law == 'DP':
+                 target_pt = cutoff_pts.get(i, epos_2d)
+--- a/role_allocation.py	2026-09-24 18:48:03.544362451 +0530
++++ b/role_allocation.py	2026-09-24 18:50:29.788384822 +0530
+@@ -34,7 +34,7 @@
+ _ROLE_CODE = {'anchor': 3, 'attacker': 1, 'support': 2, 'transit': 0}
+ 
+ 
+-def _team_composition(risk_trail, n):
++def _team_composition(risk_trail, n, lo=0.5, hi=0.85):
+     """
+     Compute team roles for n drones.
+ 
+@@ -56,15 +56,19 @@
+     TUNING -- the 0.5 / 0.85 thresholds:
+       These come from swarm_form()'s risk_trail, which is itself a
+       fraction of how far the swarm has drifted from its patrol line
+-      relative to a fixed distance band (15 m / 60 m there). Keep these
++      relative to a fixed distance band (15 m / 100 m there, since
++      2026-09-24; was 15 / 60). Keep these
+       two numbers consistent with each other rather than tuning this
+       threshold in isolation: if you widen or narrow the 15/60 band in
+       swarm_form, revisit 0.5/0.85 here and 0.85 in code_swarm_go2's
+       mode-switch condition together, since all three are reading the
+       same underlying quantity.
+     """
++    # CHANGE 2026-09-24 (approved by user): thresholds passed in from config
++    # (reduced_team_risk, risk_trail_exit) instead of hardcoded 0.5 / 0.85.
++    # Defaults unchanged. risk_trail's band is now 15-100 m (patch 0007).
+     n_anc = 1
+-    if 0.5 <= risk_trail < 0.85:
++    if lo <= risk_trail < hi:
+         n_atk = min(3, max(0, n - n_anc))
+     else:
+         n_atk = max(0, n - n_anc)
+@@ -121,7 +125,9 @@
+     (0=transit, 1=attacker, 2=support, 3=anchor).
+     """
+     n = p.NUM_DRONES
+-    team = _team_composition(risk_trail, n)
++    team = _team_composition(risk_trail, n,
++                             getattr(p, 'reduced_team_risk', 0.5),
++                             getattr(p, 'risk_trail_exit', 0.85))
+     assert len(team) == n, "team composition must cover every drone"
+ 
+     cost = np.empty((n, n))

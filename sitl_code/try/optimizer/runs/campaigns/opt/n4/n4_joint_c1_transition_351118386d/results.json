@@ -1,0 +1,1845 @@
+[
+  {
+    "id": "c42c9a5fcc_n4_ring110_b000_s1_e2",
+    "attempt": 1,
+    "slot": 1,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 145.4,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b000_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b000",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -1.0,
+        109.5
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b000_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_0-px4_2 1.90 m (rho_safe 3.0 m)"
+      ],
+      "kill_s": null,
+      "first_engage_s": 18.7,
+      "engage_to_kill_s": null,
+      "engagements": 2,
+      "disengagements": 2,
+      "engage_geometry": {
+        "range_m": 86.0,
+        "bearing_from_swarm_deg": 356.5,
+        "enemy_speed": 3.09,
+        "enemy_heading_deg": 207.3,
+        "aspect_deg": 30.8
+      },
+      "kill_check": null,
+      "loop_ms": {
+        "mean": 1.75,
+        "p95": 3.38,
+        "max": 3.83
+      },
+      "rtf_min": 0.9996885970020338,
+      "min_separation": {
+        "m": 1.9,
+        "pair": [
+          "px4_0",
+          "px4_2"
+        ],
+        "t_s": 44.4,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.1181,
+        "effort_mean": 0.0074,
+        "effort_p95": 0.047,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 2,
+        "snapshots": 34,
+        "per_drone_per_min": 0.88
+      },
+      "guard_hits": 73,
+      "phase3": {
+        "centroid_offset": 0.817,
+        "enclosed_frac": 0.307,
+        "crossing_offset": 0.534,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 2
+        },
+        "abort_time_lost_s": 29.08,
+        "form_err_m": 0.07
+      }
+    }
+  },
+  {
+    "id": "c42c9a5fcc_n4_ring110_b090_s1_e2",
+    "attempt": 1,
+    "slot": 2,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 101.2,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b090_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b090",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        109.0,
+        -0.5
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b090_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [],
+      "kill_s": 39.5,
+      "first_engage_s": 23.8,
+      "engage_to_kill_s": 15.7,
+      "engagements": 2,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 85.7,
+        "bearing_from_swarm_deg": 117.7,
+        "enemy_speed": 2.84,
+        "enemy_heading_deg": 252.9,
+        "aspect_deg": 44.8
+      },
+      "kill_check": {
+        "closest": "px4_1",
+        "dist_2d": 1.14,
+        "dist_3d": 1.15,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 2.46,
+        "p95": 5.33,
+        "max": 6.6
+      },
+      "rtf_min": 0.9996618643743753,
+      "min_separation": {
+        "m": 6.22,
+        "pair": [
+          "px4_1",
+          "px4_2"
+        ],
+        "t_s": 25.3,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0,
+        "effort_mean": 0.0,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 2,
+        "snapshots": 15,
+        "per_drone_per_min": 2.0
+      },
+      "guard_hits": 0,
+      "phase3": {
+        "centroid_offset": 0.727,
+        "enclosed_frac": 0.162,
+        "crossing_offset": 0.319,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 1,
+          "kill": 1
+        },
+        "abort_time_lost_s": -3.85,
+        "form_err_m": 0.075
+      }
+    }
+  },
+  {
+    "id": "c42c9a5fcc_n4_ring110_b180_s1_e2",
+    "attempt": 1,
+    "slot": 3,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 149.6,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b180_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b180",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -1.0,
+        -110.5
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b180_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [],
+      "kill_s": null,
+      "first_engage_s": 36.6,
+      "engage_to_kill_s": null,
+      "engagements": 2,
+      "disengagements": 2,
+      "engage_geometry": {
+        "range_m": 85.0,
+        "bearing_from_swarm_deg": 233.6,
+        "enemy_speed": 3.06,
+        "enemy_heading_deg": 53.2,
+        "aspect_deg": 0.4
+      },
+      "kill_check": null,
+      "loop_ms": {
+        "mean": 1.56,
+        "p95": 3.33,
+        "max": 3.7
+      },
+      "rtf_min": 0.9999660011559607,
+      "min_separation": {
+        "m": 4.64,
+        "pair": [
+          "px4_1",
+          "px4_3"
+        ],
+        "t_s": 64.6,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0,
+        "effort_mean": 0.0,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 2,
+        "snapshots": 19,
+        "per_drone_per_min": 1.58
+      },
+      "guard_hits": 12,
+      "phase3": {
+        "centroid_offset": 0.799,
+        "enclosed_frac": 0.167,
+        "crossing_offset": 0.448,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 2
+        },
+        "abort_time_lost_s": 10.485,
+        "form_err_m": 0.06
+      }
+    }
+  },
+  {
+    "id": "c42c9a5fcc_n4_ring110_b270_s1_e2",
+    "attempt": 1,
+    "slot": 4,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 121.5,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b270_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b270",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -111.0,
+        -0.5
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b270_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [],
+      "kill_s": 56.9,
+      "first_engage_s": 40.8,
+      "engage_to_kill_s": 16.1,
+      "engagements": 1,
+      "disengagements": 0,
+      "engage_geometry": {
+        "range_m": 86.1,
+        "bearing_from_swarm_deg": 276.2,
+        "enemy_speed": 3.03,
+        "enemy_heading_deg": 85.3,
+        "aspect_deg": 10.9
+      },
+      "kill_check": {
+        "closest": "px4_3",
+        "dist_2d": 0.79,
+        "dist_3d": 0.84,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 2.25,
+        "p95": 5.24,
+        "max": 5.83
+      },
+      "rtf_min": 0.9987351019933255,
+      "min_separation": {
+        "m": 5.14,
+        "pair": [
+          "px4_0",
+          "px4_2"
+        ],
+        "t_s": 54.1,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0,
+        "effort_mean": 0.0,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 2,
+        "snapshots": 16,
+        "per_drone_per_min": 2.0
+      },
+      "guard_hits": 24,
+      "phase3": {
+        "centroid_offset": 0.609,
+        "enclosed_frac": 0.544,
+        "crossing_offset": 0.501,
+        "flaps": 0,
+        "fast_reengagements": 0,
+        "exit_causes": {
+          "kill": 1
+        },
+        "abort_time_lost_s": null,
+        "form_err_m": 0.05
+      }
+    }
+  },
+  {
+    "id": "c42c9a5fcc_n4_ring110_b045_s1_e3",
+    "attempt": 1,
+    "slot": 2,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 146.6,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b045_s1_e3/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b045",
+      "seed": 1,
+      "enemy": 3,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        76.78,
+        77.28
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b045_s1_e3"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_1-px4_3 1.52 m (rho_safe 3.0 m)"
+      ],
+      "kill_s": null,
+      "first_engage_s": 19.3,
+      "engage_to_kill_s": null,
+      "engagements": 2,
+      "disengagements": 2,
+      "engage_geometry": {
+        "range_m": 84.1,
+        "bearing_from_swarm_deg": 51.3,
+        "enemy_speed": 3.14,
+        "enemy_heading_deg": 246.5,
+        "aspect_deg": 15.2
+      },
+      "kill_check": null,
+      "loop_ms": {
+        "mean": 1.73,
+        "p95": 3.35,
+        "max": 4.47
+      },
+      "rtf_min": 0.9982792162010734,
+      "min_separation": {
+        "m": 1.52,
+        "pair": [
+          "px4_1",
+          "px4_3"
+        ],
+        "t_s": 39.4,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0616,
+        "effort_mean": 0.006,
+        "effort_p95": 0.0295,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 2,
+        "snapshots": 28,
+        "per_drone_per_min": 1.07
+      },
+      "guard_hits": 84,
+      "phase3": {
+        "centroid_offset": 0.802,
+        "enclosed_frac": 0.241,
+        "crossing_offset": 0.301,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 2
+        },
+        "abort_time_lost_s": 21.63,
+        "form_err_m": 0.064
+      }
+    }
+  },
+  {
+    "id": "c42c9a5fcc_n4_ring110_b225_s1_e3",
+    "attempt": 1,
+    "slot": 1,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 150.7,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b225_s1_e3/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b225",
+      "seed": 1,
+      "enemy": 3,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -78.78,
+        -78.28
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b225_s1_e3"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_1-px4_2 1.81 m (rho_safe 3.0 m)"
+      ],
+      "kill_s": null,
+      "first_engage_s": 38.6,
+      "engage_to_kill_s": null,
+      "engagements": 2,
+      "disengagements": 2,
+      "engage_geometry": {
+        "range_m": 85.8,
+        "bearing_from_swarm_deg": 250.2,
+        "enemy_speed": 3.04,
+        "enemy_heading_deg": 65.8,
+        "aspect_deg": 4.4
+      },
+      "kill_check": null,
+      "loop_ms": {
+        "mean": 1.97,
+        "p95": 3.88,
+        "max": 4.59
+      },
+      "rtf_min": 0.9995454567035641,
+      "min_separation": {
+        "m": 1.81,
+        "pair": [
+          "px4_1",
+          "px4_2"
+        ],
+        "t_s": 76.1,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0894,
+        "effort_mean": 0.006,
+        "effort_p95": 0.046,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 4,
+        "snapshots": 28,
+        "per_drone_per_min": 2.14
+      },
+      "guard_hits": 65,
+      "phase3": {
+        "centroid_offset": 0.778,
+        "enclosed_frac": 0.242,
+        "crossing_offset": 0.169,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 2
+        },
+        "abort_time_lost_s": 21.53,
+        "form_err_m": 0.054
+      }
+    }
+  },
+  {
+    "id": "c42c9a5fcc_n4_ring110_b135_s1_e4",
+    "attempt": 1,
+    "slot": 4,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 129.7,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b135_s1_e4/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b135",
+      "seed": 1,
+      "enemy": 4,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        76.78,
+        -78.28
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b135_s1_e4"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "near miss (ground truth): px4_2-px4_3 0.83 m apart at t=63.2 s"
+      ],
+      "kill_s": 62.3,
+      "first_engage_s": 31.1,
+      "engage_to_kill_s": 31.2,
+      "engagements": 2,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 85.5,
+        "bearing_from_swarm_deg": 187.7,
+        "enemy_speed": 2.99,
+        "enemy_heading_deg": 286.6,
+        "aspect_deg": 81.1
+      },
+      "kill_check": {
+        "closest": "px4_3",
+        "dist_2d": 0.48,
+        "dist_3d": 0.53,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 3.01,
+        "p95": 5.35,
+        "max": 6.61
+      },
+      "rtf_min": 0.9959611286331106,
+      "min_separation": {
+        "m": 0.83,
+        "pair": [
+          "px4_2",
+          "px4_3"
+        ],
+        "t_s": 63.2,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0606,
+        "effort_mean": 0.0086,
+        "effort_p95": 0.0177,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 10,
+        "snapshots": 31,
+        "per_drone_per_min": 4.84
+      },
+      "guard_hits": 32,
+      "phase3": {
+        "centroid_offset": 0.762,
+        "enclosed_frac": 0.254,
+        "crossing_offset": 0.59,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 1,
+          "kill": 1
+        },
+        "abort_time_lost_s": 15.35,
+        "form_err_m": 0.057
+      }
+    }
+  },
+  {
+    "id": "c42c9a5fcc_n4_ring110_b315_s1_e4",
+    "attempt": 1,
+    "slot": 3,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 146.9,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/c42c9a5fcc_n4_ring110_b315_s1_e4/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b315",
+      "seed": 1,
+      "enemy": 4,
+      "params": {
+        "staging_speed_frac": 0.41185171865706777,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.5583687373752665,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.7741740119120324,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.0897155543419292,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -78.78,
+        77.28
+      ],
+      "id": "c42c9a5fcc_n4_ring110_b315_s1_e4"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_1-px4_2 1.75 m (rho_safe 3.0 m)"
+      ],
+      "kill_s": null,
+      "first_engage_s": 20.3,
+      "engage_to_kill_s": null,
+      "engagements": 2,
+      "disengagements": 2,
+      "engage_geometry": {
+        "range_m": 85.3,
+        "bearing_from_swarm_deg": 299.2,
+        "enemy_speed": 3.08,
+        "enemy_heading_deg": 152.2,
+        "aspect_deg": 33.0
+      },
+      "kill_check": null,
+      "loop_ms": {
+        "mean": 1.73,
+        "p95": 3.33,
+        "max": 3.58
+      },
+      "rtf_min": 0.9990461606780926,
+      "min_separation": {
+        "m": 1.75,
+        "pair": [
+          "px4_1",
+          "px4_2"
+        ],
+        "t_s": 53.8,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0176,
+        "effort_mean": 0.0022,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 8,
+        "snapshots": 33,
+        "per_drone_per_min": 3.53
+      },
+      "guard_hits": 74,
+      "phase3": {
+        "centroid_offset": 0.769,
+        "enclosed_frac": 0.519,
+        "crossing_offset": 0.708,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 2
+        },
+        "abort_time_lost_s": 24.5,
+        "form_err_m": 0.09
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b000_s1_e2",
+    "attempt": 1,
+    "slot": 2,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 149.9,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b000_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b000",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -1.0,
+        109.5
+      ],
+      "id": "cf583d76b3_n4_ring110_b000_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_1-px4_2 1.85 m (rho_safe 3.0 m)"
+      ],
+      "kill_s": null,
+      "first_engage_s": 17.9,
+      "engage_to_kill_s": null,
+      "engagements": 3,
+      "disengagements": 2,
+      "engage_geometry": {
+        "range_m": 86.2,
+        "bearing_from_swarm_deg": 357.1,
+        "enemy_speed": 3.03,
+        "enemy_heading_deg": 206.1,
+        "aspect_deg": 29.0
+      },
+      "kill_check": null,
+      "loop_ms": {
+        "mean": 2.2,
+        "p95": 4.94,
+        "max": 7.6
+      },
+      "rtf_min": 0.9993222097112633,
+      "min_separation": {
+        "m": 1.85,
+        "pair": [
+          "px4_1",
+          "px4_2"
+        ],
+        "t_s": 49.4,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0466,
+        "effort_mean": 0.0044,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 4,
+        "snapshots": 38,
+        "per_drone_per_min": 0.85
+      },
+      "guard_hits": 61,
+      "phase3": {
+        "centroid_offset": 0.764,
+        "enclosed_frac": 0.361,
+        "crossing_offset": 0.577,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 2
+        },
+        "abort_time_lost_s": 17.48,
+        "form_err_m": 0.099
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b090_s1_e2",
+    "attempt": 1,
+    "slot": 1,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 101.5,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b090_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b090",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        109.0,
+        -0.5
+      ],
+      "id": "cf583d76b3_n4_ring110_b090_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_0-px4_2 1.81 m (rho_safe 3.0 m)"
+      ],
+      "kill_s": 34.9,
+      "first_engage_s": 22.2,
+      "engage_to_kill_s": 12.7,
+      "engagements": 2,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 85.5,
+        "bearing_from_swarm_deg": 121.5,
+        "enemy_speed": 3.07,
+        "enemy_heading_deg": 279.4,
+        "aspect_deg": 22.1
+      },
+      "kill_check": {
+        "closest": "px4_1",
+        "dist_2d": 2.08,
+        "dist_3d": 2.09,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 1.96,
+        "p95": 4.36,
+        "max": 6.7
+      },
+      "rtf_min": 0.9996141489385098,
+      "min_separation": {
+        "m": 1.81,
+        "pair": [
+          "px4_0",
+          "px4_2"
+        ],
+        "t_s": 27.3,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0242,
+        "effort_mean": 0.004,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 2,
+        "snapshots": 11,
+        "per_drone_per_min": 2.73
+      },
+      "guard_hits": 34,
+      "phase3": {
+        "centroid_offset": 0.698,
+        "enclosed_frac": 0.38,
+        "crossing_offset": 0.286,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 1,
+          "kill": 1
+        },
+        "abort_time_lost_s": 2.45,
+        "form_err_m": 0.123
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b180_s1_e2",
+    "attempt": 1,
+    "slot": 4,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 119.6,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b180_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b180",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -1.0,
+        -110.5
+      ],
+      "id": "cf583d76b3_n4_ring110_b180_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_2-px4_3 2.45 m (rho_safe 3.0 m)",
+        "1 overrun(s) before airborne"
+      ],
+      "kill_s": 49.8,
+      "first_engage_s": 31.6,
+      "engage_to_kill_s": 18.2,
+      "engagements": 2,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 85.0,
+        "bearing_from_swarm_deg": 235.2,
+        "enemy_speed": 3.05,
+        "enemy_heading_deg": 344.2,
+        "aspect_deg": 71.0
+      },
+      "kill_check": {
+        "closest": "px4_2",
+        "dist_2d": 1.14,
+        "dist_3d": 1.16,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 2.96,
+        "p95": 5.38,
+        "max": 6.75
+      },
+      "rtf_min": 0.9992954966748442,
+      "min_separation": {
+        "m": 2.45,
+        "pair": [
+          "px4_2",
+          "px4_3"
+        ],
+        "t_s": 51.1,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0087,
+        "effort_mean": 0.0006,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 4,
+        "snapshots": 17,
+        "per_drone_per_min": 3.53
+      },
+      "guard_hits": 35,
+      "phase3": {
+        "centroid_offset": 0.766,
+        "enclosed_frac": 0.25,
+        "crossing_offset": 0.472,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 1,
+          "kill": 1
+        },
+        "abort_time_lost_s": 4.74,
+        "form_err_m": 0.075
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b270_s1_e2",
+    "attempt": 1,
+    "slot": 3,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 111.5,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b270_s1_e2/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b270",
+      "seed": 1,
+      "enemy": 2,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -111.0,
+        -0.5
+      ],
+      "id": "cf583d76b3_n4_ring110_b270_s1_e2"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [],
+      "kill_s": 47.2,
+      "first_engage_s": 35.4,
+      "engage_to_kill_s": 11.8,
+      "engagements": 1,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 85.5,
+        "bearing_from_swarm_deg": 287.1,
+        "enemy_speed": 2.96,
+        "enemy_heading_deg": 86.5,
+        "aspect_deg": 20.6
+      },
+      "kill_check": {
+        "closest": "px4_1",
+        "dist_2d": 0.36,
+        "dist_3d": 0.41,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 1.6,
+        "p95": 3.02,
+        "max": 4.84
+      },
+      "rtf_min": 1.000127516258323,
+      "min_separation": {
+        "m": 4.96,
+        "pair": [
+          "px4_0",
+          "px4_3"
+        ],
+        "t_s": 51.3,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0,
+        "effort_mean": 0.0,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 4,
+        "snapshots": 11,
+        "per_drone_per_min": 6.0
+      },
+      "guard_hits": 9,
+      "phase3": {
+        "centroid_offset": 0.659,
+        "enclosed_frac": 0.376,
+        "crossing_offset": 0.416,
+        "flaps": 0,
+        "fast_reengagements": 0,
+        "exit_causes": {
+          "risk_trail": 1
+        },
+        "abort_time_lost_s": 6.75,
+        "form_err_m": 0.073
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b045_s1_e3",
+    "attempt": 2,
+    "slot": 1,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 104.4,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b045_s1_e3/a2",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b045",
+      "seed": 1,
+      "enemy": 3,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        76.78,
+        77.28
+      ],
+      "id": "cf583d76b3_n4_ring110_b045_s1_e3"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [],
+      "kill_s": 37.5,
+      "first_engage_s": 18.5,
+      "engage_to_kill_s": 19.0,
+      "engagements": 1,
+      "disengagements": 0,
+      "engage_geometry": {
+        "range_m": 85.1,
+        "bearing_from_swarm_deg": 53.1,
+        "enemy_speed": 3.11,
+        "enemy_heading_deg": 245.7,
+        "aspect_deg": 12.6
+      },
+      "kill_check": {
+        "closest": "px4_3",
+        "dist_2d": 2.14,
+        "dist_3d": 2.14,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 2.92,
+        "p95": 5.17,
+        "max": 6.38
+      },
+      "rtf_min": 1.0000567532207454,
+      "min_separation": {
+        "m": 4.74,
+        "pair": [
+          "px4_0",
+          "px4_3"
+        ],
+        "t_s": 41.6,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0,
+        "effort_mean": 0.0,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 6,
+        "snapshots": 19,
+        "per_drone_per_min": 5.0
+      },
+      "guard_hits": 35,
+      "phase3": {
+        "centroid_offset": 0.564,
+        "enclosed_frac": 0.516,
+        "crossing_offset": 0.166,
+        "flaps": 0,
+        "fast_reengagements": 0,
+        "exit_causes": {
+          "kill": 1
+        },
+        "abort_time_lost_s": null,
+        "form_err_m": 0.218
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b225_s1_e3",
+    "attempt": 1,
+    "slot": 2,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 119.4,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b225_s1_e3/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b225",
+      "seed": 1,
+      "enemy": 3,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -78.78,
+        -78.28
+      ],
+      "id": "cf583d76b3_n4_ring110_b225_s1_e3"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_0-px4_2 2.24 m (rho_safe 3.0 m)",
+        "1 overrun(s) before airborne"
+      ],
+      "kill_s": 50.2,
+      "first_engage_s": 33.5,
+      "engage_to_kill_s": 16.7,
+      "engagements": 2,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 86.3,
+        "bearing_from_swarm_deg": 255.9,
+        "enemy_speed": 2.98,
+        "enemy_heading_deg": 70.4,
+        "aspect_deg": 5.5
+      },
+      "kill_check": {
+        "closest": "px4_2",
+        "dist_2d": 1.76,
+        "dist_3d": 1.76,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 3.12,
+        "p95": 5.87,
+        "max": 7.14
+      },
+      "rtf_min": 0.9995899182360437,
+      "min_separation": {
+        "m": 2.24,
+        "pair": [
+          "px4_0",
+          "px4_2"
+        ],
+        "t_s": 37.5,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0088,
+        "effort_mean": 0.0009,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 4,
+        "snapshots": 15,
+        "per_drone_per_min": 4.0
+      },
+      "guard_hits": 30,
+      "phase3": {
+        "centroid_offset": 0.742,
+        "enclosed_frac": 0.255,
+        "crossing_offset": 0.507,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 1,
+          "kill": 1
+        },
+        "abort_time_lost_s": 4.04,
+        "form_err_m": 0.07
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b135_s1_e4",
+    "attempt": 1,
+    "slot": 4,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 112.6,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b135_s1_e4/a1",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b135",
+      "seed": 1,
+      "enemy": 4,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        76.78,
+        -78.28
+      ],
+      "id": "cf583d76b3_n4_ring110_b135_s1_e4"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [
+        "inside rho_safe: px4_0-px4_2 1.63 m (rho_safe 3.0 m)"
+      ],
+      "kill_s": 47.1,
+      "first_engage_s": 26.8,
+      "engage_to_kill_s": 20.3,
+      "engagements": 2,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 85.6,
+        "bearing_from_swarm_deg": 181.4,
+        "enemy_speed": 2.99,
+        "enemy_heading_deg": 286.5,
+        "aspect_deg": 74.9
+      },
+      "kill_check": {
+        "closest": "px4_2",
+        "dist_2d": 2.05,
+        "dist_3d": 2.06,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 3.14,
+        "p95": 5.39,
+        "max": 6.61
+      },
+      "rtf_min": 0.999206629935831,
+      "min_separation": {
+        "m": 1.63,
+        "pair": [
+          "px4_0",
+          "px4_2"
+        ],
+        "t_s": 49.2,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0236,
+        "effort_mean": 0.004,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 8,
+        "snapshots": 19,
+        "per_drone_per_min": 6.32
+      },
+      "guard_hits": 51,
+      "phase3": {
+        "centroid_offset": 0.592,
+        "enclosed_frac": 0.484,
+        "crossing_offset": 0.313,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 1,
+          "kill": 1
+        },
+        "abort_time_lost_s": 2.01,
+        "form_err_m": 0.071
+      }
+    }
+  },
+  {
+    "id": "cf583d76b3_n4_ring110_b315_s1_e4",
+    "attempt": 2,
+    "slot": 2,
+    "exit_code": 0,
+    "status": "OK",
+    "final": true,
+    "wall_s": 116.2,
+    "dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_transition_351118386d/cf583d76b3_n4_ring110_b315_s1_e4/a2",
+    "trial": {
+      "n": 4,
+      "duration": 90,
+      "stop_on_kill": 5,
+      "scenario": "ring110_b315",
+      "seed": 1,
+      "enemy": 4,
+      "params": {
+        "staging_speed_frac": 0.635189268649313,
+        "omega_max_deg": 35.68460885676495,
+        "alpha_wing_deg": 79.11236694900406,
+        "formation_speed_frac": 0.9153781036286022,
+        "risk_trail_exit": 0.85,
+        "block_brake_accel": 4.525338973933328,
+        "block_ready_tol": 4.775249896496398,
+        "alpha_faker_deg": 48.8519497399759,
+        "reduced_team_risk": 0.5,
+        "futility_enter": 0.7,
+        "dp_range_enter": 30.0,
+        "k_yaw": 1.1257818214177882,
+        "formation_k": 0.8173392686357395,
+        "futility_closing_ref": 2.0,
+        "cutoff_radius_scale": 0.28031480997816316,
+        "risk_trail_enter": 0.85,
+        "dp_range_exit": 20.0,
+        "rho_engage": 80.0,
+        "block_max_wait_s": 17.950619345096243,
+        "futility_window_s": 2.0,
+        "rho_disengage": 100.0,
+        "block_close_speed": 7.006155486589936,
+        "futility_exit": 0.8,
+        "formation_margin": 1.1489704513942371,
+        "block_standoff": 34.63656150044847
+      },
+      "enemy_spawn": [
+        -78.78,
+        77.28
+      ],
+      "id": "cf583d76b3_n4_ring110_b315_s1_e4"
+    },
+    "summary": {
+      "status": "OK",
+      "reasons": [],
+      "warnings": [],
+      "kill_s": 49.2,
+      "first_engage_s": 19.5,
+      "engage_to_kill_s": 29.7,
+      "engagements": 2,
+      "disengagements": 1,
+      "engage_geometry": {
+        "range_m": 85.5,
+        "bearing_from_swarm_deg": 296.3,
+        "enemy_speed": 3.12,
+        "enemy_heading_deg": 152.3,
+        "aspect_deg": 36.0
+      },
+      "kill_check": {
+        "closest": "px4_3",
+        "dist_2d": 1.6,
+        "dist_3d": 1.61,
+        "geometry_verified": true,
+        "source": "groundtruth",
+        "genuine": true
+      },
+      "loop_ms": {
+        "mean": 3.33,
+        "p95": 4.99,
+        "max": 6.04
+      },
+      "rtf_min": 0.9997063362637225,
+      "min_separation": {
+        "m": 5.03,
+        "pair": [
+          "px4_1",
+          "px4_3"
+        ],
+        "t_s": 50.1,
+        "rho_safe": 3.0,
+        "source": "groundtruth"
+      },
+      "contacts": [],
+      "avoidance": {
+        "time_frac": 0.0,
+        "effort_mean": 0.0,
+        "effort_p95": 0.0,
+        "source": "groundtruth"
+      },
+      "role_churn": {
+        "changes": 8,
+        "snapshots": 28,
+        "per_drone_per_min": 4.14
+      },
+      "guard_hits": 36,
+      "phase3": {
+        "centroid_offset": 0.724,
+        "enclosed_frac": 0.63,
+        "crossing_offset": 0.698,
+        "flaps": 0,
+        "fast_reengagements": 1,
+        "exit_causes": {
+          "risk_trail": 1,
+          "kill": 1
+        },
+        "abort_time_lost_s": 14.4,
+        "form_err_m": 0.043
+      }
+    }
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/calib_scenarios/n5_ring60_b180_s1_base/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "engagement began BEFORE the swarm was airborne -- detection/confirm/cueing were not exercised in flight (enemy spawned inside rho_engage?)",
+    "COLLISION: px4_0-px4_2 0.37 m apart at t=21.7 s"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    -1.0,
+    -60.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9991232693311619,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.27,
+    "p95": 4.98,
+    "max": 5.32
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.92,
+    "first_engage": 1.0,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 7,
+    "disengagements": 6,
+    "wp_advances": 1
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "engage_geometry": {
+    "range_m": 60.0,
+    "bearing_from_swarm_deg": 180.0,
+    "enemy_speed": 0.01,
+    "enemy_heading_deg": null,
+    "aspect_deg": null
+  },
+  "min_separation": {
+    "m": 0.37,
+    "pair": [
+      "px4_0",
+      "px4_2"
+    ],
+    "t_s": 21.7,
+    "rho_safe": 3.0
+  }
+}

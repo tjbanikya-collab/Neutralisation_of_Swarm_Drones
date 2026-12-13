@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 optimize.py show --n 5)",
+      "Bash(ps -eo pid,etime,comm,args --sort=start_time)",
+      "Bash(cd /home/tanjoy/Algorithm/sitl_code/try/optimizer; echo \"$\\(date '+%F %T'\\) OK N=5 joint, cycle 1 guidance block \\(step 3/10\\), incumbent 0.352, last trial end 19:15, disk 352G free\" >> runs/check_history.log)"
+    ]
+  }
+}

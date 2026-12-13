@@ -1,0 +1,545 @@
+--- try/swarm_config.py
++++ try/swarm_config.py  (F-17 -- APPLIED 2026-09-21, approved by user)
+@@ -36,6 +36,7 @@
+ 
+ from __future__ import annotations
+ 
++import math
+ import os
+ import sys
+ 
+@@ -96,6 +97,62 @@
+     # blocks 4/5 -- formation & staging
+     'formation_d':          5.0,
+     'formation_margin':     1.05,
++    # CHANGE 2026-09-21 (F-17, approved by user): N-dependent formation geometry. Each is
++    # behaviour-neutral at its "off" value (0 / inf / 0) -- see
++    # patrol_behaviour.calculate_dynamic_formation.
++    #   formation_min_spacing: minimum gap between ADJACENT slots of the
++    #     patrol ring. The ring radius grows with N to honour it
++    #     (formation_radius below) instead of staying at formation_d while
++    #     the slots crowd together: at formation_d = 5 m the neighbour gap
++    #     is 8.7 m at N=3 but 3.8 m at N=8 and 3.1 m at N=10 -- barely
++    #     outside rho_safe. 6.0 = 2 x rho_safe.
++    #   formation_lookahead_max: cap on how far ahead of the swarm the
++    #     formation centre is placed. Uncapped (75% of the way to the
++    #     next waypoint) it sat 25-35 m ahead; every drone chased a far
++    #     target at v_max and the ring shape barely constrained relative
++    #     positions -- measured: two drones in tandem 5 m apart, not in
++    #     formation, collided at the next turn.
++    #   formation_hysteresis: keep the current drone->slot assignment
++    #     unless the new optimum is this fraction cheaper. Without it the
++    #     assignment flipped 3 times in 1.5 s between two converging
++    #     drones on near-ties, crossing their commanded paths.
++    'formation_min_spacing':   6.0,
++    'formation_lookahead_max': 10.0,
++    'formation_hysteresis':    0.15,
++    # CHANGE 2026-09-21 (F-17, approved by user): patrol control law. 'slots' = the old
++    # law (each drone chases its own slot on a ring placed ahead).
++    # 'virtual_structure' = rigid ring around the swarm's own centroid,
++    # shared leader velocity, fixed assignment -- see
++    # patrol_behaviour._patrol_virtual_structure for why it cannot cross.
++    'patrol_mode':          'virtual_structure',
++    'formation_speed_frac': 0.8,    # shared leader speed cap, fraction of v_max
++    'formation_k':          1.0,    # [1/s] gain holding each drone on its offset
++    # CHANGE 2026-09-21 (F-17, approved by user): closing-speed guard (code_swarm_go2).
++    # Acts only when a pair is closer than its stopping distance
++    #   guard_d_min + v_close^2 / (2 guard_a_brake) + v_close * guard_tau
++    # and closing. a_brake 6 m/s^2 is below both our slew limit (a_max 8)
++    # and PX4's tilt-limited ~9.8 m/s^2; tau 0.3 s covers the ~0.15 s
++    # estimate lag plus one 0.1 s tick. False = old behaviour.
++    'guard_enabled':        True,
++    'guard_d_min':          1.5,    # [m] hard floor; x500 body contact is < 0.5 m
++    'guard_a_brake':        6.0,    # [m/s^2] braking assumed per drone
++    'guard_tau':            0.3,    # [s] sensing + command latency
++    'guard_k_push':         2.0,    # [1/s] push-apart gain inside guard_d_min
++    # CHANGE 2026-09-21 (F-17, approved by user, engagement): stickiness for every discrete
++    # engagement assignment. Measured: roles changed 16-30 times per drone
++    # per minute and 13 of 14 contacts happened while engaged -- wing/wing,
++    # main/wing, support/support -- each swap sending a drone across
++    # another's path to a new target. 0 = old behaviour (recompute fresh).
++    #   role_hysteresis: keep attacker/support/anchor unless the new
++    #     optimum is this fraction cheaper (anchor and support score
++    #     IDENTICALLY today, so they flipped on exact ties).
++    #   subrole_hysteresis: the current main (or wing) keeps its sub-role
++    #     unless another attacker is this fraction closer to the enemy.
++    #   flank_swap_margin_m: wings keep their flanks unless their lateral
++    #     order is reversed by more than this many metres.
++    'role_hysteresis':      0.15,
++    'subrole_hysteresis':   0.15,
++    'flank_swap_margin_m':  3.0,
+     'staging_speed_frac':   0.6,
+ 
+     # collision avoidance (§7 "found but not requested" -- frozen pending
+@@ -160,7 +217,8 @@
+ 
+         self.NUM_DRONES = self.num_drones          # legacy alias
+         self.spawn_enu = generate_spawn_positions(
+-            self.num_drones, self.spawn_spacing, tuple(self.enemy_spawn))
++            self.num_drones, max(self.spawn_spacing, self.formation_min_spacing),
++            tuple(self.enemy_spawn), self.formation_d)
+ 
+     def as_dict(self) -> dict:
+         """Everything that was actually used, for the trial record."""
+@@ -172,34 +230,42 @@
+         return f'<Config N={self.num_drones} from {self.source}>'
+ 
+ 
+-def generate_spawn_positions(n: int, spacing: float = 2.0,
+-                             enemy: tuple = (100.0, 100.0)) -> dict:
++def formation_radius(n: int, formation_d: float, min_spacing: float) -> float:
++    """
++    Patrol-ring radius for N drones (CHANGE 2026-09-21, F-17, approved by user).
++
++    A regular N-gon of circumradius R has adjacent vertices 2R sin(pi/N)
++    apart, so a FIXED R crowds the slots as N grows. Take the larger of
++    formation_d and the radius that keeps adjacent slots min_spacing
++    apart. min_spacing = 0 reproduces the old fixed-radius ring exactly.
++    """
++    if n <= 1:
++        return 0.0
++    return max(float(formation_d), float(min_spacing) / (2.0 * math.sin(math.pi / n)))
++
++
++def generate_spawn_positions(n: int, spacing: float = 6.0,
++                             enemy: tuple = (100.0, 100.0),
++                             formation_d: float = 5.0) -> dict:
+     """
+     World-ENU spawn position per vehicle, for arbitrary N.
+ 
+-    Replaces the literal 5-entry `gps_imu_sim.DRONE_SPAWN_ENU`. Lays the
+-    swarm out on the tightest square grid that fits N, at `spacing`
+-    metres, centred on the origin -- so the cluster stays compact and
+-    roughly origin-centred as N changes rather than growing off in one
+-    direction. The enemy keeps its own separate position.
++    CHANGE 2026-09-21 (F-17, approved by user): the swarm spawns ON its patrol ring --
++    the same N-dependent radius (formation_radius) and the same
++    minimum neighbour gap -- instead of on a square grid. On release the
++    drones are already in formation (up to a rotation the Hungarian
++    assignment absorbs), rather than every drone reshuffling from grid
++    cells into ring slots at once. Centred on the origin; vertex 0 East.
+ 
+     Whatever spawns the PX4 SITL processes MUST use these same numbers
+     (via `--shell`), or every node's NED->ENU transform is offset from
+-    where the vehicle physically is, and all world-frame geometry is
+-    silently wrong.
+-
+-    N=5 reproduces a compact cluster equivalent to the original hand-written
+-    dict (same 2 m spacing, same scale); exact coordinates differ because
+-    the original was centred on its corner rather than its middle.
++    where the vehicle physically is -- see F-14 and verify_spawn.py.
+     """
+-    cols = int(np.ceil(np.sqrt(n)))
+-    rows = int(np.ceil(n / cols))
++    R = formation_radius(n, formation_d, spacing)
+     positions = {}
+     for i in range(n):
+-        r, c = divmod(i, cols)
+-        east = (c - (cols - 1) / 2.0) * spacing
+-        north = (r - (rows - 1) / 2.0) * spacing
+-        positions[f'px4_{i}'] = (round(float(east), 3), round(float(north), 3))
++        th = 2.0 * math.pi * i / n
++        positions[f'px4_{i}'] = (round(R * math.cos(th), 3), round(R * math.sin(th), 3))
+     positions[f'px4_{n}'] = (float(enemy[0]), float(enemy[1]))
+     return positions
+ 
+--- try/patrol_behaviour.py
++++ try/patrol_behaviour.py  (F-17 -- APPLIED 2026-09-21, approved by user)
+@@ -1,6 +1,14 @@
+ import numpy as np
+ from scipy.optimize import linear_sum_assignment
+ 
++from swarm_config import formation_radius
++
++# CHANGE 2026-09-21 (F-17, approved by user): the last drone->slot assignment, for the
++# hysteresis in calculate_dynamic_formation. Module state because the
++# function is called from two places (patrol and neutralization) that
++# share one swarm; reset whenever the drone count changes.
++_ASSIGN = {'n': None, 'perm': None}
++
+ 
+ SWARM_CHECKPOINTS = np.array([
+     [-45.0,  10.0,  50.0,  60.0,  20.0, -20.0, -50.0],
+@@ -54,17 +62,24 @@
+ 
+     dist_to_next_wp = np.linalg.norm(xb - proj_ref)
+     lookahead = max(dist_to_next_wp * 0.75, 5.0)   #75% of the way to next wp
++    # CHANGE 2026-09-21 (F-17, approved by user): cap it, so the ring sits near the swarm
++    # and actually constrains relative positions (inf = old behaviour).
++    lookahead = min(lookahead, getattr(p, 'formation_lookahead_max', float('inf')))
+     lookahead = min(lookahead, dist_to_next_wp)      #never overshoot past wp
+     F_c = proj_ref + t_dir * lookahead
+ 
+     # Regular n-gon formation centred on F_c.
+     # Vertex 0 is aligned with the forward (t_dir) direction so the
+     # formation naturally faces the next waypoint regardless of n.
++    # CHANGE 2026-09-21 (F-17, approved by user): radius grows with N so adjacent slots
++    # stay >= formation_min_spacing apart (0 = old fixed formation_d ring).
++    R = formation_radius(p.NUM_DRONES, p.formation_d,
++                         getattr(p, 'formation_min_spacing', 0.0))
+     slots = np.zeros((2, p.NUM_DRONES))
+     fwd_angle = np.arctan2(t_dir[1], t_dir[0])
+     for _s in range(p.NUM_DRONES):
+         theta = fwd_angle + 2.0 * np.pi * _s / p.NUM_DRONES
+-        slots[:, _s] = F_c + p.formation_d * np.array([np.cos(theta), np.sin(theta)])
++        slots[:, _s] = F_c + R * np.array([np.cos(theta), np.sin(theta)])
+ 
+     # Drone -> formation-slot assignment, minimizing total travel distance.
+     # Hungarian algorithm rather than brute-force permutations: exact
+@@ -78,10 +93,102 @@
+     best_perm = np.empty(p.NUM_DRONES, dtype=int)
+     best_perm[drone_ind] = slot_ind
+ 
++    # CHANGE 2026-09-21 (F-17, approved by user): assignment hysteresis. Keep the previous
++    # assignment unless the new optimum is formation_hysteresis cheaper.
++    # Near-ties otherwise flip two converging drones' slots tick to tick,
++    # crossing their paths (measured: 3 flips in 1.5 s, then contact).
++    # A genuine re-layout -- a waypoint turn rotating the ring -- still
++    # clears the margin and reassigns. 0 = old behaviour (pure optimum).
++    h = getattr(p, 'formation_hysteresis', 0.0)
++    if h > 0.0:
++        prev = _ASSIGN['perm']
++        if _ASSIGN['n'] == p.NUM_DRONES and prev is not None:
++            idx = np.arange(p.NUM_DRONES)
++            if cost[idx, best_perm].sum() > (1.0 - h) * cost[idx, prev].sum():
++                best_perm = prev.copy()
++        _ASSIGN['n'], _ASSIGN['perm'] = p.NUM_DRONES, best_perm.copy()
++
+     return slots, best_perm
+ 
++# CHANGE 2026-09-21 (F-17, approved by user): virtual-structure patrol state -- the fixed
++# drone->offset assignment and when patrol last ran (a gap means the swarm
++# is re-entering patrol, e.g. after an engagement, and must re-assign).
++_VS = {'n': None, 'perm': None, 'last': None}
++
++
++def _patrol_virtual_structure(dpos_2d, current_wp_idx, p):
++    """
++    CHANGE 2026-09-21 (F-17, approved by user): patrol as a VIRTUAL STRUCTURE.
++
++    The old law sends every drone to its own slot on a ring centred up to
++    30 m ahead (and 30 m off-track at start), re-solving the slot
++    assignment every tick. Nothing in that law keeps two drones' paths
++    from crossing -- measured: tandem drones converging at turns, slot
++    assignments flipping on near-ties, and (with hysteresis) a crossing
++    assignment held until contact. Spacing alone cannot fix it.
++
++    Here the formation is a rigid ring centred on the swarm's OWN
++    centroid c, with radius formation_radius(N) (neighbours >=
++    formation_min_spacing apart) and a world-fixed orientation -- the
++    same layout the swarm spawns in, so at release the assignment is the
++    identity and nobody moves. Each drone commands
++
++        v_i = v_lead + formation_k * (c + o_perm(i) - p_i)
++
++    where v_lead is ONE velocity shared by the whole swarm (toward the
++    same patrol goal point the slot law used), capped at
++    formation_speed_frac * v_max so every drone keeps headroom to hold
++    its offset. Because the ring is symmetric (sum of offsets = 0) the
++    formation terms cancel in the centroid: c moves with v_lead alone,
++    and in the frame moving with it each drone flies STRAIGHT at its own
++    offset. The assignment minimises total distance, and minimum-sum
++    straight-line matchings never cross -- so re-forming (after takeoff
++    or an engagement) is crossing-free by construction, and in steady
++    state neighbours simply hold their gap. The assignment is solved
++    once on entering patrol and then held.
++    """
++    import time
++    n = p.NUM_DRONES
++    c = dpos_2d.mean(axis=1)
++
++    best_wp = current_wp_idx % NUM_WPS
++    xa = SWARM_CHECKPOINTS[:, best_wp]
++    xb = SWARM_CHECKPOINTS[:, (best_wp + 1) % NUM_WPS]
++    t_dir = (xb - xa) / max(np.linalg.norm(xb - xa), 1e-5)
++    proj, _ = get_line_projection(c, xa, xb)
++    dist_to_next = np.linalg.norm(xb - proj)
++    lookahead = min(max(dist_to_next * 0.75, 5.0), dist_to_next)
++    goal = proj + t_dir * lookahead
++    v_lead = saturate(1.5 * (goal - c), p.v_max * getattr(p, 'formation_speed_frac', 0.8))
++
++    R = formation_radius(n, p.formation_d, getattr(p, 'formation_min_spacing', 0.0))
++    ang = 2.0 * np.pi * np.arange(n) / n
++    offsets = np.vstack([R * np.cos(ang), R * np.sin(ang)])       # (2, n), world-fixed
++
++    now = time.monotonic()
++    reentry = _VS['last'] is None or now - _VS['last'] > 0.5 or _VS['n'] != n
++    _VS['last'] = now
++    if reentry:
++        slots = c[:, None] + offsets
++        cost = np.linalg.norm(dpos_2d[:, :, None] - slots[:, None, :], axis=0)
++        d_ind, s_ind = linear_sum_assignment(cost)
++        perm = np.empty(n, dtype=int)
++        perm[d_ind] = s_ind
++        _VS['n'], _VS['perm'] = n, perm
++    perm = _VS['perm']
++
++    k = getattr(p, 'formation_k', 1.0)
++    vel_cmds = np.zeros((2, n))
++    for i in range(n):
++        v = v_lead + k * (c + offsets[:, perm[i]] - dpos_2d[:, i])
++        vel_cmds[:, i] = saturate(v, p.v_max)
++    return vel_cmds
++
++
+ # Change the argument from active_wps to current_wp_idx
+ def execute_patrol(dpos_2d, current_wp_idx, p):
++    if getattr(p, 'patrol_mode', 'slots') == 'virtual_structure':
++        return _patrol_virtual_structure(dpos_2d, current_wp_idx, p)
+     vel_cmds = np.zeros((2, p.NUM_DRONES))
+     roles = np.zeros(p.NUM_DRONES, dtype=int) 
+     
+--- try/role_allocation.py
++++ try/role_allocation.py  (F-17 -- APPLIED 2026-09-21, approved by user)
+@@ -135,10 +135,34 @@
+     roles = np.zeros(n, dtype=int)
+     for slot, drone_idx in zip(slot_ind, drone_ind):
+         roles[drone_idx] = _ROLE_CODE[team[slot]]
++
++    # CHANGE 2026-09-21 (F-17, approved by user): role hysteresis. Keep the previous roles
++    # while they are still within role_hysteresis of optimal and the team
++    # composition (how many of each role) is unchanged. Roles of the same
++    # type are interchangeable slots, so a previous assignment's cost is
++    # just the sum of each drone's cost for the role it held.
++    h = getattr(p, 'role_hysteresis', 0.0)
++    if h > 0.0:
++        prev = _STICKY['roles']
++        if (_STICKY['n'] == n and prev is not None
++                and sorted(prev.tolist()) == sorted(roles.tolist())):
++            code_to_role = {v: k for k, v in _ROLE_CODE.items()}
++            opt = cost[slot_ind, drone_ind].sum()
++            kept = sum(_role_cost(code_to_role[prev[d]], d, dpos_2d, epos_2d, profiles)
++                       for d in range(n))
++            if kept <= (1.0 + h) * opt + 1e-9:
++                roles = prev.copy()
++        _STICKY['n'], _STICKY['roles'] = n, roles.copy()
+     return roles
+ 
+ 
+-def assign_attacker_subroles(dpos_2d, atk_idx, epos_2d):
++# CHANGE 2026-09-21 (F-17, approved by user): previous engagement assignments, for the
++# stickiness in assign_roles / assign_attacker_subroles. Module state: one
++# swarm per process; reset when the drone count changes.
++_STICKY = {'n': None, 'roles': None, 'sub': None, 'side': None}
++
++
++def assign_attacker_subroles(dpos_2d, atk_idx, epos_2d, p=None):
+     """
+     Splits the current attacker set into main/wing/faker and decides
+     each attacker's flank (side), from state shared across the whole
+@@ -174,7 +198,19 @@
+         return sub_roles, side
+ 
+     dists = {i: np.linalg.norm(dpos_2d[:, i] - epos_2d) for i in atk_idx}
+-    ranked = sorted(atk_idx, key=lambda i: dists[i])
++    # CHANGE 2026-09-21 (F-17, approved by user): sub-role hysteresis. A drone that held
++    # 'main' (or 'wing') last tick ranks as if subrole_hysteresis closer,
++    # so near-equal ranges no longer swap main/wing every tick. 0 = old.
++    h = getattr(p, 'subrole_hysteresis', 0.0) if p is not None else 0.0
++    prev_sub = _STICKY['sub'] or {}
++    def sticky_key(i):
++        bonus = 1.0 - h if prev_sub.get(i) == 'main' else 1.0
++        return dists[i] * bonus
++    ranked = sorted(atk_idx, key=sticky_key)
++    if h > 0.0 and len(ranked) > 1:
++        rest0 = ranked[1:]
++        rest0.sort(key=lambda i: dists[i] * ((1.0 - h) if prev_sub.get(i) == 'wing' else 1.0))
++        ranked = ranked[:1] + rest0
+ 
+     sub_roles[ranked[0]] = 'main'
+     rest = ranked[1:]
+@@ -198,6 +234,23 @@
+             # trusting each one's independent cross-product sign.
+             wing_ids.sort(key=lateral_scalar)
+             side[wing_ids[0]], side[wing_ids[1]] = -1.0, 1.0
++            # CHANGE 2026-09-21 (F-17, approved by user): flank stickiness. The sort above
++            # swaps the wings' flanks the instant their lateral order
++            # crosses, sending them THROUGH each other to the opposite
++            # cordon points (measured wing/wing contacts). Keep the previous
++            # flanks unless the order is reversed by more than
++            # flank_swap_margin_m metres. 0 = old behaviour.
++            m = getattr(p, 'flank_swap_margin_m', 0.0) if p is not None else 0.0
++            prev_side = _STICKY['side'] or {}
++            a, b = wing_ids
++            if m > 0.0 and a in prev_side and b in prev_side and prev_side[a] != prev_side[b]:
++                los_n = max(np.linalg.norm(los), 1e-6)
++                # lateral offsets in metres (cross product / |los|)
++                la, lb = lateral_scalar(a) / los_n, lateral_scalar(b) / los_n
++                neg, pos = (a, b) if prev_side[a] < 0 else (b, a)
++                l_neg, l_pos = (la, lb) if neg == a else (lb, la)
++                if l_neg - l_pos < m:     # not clearly reversed: keep flanks
++                    side[neg], side[pos] = -1.0, 1.0
+         else:
+             for i in wing_ids:
+                 s = lateral_scalar(i)
+@@ -213,4 +266,6 @@
+     else:
+         side[ranked[0]] = 1.0
+ 
++    if p is not None:
++        _STICKY['sub'], _STICKY['side'] = dict(sub_roles), dict(side)
+     return sub_roles, side
+--- try/Neutralization_Behaviour.py
++++ try/Neutralization_Behaviour.py  (F-17 -- APPLIED 2026-09-21, approved by user)
+@@ -1,6 +1,8 @@
+ ### Neutralization_Behaviour.py
+ 
+ import numpy as np
++from scipy.optimize import linear_sum_assignment
++from swarm_config import formation_radius
+ import patrol_behaviour
+ 
+ import Deviated_Pursuit
+@@ -186,6 +188,26 @@
+     return patrol_behaviour.saturate(1.5 * nav_vec, p.v_max)
+ 
+ 
++def _support_ring(dpos_2d, roles, anchor_idx, atk_idx, p):
++    """CHANGE 2026-09-21 (F-17, approved by user): ring slots around the support midpoint.
++
++    Returns {drone_idx: target} for 2+ supports, {} otherwise (callers
++    then fall back to the single midpoint, the old behaviour).
++    """
++    sup = list(np.where(roles == 2)[0])
++    spacing = getattr(p, 'formation_min_spacing', 0.0)
++    if len(sup) < 2 or spacing <= 0.0 or len(anchor_idx) == 0 or len(atk_idx) == 0:
++        return {}
++    mid = (dpos_2d[:, anchor_idx[0]] + np.mean(dpos_2d[:, atk_idx], axis=1)) / 2.0
++    R = formation_radius(len(sup), 0.0, spacing)
++    k = len(sup)
++    ring = np.array([[mid[0] + R * np.cos(2 * np.pi * j / k),
++                      mid[1] + R * np.sin(2 * np.pi * j / k)] for j in range(k)])
++    cost = np.linalg.norm(dpos_2d[:, sup].T[:, None, :] - ring[None, :, :], axis=2)
++    r_ind, c_ind = linear_sum_assignment(cost)
++    return {sup[r]: ring[c] for r, c in zip(r_ind, c_ind)}
++
++
+ def execute_neutralization(dpos_2d, dvel_2d, epos_2d, evel_2d, risk_trail, p,
+                             current_wp_idx, profiles, t=0.0):
+     """
+@@ -214,7 +236,7 @@
+     roles = role_allocation.assign_roles(dpos_2d, epos_2d, risk_trail, profiles, p)
+     anchor_idx = np.where(roles == 3)[0]
+     atk_idx    = list(np.where(roles == 1)[0])
+-    sub_roles, side = role_allocation.assign_attacker_subroles(dpos_2d, atk_idx, epos_2d)
++    sub_roles, side = role_allocation.assign_attacker_subroles(dpos_2d, atk_idx, epos_2d, p=p)
+ 
+     # Needed for roles 0/3 (and as the role-2 fallback).
+     slots, best_perm = patrol_behaviour.calculate_dynamic_formation(
+@@ -240,6 +262,8 @@
+             atk_idx, epos_2d, evel_2d, sub_roles, side, cordon_radius=cutoff_radius)
+         formation_ready, _spread = formation_readiness(dpos_2d, atk_idx, cordon_pts)
+ 
++    support_slots = _support_ring(dpos_2d, roles, anchor_idx, atk_idx, p)
++
+     for i in range(p.NUM_DRONES):
+         if roles[i] == 0 or roles[i] == 3:
+             nav_vec = slots[:, best_perm[i]] - dpos_2d[:, i]
+@@ -258,7 +282,13 @@
+         elif roles[i] == 2:
+             if len(anchor_idx) > 0 and len(atk_idx) > 0:
+                 ideal_midpoint = (dpos_2d[:, anchor_idx[0]] + np.mean(dpos_2d[:, atk_idx], axis=1)) / 2.0
+-                nav_vec = ideal_midpoint - dpos_2d[:, i]
++                # CHANGE 2026-09-21 (F-17, approved by user): with 2+ supports (N >= 6 in
++                # high-risk mode) every one was sent to this SAME point --
++                # measured support/support contacts. Spread them on a ring
++                # around it, radius from formation_radius so neighbours stay
++                # >= formation_min_spacing apart. One support: unchanged.
++                target = support_slots.get(i, ideal_midpoint) if support_slots else ideal_midpoint
++                nav_vec = target - dpos_2d[:, i]
+                 vel_cmds[:, i] = patrol_behaviour.saturate(1.5 * nav_vec, p.v_max)
+             else:
+                 nav_vec = slots[:, best_perm[i]] - dpos_2d[:, i]
+--- try/code_swarm_go2.py
++++ try/code_swarm_go2.py  (F-17 -- APPLIED 2026-09-21, approved by user)
+@@ -85,6 +85,24 @@
+     rho_kill      = _CFG.rho_kill    # §2-frozen
+     rho_safe      = _CFG.rho_safe
+     formation_d   = _CFG.formation_d
++    # CHANGE 2026-09-21 (F-17, approved by user): N-dependent formation geometry -- see
++    # swarm_config DEFAULTS and patrol_behaviour.calculate_dynamic_formation.
++    formation_min_spacing   = _CFG.formation_min_spacing
++    formation_lookahead_max = _CFG.formation_lookahead_max
++    formation_hysteresis    = _CFG.formation_hysteresis
++    patrol_mode             = _CFG.patrol_mode
++    # CHANGE 2026-09-21 (F-17, approved by user): closing-speed guard -- see control_loop.
++    guard_enabled  = _CFG.guard_enabled
++    guard_d_min    = _CFG.guard_d_min
++    guard_a_brake  = _CFG.guard_a_brake
++    guard_tau      = _CFG.guard_tau
++    guard_k_push   = _CFG.guard_k_push
++    formation_speed_frac    = _CFG.formation_speed_frac
++    formation_k             = _CFG.formation_k
++    # CHANGE 2026-09-21 (F-17, approved by user, engagement stickiness) -- see swarm_config.
++    role_hysteresis     = _CFG.role_hysteresis
++    subrole_hysteresis  = _CFG.subrole_hysteresis
++    flank_swap_margin_m = _CFG.flank_swap_margin_m
+     rho_sensor    = _CFG.rho_sensor
+     rho_obs_safe  = _CFG.rho_obs_safe
+     rep_gain_drone    = _CFG.rep_gain_drone
+@@ -137,6 +155,7 @@
+         self._confirmed          = False
+         self._cue_ticks_elapsed  = 0
+         self._prev_vel_cmd = {d: np.zeros(2) for d in self.drones}
++        self._guard_hits = 0   # CHANGE (F-17, approved by user): ticks x pairs the guard acted
+ 
+         self.dynamic_obstacles  = []
+ 
+@@ -348,7 +367,8 @@
+                     f'max={arr.max():.2f} budget={budget_ms:.0f} '
+                     f'overruns={self._loop_overruns} '
+                     f'arm_cmds={self._arm_attempts} '
+-                    f'rejected_samples={self._rejected_samples}')
++                    f'rejected_samples={self._rejected_samples} '
++                    f'guard_hits={self._guard_hits}')
+ 
+     def _control_loop_body(self):
+         # ── Collect world-ENU positions and velocities ──────────────────────
+@@ -626,6 +646,47 @@
+             vel_cmds[:, i] = self._prev_vel_cmd[drone] + dv
+             self._prev_vel_cmd[drone] = vel_cmds[:, i].copy()
+ 
++        # ── Closing-speed guard (CHANGE 2026-09-21, F-17, approved by user) ──────────────────
++        # Applied LAST, after the slew limit, so it is not rate-limited.
++        # The repulsion above acts only inside rho_safe (3 m) and weakly
++        # (1 m/s at 2.5 m), then is saturated into a guidance command of up
++        # to 10 m/s and slew-limited to 0.8 m/s per tick. Two drones closing
++        # at 7 m/s -- measured -- need ~5-6 m to stop (latency + braking),
++        # so contact was nearly guaranteed at engagement speeds whatever
++        # the gains. This guard uses each pair's MEASURED closing speed:
++        #   stop_dist = guard_d_min + v_close^2 / (2 guard_a_brake) + v_close * guard_tau
++        # and, only while the pair is inside that distance AND closing,
++        # removes this drone's commanded velocity component toward the
++        # other (both drones do it, symmetrically). Slow or tangential
++        # passes are untouched, so it costs nothing when no collision is
++        # coming -- the avoidance-burden concern. Inside guard_d_min it
++        # also pushes apart. The §7 repulsion gains above are unchanged.
++        if getattr(self.p, 'guard_enabled', False):
++            for i, drone in enumerate(self.drones):
++                v = vel_cmds[:, i].copy()
++                for j in range(self.p.NUM_DRONES):
++                    if j == i:
++                        continue
++                    rel = dpos_2d[:, i] - dpos_2d[:, j]
++                    d = float(np.linalg.norm(rel))
++                    if d < 1e-6:
++                        continue
++                    nhat = rel / d
++                    v_close = -float(np.dot(dvel_2d[:, i] - dvel_2d[:, j], nhat))
++                    vc = max(v_close, 0.0)
++                    stop = (self.p.guard_d_min + vc * vc / (2.0 * self.p.guard_a_brake)
++                            + vc * self.p.guard_tau)
++                    if d >= max(stop, self.p.guard_d_min):
++                        continue
++                    toward = -float(np.dot(v, nhat))
++                    if toward > 0.0:
++                        v = v + toward * nhat
++                        self._guard_hits += 1
++                    if d < self.p.guard_d_min:
++                        v = v + nhat * (self.p.guard_d_min - d) * self.p.guard_k_push
++                vel_cmds[:, i] = patrol_behaviour.saturate(v, self.p.v_max)
++                self._prev_vel_cmd[drone] = vel_cmds[:, i].copy()
++
+         # ── Yaw-rate commands for any drones cued this tick (Eq. 4.7) ───────
+         yaw_rate_cmds = {}
+         for i, yaw_target in cue_assignment.items():

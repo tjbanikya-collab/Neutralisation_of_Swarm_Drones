@@ -1,0 +1,98 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/collisions_vs_n/n3_b180/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "near miss (ground truth): px4_0-px4_1 0.63 m apart at t=53.7 s"
+  ],
+  "n": 3,
+  "enemy_spawn": [
+    -1.0,
+    -110.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9991240180172034,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 1.87,
+    "p95": 3.33,
+    "max": 4.53
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 14.02,
+    "first_engage": 18.2,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 6,
+    "disengagements": 5,
+    "wp_advances": 1
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 84.0,
+    "bearing_from_swarm_deg": 176.0,
+    "enemy_speed": 3.06,
+    "enemy_heading_deg": 342.8,
+    "aspect_deg": 13.2
+  },
+  "role_churn": {
+    "changes": 10,
+    "snapshots": 50,
+    "per_drone_per_min": 2.86
+  },
+  "contacts": [],
+  "avoidance": {
+    "time_frac": 0.0288,
+    "effort_mean": 0.0023,
+    "effort_p95": 0.0,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 0.63,
+    "pair": [
+      "px4_0",
+      "px4_1"
+    ],
+    "t_s": 53.7,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  }
+}

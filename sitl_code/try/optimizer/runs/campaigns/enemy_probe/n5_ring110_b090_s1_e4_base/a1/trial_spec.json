@@ -1,0 +1,32 @@
+{
+  "n": 5,
+  "duration": 90,
+  "stop_on_kill": 5,
+  "scenario": "ring110_b090",
+  "seed": 1,
+  "enemy": 4,
+  "params": {},
+  "enemy_spawn": [
+    109.0,
+    -0.5
+  ],
+  "id": "n5_ring110_b090_s1_e4_base",
+  "attempt": 1,
+  "slot": 4,
+  "cmd": [
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/run_isolated.sh",
+    "4",
+    "-c",
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/enemy_probe/n5_ring110_b090_s1_e4_base/a1/swarm_config.yaml",
+    "-o",
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/enemy_probe/n5_ring110_b090_s1_e4_base/a1",
+    "-d",
+    "90",
+    "--seed",
+    "1",
+    "--enemy",
+    "4",
+    "--stop-on-kill",
+    "5"
+  ]
+}

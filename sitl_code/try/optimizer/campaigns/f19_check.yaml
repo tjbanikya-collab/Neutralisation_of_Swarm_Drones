@@ -1,0 +1,12 @@
+# F-19 check (2026-09-22, approved by the user: "apply the F-19 fix and run
+# a check trial"). Same geometry + seed as phase3_check/n5_b090 (before the
+# fix), so the camera-pointing metrics compare directly.
+name: f19_check
+stacks: 1
+stagger_s: 20
+retries: 1
+defaults:
+  duration: 90
+  stop_on_kill: 5
+trials:
+  - {id: n5_b090, n: 5, scenario: ring110_b090, seed: 1}

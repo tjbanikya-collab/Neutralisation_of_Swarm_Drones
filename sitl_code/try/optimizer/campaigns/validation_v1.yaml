@@ -1,0 +1,98 @@
+# Validation campaign v1 (2026-09-22, user: "go ahead with the validation campaign").
+# Production defaults on the current code: F-17 (patch 0004), cause log
+# (0005), F-19 (0006). NO parameter changes. Purposes:
+#   * SPEC §6.3 dry-run gate at every N: no exceptions, no in-flight
+#     overruns, no swarm failsafes / attitude failures
+#   * F-17 validation: contact rate vs N with more seeds and bearings
+#   * SPEC §3 re-observation: flapping, abort causes, per N
+#   * data to calibrate cost_weights.yaml scales (Phase 3's last item)
+# 5 N x 8 bearings x 2 seeds = 80 trials. Seed 1 matches every earlier
+# campaign; seed 2 is new. Order interleaves N so the vehicle budget packs.
+name: validation_v1
+stacks: 4
+stagger_s: 20
+retries: 3
+defaults:
+  duration: 90
+  stop_on_kill: 5
+trials:
+  - {id: n8_b000_s1, n: 8, scenario: ring110_b000, seed: 1}
+  - {id: n3_b000_s1, n: 3, scenario: ring110_b000, seed: 1}
+  - {id: n6_b000_s1, n: 6, scenario: ring110_b000, seed: 1}
+  - {id: n4_b000_s1, n: 4, scenario: ring110_b000, seed: 1}
+  - {id: n5_b000_s1, n: 5, scenario: ring110_b000, seed: 1}
+  - {id: n8_b045_s1, n: 8, scenario: ring110_b045, seed: 1}
+  - {id: n3_b045_s1, n: 3, scenario: ring110_b045, seed: 1}
+  - {id: n6_b045_s1, n: 6, scenario: ring110_b045, seed: 1}
+  - {id: n4_b045_s1, n: 4, scenario: ring110_b045, seed: 1}
+  - {id: n5_b045_s1, n: 5, scenario: ring110_b045, seed: 1}
+  - {id: n8_b090_s1, n: 8, scenario: ring110_b090, seed: 1}
+  - {id: n3_b090_s1, n: 3, scenario: ring110_b090, seed: 1}
+  - {id: n6_b090_s1, n: 6, scenario: ring110_b090, seed: 1}
+  - {id: n4_b090_s1, n: 4, scenario: ring110_b090, seed: 1}
+  - {id: n5_b090_s1, n: 5, scenario: ring110_b090, seed: 1}
+  - {id: n8_b135_s1, n: 8, scenario: ring110_b135, seed: 1}
+  - {id: n3_b135_s1, n: 3, scenario: ring110_b135, seed: 1}
+  - {id: n6_b135_s1, n: 6, scenario: ring110_b135, seed: 1}
+  - {id: n4_b135_s1, n: 4, scenario: ring110_b135, seed: 1}
+  - {id: n5_b135_s1, n: 5, scenario: ring110_b135, seed: 1}
+  - {id: n8_b180_s1, n: 8, scenario: ring110_b180, seed: 1}
+  - {id: n3_b180_s1, n: 3, scenario: ring110_b180, seed: 1}
+  - {id: n6_b180_s1, n: 6, scenario: ring110_b180, seed: 1}
+  - {id: n4_b180_s1, n: 4, scenario: ring110_b180, seed: 1}
+  - {id: n5_b180_s1, n: 5, scenario: ring110_b180, seed: 1}
+  - {id: n8_b225_s1, n: 8, scenario: ring110_b225, seed: 1}
+  - {id: n3_b225_s1, n: 3, scenario: ring110_b225, seed: 1}
+  - {id: n6_b225_s1, n: 6, scenario: ring110_b225, seed: 1}
+  - {id: n4_b225_s1, n: 4, scenario: ring110_b225, seed: 1}
+  - {id: n5_b225_s1, n: 5, scenario: ring110_b225, seed: 1}
+  - {id: n8_b270_s1, n: 8, scenario: ring110_b270, seed: 1}
+  - {id: n3_b270_s1, n: 3, scenario: ring110_b270, seed: 1}
+  - {id: n6_b270_s1, n: 6, scenario: ring110_b270, seed: 1}
+  - {id: n4_b270_s1, n: 4, scenario: ring110_b270, seed: 1}
+  - {id: n5_b270_s1, n: 5, scenario: ring110_b270, seed: 1}
+  - {id: n8_b315_s1, n: 8, scenario: ring110_b315, seed: 1}
+  - {id: n3_b315_s1, n: 3, scenario: ring110_b315, seed: 1}
+  - {id: n6_b315_s1, n: 6, scenario: ring110_b315, seed: 1}
+  - {id: n4_b315_s1, n: 4, scenario: ring110_b315, seed: 1}
+  - {id: n5_b315_s1, n: 5, scenario: ring110_b315, seed: 1}
+  - {id: n8_b000_s2, n: 8, scenario: ring110_b000, seed: 2}
+  - {id: n3_b000_s2, n: 3, scenario: ring110_b000, seed: 2}
+  - {id: n6_b000_s2, n: 6, scenario: ring110_b000, seed: 2}
+  - {id: n4_b000_s2, n: 4, scenario: ring110_b000, seed: 2}
+  - {id: n5_b000_s2, n: 5, scenario: ring110_b000, seed: 2}
+  - {id: n8_b045_s2, n: 8, scenario: ring110_b045, seed: 2}
+  - {id: n3_b045_s2, n: 3, scenario: ring110_b045, seed: 2}
+  - {id: n6_b045_s2, n: 6, scenario: ring110_b045, seed: 2}
+  - {id: n4_b045_s2, n: 4, scenario: ring110_b045, seed: 2}
+  - {id: n5_b045_s2, n: 5, scenario: ring110_b045, seed: 2}
+  - {id: n8_b090_s2, n: 8, scenario: ring110_b090, seed: 2}
+  - {id: n3_b090_s2, n: 3, scenario: ring110_b090, seed: 2}
+  - {id: n6_b090_s2, n: 6, scenario: ring110_b090, seed: 2}
+  - {id: n4_b090_s2, n: 4, scenario: ring110_b090, seed: 2}
+  - {id: n5_b090_s2, n: 5, scenario: ring110_b090, seed: 2}
+  - {id: n8_b135_s2, n: 8, scenario: ring110_b135, seed: 2}
+  - {id: n3_b135_s2, n: 3, scenario: ring110_b135, seed: 2}
+  - {id: n6_b135_s2, n: 6, scenario: ring110_b135, seed: 2}
+  - {id: n4_b135_s2, n: 4, scenario: ring110_b135, seed: 2}
+  - {id: n5_b135_s2, n: 5, scenario: ring110_b135, seed: 2}
+  - {id: n8_b180_s2, n: 8, scenario: ring110_b180, seed: 2}
+  - {id: n3_b180_s2, n: 3, scenario: ring110_b180, seed: 2}
+  - {id: n6_b180_s2, n: 6, scenario: ring110_b180, seed: 2}
+  - {id: n4_b180_s2, n: 4, scenario: ring110_b180, seed: 2}
+  - {id: n5_b180_s2, n: 5, scenario: ring110_b180, seed: 2}
+  - {id: n8_b225_s2, n: 8, scenario: ring110_b225, seed: 2}
+  - {id: n3_b225_s2, n: 3, scenario: ring110_b225, seed: 2}
+  - {id: n6_b225_s2, n: 6, scenario: ring110_b225, seed: 2}
+  - {id: n4_b225_s2, n: 4, scenario: ring110_b225, seed: 2}
+  - {id: n5_b225_s2, n: 5, scenario: ring110_b225, seed: 2}
+  - {id: n8_b270_s2, n: 8, scenario: ring110_b270, seed: 2}
+  - {id: n3_b270_s2, n: 3, scenario: ring110_b270, seed: 2}
+  - {id: n6_b270_s2, n: 6, scenario: ring110_b270, seed: 2}
+  - {id: n4_b270_s2, n: 4, scenario: ring110_b270, seed: 2}
+  - {id: n5_b270_s2, n: 5, scenario: ring110_b270, seed: 2}
+  - {id: n8_b315_s2, n: 8, scenario: ring110_b315, seed: 2}
+  - {id: n3_b315_s2, n: 3, scenario: ring110_b315, seed: 2}
+  - {id: n6_b315_s2, n: 6, scenario: ring110_b315, seed: 2}
+  - {id: n4_b315_s2, n: 4, scenario: ring110_b315, seed: 2}
+  - {id: n5_b315_s2, n: 5, scenario: ring110_b315, seed: 2}

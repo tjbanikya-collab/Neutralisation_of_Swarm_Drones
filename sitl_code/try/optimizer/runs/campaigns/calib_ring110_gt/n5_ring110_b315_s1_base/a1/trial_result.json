@@ -1,0 +1,111 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/calib_ring110_gt/n5_ring110_b315_s1_base/a1",
+  "status": "FLIGHT_FAIL",
+  "reasons": [
+    "mid-air collision (ground truth): px4_0-px4_2 0.49 m at t=28.6 s"
+  ],
+  "warnings": [
+    "1 overrun(s) before airborne"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    -78.78,
+    77.28
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 1,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9992954966748442,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.94,
+    "p95": 5.45,
+    "max": 8.77
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.3,
+    "enemy_airborne": 14.16,
+    "first_engage": 23.3,
+    "kill": 29.6,
+    "engage_to_kill_s": 6.3,
+    "engagements": 1,
+    "disengagements": 0,
+    "wp_advances": 4
+  },
+  "overruns": {
+    "total": 1,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 84.4,
+    "bearing_from_swarm_deg": 339.7,
+    "enemy_speed": 3.11,
+    "enemy_heading_deg": 154.4,
+    "aspect_deg": 5.3
+  },
+  "min_separation": {
+    "m": 0.49,
+    "pair": [
+      "px4_0",
+      "px4_2"
+    ],
+    "t_s": 28.6,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  },
+  "collision": true,
+  "kill_check": {
+    "closest": "px4_4",
+    "dist_2d": 1.4,
+    "dist_3d": 1.42,
+    "geometry_verified": true,
+    "source": "groundtruth",
+    "genuine": true
+  }
+}

@@ -1,0 +1,24 @@
+--- try/code_enemy_go2.py
++++ try/code_enemy_go2.py  (APPLIED 2026-09-21, approved by user)
+@@ -2,8 +2,21 @@
+ from rclpy.node import Node
+ from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy, DurabilityPolicy
+ import numpy as np
++import os
+ import random
+ 
++# CHANGE 2026-09-21 (Phase 2, deterministic seeding; approved by user): seed the enemy's
++# RNG from ENEMY_SEED when the harness sets it, so parameter candidates
++# can be compared on the SAME enemy draws (common random numbers) -- the
++# wander target, its jitter, and max_patrol_ticks below. Must run before
++# `class Params`, whose body draws max_patrol_ticks at import time.
++# Unset (the manual readME workflow) = unseeded = exactly today's
++# behaviour. Behaviour itself is untouched (SPEC §2 freezes it); only
++# WHICH random draws occur becomes reproducible. Trajectories still
++# diverge somewhat run-to-run through DDS/scheduling timing.
++if os.environ.get('ENEMY_SEED'):
++    random.seed(int(os.environ['ENEMY_SEED']))
++
+ from px4_msgs.msg import (OffboardControlMode, TrajectorySetpoint,
+                            VehicleCommand, VehicleLocalPosition)
+ from std_msgs.msg import Bool

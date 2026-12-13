@@ -1,0 +1,106 @@
+
+OUTCOME
+                                 N=3       N=4       N=5       N=6       N=8
+  trials                          16        16        16        16        16
+  valid                           16        16        16        16        16
+  ok                              15        14        13        15         9
+  flight_fail                      1         2         3         1         7
+  unresolved                       0         0         0         0         0
+  retries                          5         1         2         3         4
+  kills                            4         4         3         8         7
+  kills_genuine                    4         4         3         7         7
+
+SPEC §6.3 GATE
+                                 N=3       N=4       N=5       N=6       N=8
+  node_exceptions                  0         0         0         0         0
+  overruns_in_flight               0         0         0         0         0
+  swarm_failsafes                  0         0         0         0         0
+  attitude_failures                0         0         0         1         3
+  never_flew                       0         0         0         0         0
+  loop_p95_ms                    4.0       4.9       6.6       7.9      11.3
+  gate_pass                     True      True      True      True      True
+
+SAFETY / AVOIDANCE BURDEN
+                                 N=3       N=4       N=5       N=6       N=8
+  trials_with_contact              1         2         3         1         7
+  contacts_patrol                  0         0         0         0         0
+  contacts_engaged                 1         2         3         1        10
+  min_sep_p05                   0.60      0.40      0.30      0.52      0.24
+  min_sep_median                1.29      1.15      0.74      1.00      0.67
+  avoid_time                   0.046     0.082     0.102     0.085     0.088
+  avoid_effort                0.0064    0.0105    0.0143    0.0111    0.0128
+
+SPEC §3 BEHAVIOUR (per trial)
+                                 N=3       N=4       N=5       N=6       N=8
+  engagements                    5.3       5.5       5.3       4.6       5.3
+  flaps                         0.56      0.88      0.62      0.50      1.19
+  fast_reeng                     4.1       3.4       3.2       2.6       3.4
+  dwell_s                        6.4       7.2       6.8       6.7       6.2
+
+GEOMETRY / RECOVERY / RESOURCE / YAW
+                                 N=3       N=4       N=5       N=6       N=8
+  centroid_offset              0.987     0.992     0.992     0.989     0.991
+  enclosed_frac                0.000     0.000     0.000     0.000     0.000
+  gap_att_deg                    351       347       345       343       340
+  crossed_15m                     16        16        16        15        16
+  crossing_offset              0.972     0.982     0.980     0.969     0.985
+  form_err_m                    0.08      0.08      0.11      0.15      0.46
+  route_p95_m                   1.84      1.76      1.72      1.68      1.72
+  time_lost_s                    6.9      10.0       8.9       8.1       8.4
+  recovered_frac                0.03      0.01      0.03      0.02      0.03
+  engaged_frac                  0.50      0.54      0.51      0.49      0.49
+  attackers                      2.0       3.0       3.8       4.6       6.1
+  on_target                     0.85      0.88      0.84      0.84      0.83
+  facing_away                  0.008     0.000     0.008     0.005     0.008
+  climb_cues                       4         0         0         0        32
+  derail                       -0.12     -0.08     -0.10     -0.30     -0.13
+
+ABORT CAUSES
+  N=3: {'risk_trail': 16, 'futility': 60, 'kill': 3}
+  N=4: {'risk_trail': 21, 'futility': 55, 'kill': 4}
+  N=5: {'risk_trail': 30, 'kill': 1, 'futility': 46}
+  N=6: {'risk_trail': 24, 'futility': 36, 'kill': 6}
+  N=8: {'risk_trail': 39, 'futility': 39, 'kill': 2}
+
+FLIGHT_FAIL REASONS
+  N=3: mid-air collision (ground truth): px4_0-px4_1 0.20 m at t=43.9 s
+  N=4: mid-air collision (ground truth): px4_1-px4_2 0.37 m at t=58.3 s
+  N=4: mid-air collision (ground truth): px4_1-px4_2 0.41 m at t=71.9 s
+  N=5: mid-air collision (ground truth): px4_0-px4_3 0.44 m at t=38.0 s
+  N=5: mid-air collision (ground truth): px4_0-px4_4 0.13 m at t=40.7 s
+  N=5: mid-air collision (ground truth): px4_3-px4_4 0.36 m at t=43.2 s
+  N=6: mid-air collision (ground truth): px4_1-px4_2 0.37 m at t=25.1 s
+  N=6: px4_2 attitude failure x1
+  N=8: mid-air collision (ground truth): px4_1-px4_3 0.50 m at t=49.9 s
+  N=8: mid-air collision (ground truth): px4_2-px4_4 0.27 m at t=23.5 s
+  N=8: mid-air collision (ground truth): px4_2-px4_4 0.35 m at t=73.0 s
+  N=8: mid-air collision (ground truth): px4_2-px4_4 0.38 m at t=53.0 s
+  N=8: mid-air collision (ground truth): px4_3-px4_4 0.34 m at t=50.8 s
+  N=8: mid-air collision (ground truth): px4_4-px4_6 0.16 m at t=38.9 s
+  N=8: mid-air collision (ground truth): px4_4-px4_6 0.32 m at t=70.1 s
+  N=8: px4_4 attitude failure x1
+  N=8: px4_6 attitude failure x1
+
+COST (cost.py, weights: cost_weights.yaml)
+    N scored  fail  kill   cost    ±se  capabili resource recovera avoidanc
+    3     16  0.06  0.25  0.613  0.062     0.938    0.582    0.431    0.162
+    4     16  0.12  0.25  0.707  0.079     0.949    0.646    0.511    0.285
+    5     16  0.19  0.19  0.785  0.090     0.965    0.652    0.515    0.378
+    6     16  0.06  0.50  0.636  0.060     0.915    0.632    0.451    0.321
+    8     16  0.44  0.44  1.001  0.114     0.934    0.635    0.526    0.354
+
+CALIBRATION (raw values behind scaled cost terms, OK trials)
+  quantity                        n      p50      p90      p95      max
+  time_to_kill (s)               21   34.000   54.000   54.700   56.400
+  flapping (flaps+reeng)         66    4.000    7.000    8.000    9.000
+  formation (err/R)              66    0.014    0.027    0.070    0.334
+  transition_accel (m/s2)        66    4.425    4.725    4.754    5.025
+  transition_turn (deg/s)        66   46.447   53.728   55.652   60.542
+  transition_tortuosity-1        66    0.644    1.077    1.322    1.492
+  yaw_derailment (m/s)           66   -0.108    0.013    0.044    0.173
+  avoidance_time (frac)          66    0.079    0.122    0.129    0.170
+  avoidance_effort (frac)        66    0.010    0.017    0.020    0.022
+  guard_rate (/drone/s)          66    0.278    0.433    0.466    0.562
+  recovery_time_lost (s)         62    8.692   12.838   13.781   14.630
+  centroid_offset (0-1)          66    0.991    0.996    0.996    0.997
+  yaw_pointing err (deg)         66    9.717   16.909   21.258   35.631

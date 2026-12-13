@@ -1,0 +1,25 @@
+# bridge all drones' odometry
+- topic_name: "/px4_0/fmu/in/trajectory_setpoint"         #leader status
+  ros_type_name: "px4_msgs/msg/TrajectorySetpoint"
+  gz_type_name: "gz.msgs.TrajectorySetpoint"
+  direction: 2 # ROS to GZ
+  
+- topic_name: "/px4_1/fmu/in/trajectory_setpoint"
+  ros_type_name: "px4_msgs/msg/TrajectorySetpoint"
+  gz_type_name: "gz.msgs.TrajectorySetpoint"
+  direction: 2 # ROS to GZ
+  
+- topic_name: "/px4_2/fmu/in/trajectory_setpoint"
+  ros_type_name: "px4_msgs/msg/TrajectorySetpoint"
+  gz_type_name: "gz.msgs.TrajectorySetpoint"
+  direction: 2 # ROS to GZ
+  
+- topic_name: "/px4_3/fmu/in/trajectory_setpoint"
+  ros_type_name: "px4_msgs/msg/TrajectorySetpoint"
+  gz_type_name: "gz.msgs.TrajectorySetpoint"
+  direction: 2 # ROS to GZ
+  
+- topic_name: "/px4_4/fmu/in/trajectory_setpoint"         # enemy
+  ros_type_name: "px4_msgs/msg/TrajectorySetpoint"
+  gz_type_name: "gz.msgs.TrajectorySetpoint"
+  direction: 2 # ROS to GZ

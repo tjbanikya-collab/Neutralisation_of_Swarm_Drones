@@ -1,0 +1,14 @@
+[17:06:22] campaign collisions_vs_n8: 4 trials, 0 already final, 4 to run on 4 stacks (stagger 20 s)
+[17:06:22] start  slot 1  n8_b000  (attempt 1)
+[17:06:42] start  slot 2  n8_b090  (attempt 1)
+[17:07:02] start  slot 3  n8_b180  (attempt 1)
+[17:07:22] start  slot 4  n8_b270  (attempt 1)
+[17:09:03] end    slot 1  n8_b000  FLIGHT_FAIL  (160.2 s)  [px4_1 attitude failure x3; mid-air collision (ground truth): px4_1-px4_4 0.27 m at t=58.0 s]
+[17:09:21] end    slot 2  n8_b090  FLIGHT_FAIL  (158.3 s)  [px4_5 attitude failure x1; px4_6 attitude failure x1]
+[17:09:37] end    slot 3  n8_b180  FLIGHT_FAIL  (154.3 s)  kill 79.4s @ 0.83 m  [mid-air collision (ground truth): px4_0-px4_6 0.21 m at t=79.2 s]
+[17:10:03] end    slot 4  n8_b270  FLIGHT_FAIL  (160.4 s)  [px4_4 attitude failure x1; px4_6 attitude failure x1]
+trial                                    status       try  engage   kill kill d   rng   brg aspect min sep   wall
+n8_b000                                  FLIGHT_FAIL    1    26.2 - -    84    26     21    0.27    160
+n8_b090                                  FLIGHT_FAIL    1    31.5 - -    87   120     52    0.31    158
+n8_b180                                  FLIGHT_FAIL    1    18.1   79.4   0.83    86   176     15    0.21    154
+n8_b270                                  FLIGHT_FAIL    1    20.6 - -    85   298     41    0.33    160

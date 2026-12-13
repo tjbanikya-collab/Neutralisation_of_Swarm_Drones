@@ -1,0 +1,80 @@
+# Cost-function weights and scales for cost.py (Phase 3, SPEC §5).
+# Added 2026-09-22.
+#
+# CALIBRATED 2026-09-22 on validation_v1 (80 trials, N = 3..8, production
+# defaults, F-17 + F-19 code). Rule, applied to every scaled term: keep the
+# provisional scale unless the defaults' p95 already exceeds 80 % of it
+# (the term would be near saturation before any tuning), in which case
+# scale = 1.25 x p95 -- so the optimizer can see both improvement and
+# deterioration from where the defaults sit. Changed: time_to_kill 60 -> 70,
+# flapping 4 -> 10, transition_tortuosity 1.0 -> 1.7, guard_rate 0.5 -> 0.6.
+# Evidence: `campaign_report.py runs/campaigns/validation_v1 --calibration`
+# (results/validation_v1_report.json). The group WEIGHTS are judgement
+# (capability first, avoidance burden as a first-class axis per the user)
+# and are not derived from data. Changing this file never needs a
+# re-simulation: rerun
+#   python3 optimizer/cost.py <campaign dirs>
+#
+# How the cost is built (see cost.py):
+#   * every term is a BADNESS in [0, 1]: 0 = ideal, 1 = as bad as it gets
+#     (value / scale, clipped), so weights are directly comparable;
+#   * a group's score = weighted mean of its terms that exist for that
+#     trial (no yaw data -> the yaw terms drop out, others renormalise);
+#   * soft cost = weighted mean of the group scores, in [0, 1];
+#   * a FLIGHT_FAIL trial (collision, attitude failure, failsafe, overrun,
+#     node exception, a drone that never flew) costs `hard_fail` instead --
+#     above any soft cost, so no parameter set buys performance with
+#     crashes. INVALID_SIM / INCOMPLETE / TIMEOUT trials are not scored
+#     (the campaign runner retries them).
+#   * the Pareto objectives are the four group scores capability,
+#     resource, recoverability, avoidance, kept separate (SPEC §3.1 / §7).
+
+hard_fail: 1.5
+
+groups:          # weight of each group in the scalar cost
+  capability: 0.40
+  quality: 0.20
+  avoidance: 0.20       # the user's direction: self-avoidance burden is an axis of best-N
+  recoverability: 0.10
+  resource: 0.10
+
+terms:
+  # ── capability: can the swarm corner and neutralize? ─────────────────
+  # Geometry first (README physics note): kill count is sparse and was
+  # explicitly ruled out as the primary metric (SPEC §5).
+  encirclement:       {group: capability, weight: 3.0}  # mean centroid offset while engaged (0 = enemy at the centroid)
+  enclosure:          {group: capability, weight: 2.0}  # 1 - share of engaged ticks with the enemy inside the attackers' hull
+  crossing_geometry:  {group: capability, weight: 3.0}  # centroid offset at the 15 m line (1 if never reached)
+  no_kill:            {group: capability, weight: 1.0}  # 1 if no neutralization
+  time_to_kill:       {group: capability, weight: 1.0, scale: 70.0}   # s, engage -> kill (1 if none)
+
+  # ── quality: hysteresis, formation, transition, yaw ──────────────────
+  flapping:           {group: quality, weight: 3.0, scale: 10.0}   # (flaps + fast re-engagements) per trial
+  formation:          {group: quality, weight: 1.0, scale: 1.0}   # patrol ring error / ring radius
+  transition:         {group: quality, weight: 2.0}               # mean of the three sub-terms below
+  transition_accel:   {scale: 6.0}      # m/s^2 RMS
+  transition_turn:    {scale: 90.0}     # deg/s RMS heading rate
+  transition_tortuosity: {scale: 1.7}   # path/displacement - 1
+  yaw_pointing:       {group: quality, weight: 2.0}               # mean camera pointing error while cued / 180 deg (F-19)
+  yaw_saturation:     {group: quality, weight: 1.0}               # share of cued time at omega_max
+  yaw_derailment:     {group: quality, weight: 1.0, scale: 2.0}   # m/s tracking-error excess while yawing
+  yaw_climb_gate:     {group: quality, weight: 2.0}               # 1 if ANY cue fired below hold altitude
+
+  # ── avoidance burden (+ safety margin) ───────────────────────────────
+  avoidance_time:     {group: avoidance, weight: 2.0, scale: 0.25}  # drone-time share with a neighbour inside rho_safe
+  avoidance_effort:   {group: avoidance, weight: 2.0, scale: 0.05}  # mean |repulsion| / v_max
+  spacing_margin:     {group: avoidance, weight: 2.0}               # (rho_safe - p05 separation) / rho_safe
+  guard_rate:         {group: avoidance, weight: 1.0, scale: 0.6}   # closing-speed-guard pair-ticks per drone-second
+
+  # ── recoverability (SPEC §5: required for the Pareto study) ──────────
+  recovery_time_lost: {group: recoverability, weight: 2.0, scale: 30.0}  # s of patrol lost per abort (mean)
+  recovery_censored:  {group: recoverability, weight: 1.0}               # share of aborts never recovered
+
+  # ── resource use ─────────────────────────────────────────────────────
+  engaged_share:      {group: resource, weight: 1.0}   # engaged time / flight time
+  commitment:         {group: resource, weight: 1.0}   # mean attackers / N
+  # Added 2026-09-28 (approved by user): drone lost striking the enemy at a
+  # verified kill. OK trial with a kill, but the airframe is spent. Weight 2
+  # = half the resource group: kill-with-loss still beats no kill, clearly
+  # worse than a clean kill.
+  drone_lost_at_intercept: {group: resource, weight: 2.0}

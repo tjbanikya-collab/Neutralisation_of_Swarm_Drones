@@ -1,0 +1,6 @@
+  vehicle         table E,N       gazebo E,N  error
+  px4_0       5.00,   0.00     5.00,   0.00   0.00 m
+  px4_1      -2.50,   4.33    -2.50,   4.33   0.00 m
+  px4_2      -2.50,  -4.33    -2.50,  -4.33   0.00 m
+  px4_3      76.78,  77.28    76.78,  77.28   0.00 m
+spawn check ok: Gazebo agrees with the nodes' spawn table

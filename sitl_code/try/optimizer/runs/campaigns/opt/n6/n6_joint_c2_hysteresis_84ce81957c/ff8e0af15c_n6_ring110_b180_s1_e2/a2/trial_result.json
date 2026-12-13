@@ -1,0 +1,113 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n6/n6_joint_c2_hysteresis_84ce81957c/ff8e0af15c_n6_ring110_b180_s1_e2/a2",
+  "status": "INVALID_SIM",
+  "reasons": [
+    "F-18: px4_1 armed but never left the ground (start-up fault, not parameter-dependent)",
+    "swarm never fully airborne",
+    "px4_1 never left the ground (ground truth max -0.01 m, armed=True)"
+  ],
+  "warnings": [],
+  "n": 6,
+  "enemy_spawn": [
+    -1.0,
+    -110.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_6": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9999310047606715,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 5.08,
+    "p95": 7.97,
+    "max": 9.34
+  },
+  "guard_hits": 148,
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": null,
+    "enemy_airborne": 14.0,
+    "first_engage": 27.2,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 2,
+    "disengagements": 2,
+    "wp_advances": 0
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 110.0,
+    "bearing_from_swarm_deg": 188.9,
+    "enemy_speed": 2.98,
+    "enemy_heading_deg": 344.6,
+    "aspect_deg": 24.3
+  },
+  "role_churn": {
+    "changes": 20,
+    "snapshots": 34,
+    "per_drone_per_min": 4.08
+  },
+  "f18_grounded": [
+    "px4_1"
+  ],
+  "metrics": {
+    "error": "swarm never fully airborne",
+    "source": "groundtruth",
+    "config_source": "config_full.json"
+  }
+}

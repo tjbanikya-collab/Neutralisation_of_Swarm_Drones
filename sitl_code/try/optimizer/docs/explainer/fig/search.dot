@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.3;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, color="#8a8984", fillcolor="#f4f3ef", margin="0.16,0.06"];
+  edge [fontname="Helvetica", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+  s [label="start at N: incumbent = swarm_config defaults"];
+  c [label="for cycle = 1, 2", fillcolor="#dbe8f8", color="#2a78d6"];
+  b [label="for block in yaw → hysteresis → guidance\n→ transition → switching", fillcolor="#dbe8f8", color="#2a78d6"];
+  q [label="new TPE study over THIS block's keys\nall other keys held at the incumbent"];
+  e0 [label="candidate #0 = the incumbent itself\n(measured on the same 8 trials)"];
+  loop [label="ask 2 candidates → one campaign (16 trials)\n→ tell mean cost; repeat until 8 scored"];
+  cf [label="confirm: fly block best + incumbent again\non the same 8 trials (1 batch)", fillcolor="#fbe3d9", color="#eb6834"];
+  d [label="best < incumbent on the pooled 16 trials each?", shape=diamond, style="filled", fillcolor="#fdf3d6"];
+  y [label="adopt: incumbent ← block best", fillcolor="#d8f1e7", color="#1baf7a"];
+  n [label="keep incumbent"];
+  sv [label="save state.json (resume point)"];
+  out [label="per-N optimum + history"];
+  s->c->b->q->e0->loop->cf->d; d->y [label=" yes"]; d->n [label=" no"]; y->sv; n->sv;
+  sv->b [label=" next block", style=dashed, constraint=false]; sv->out [label=" after 2 cycles"];
+}

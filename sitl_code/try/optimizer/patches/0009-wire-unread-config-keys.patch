@@ -1,0 +1,75 @@
+--- a/role_allocation.py	2026-09-24 19:35:20.706769297 +0530
++++ b/role_allocation.py	2026-09-24 19:35:36.572124107 +0530
+@@ -27,9 +27,16 @@
+ #   faker : largest offset. Works only to corner / throw off the enemy
+ #           on the less-likely paths -- not expected to close the kill
+ #           itself.
++# CHANGE 2026-09-24 (approved by user): read from swarm_config
++# (alpha_wing_deg / alpha_faker_deg) instead of literals. The config keys
++# existed but nothing read them, so a trial that set them changed nothing.
++# Same defaults (30 / 65 deg). Deviated_Pursuit and cordon_formation import
++# these names, so they pick the configured values up too.
++import swarm_config as _swarm_config
++_C = _swarm_config.load()
+ ALPHA_MAIN  = 0.0
+-ALPHA_WING  = np.deg2rad(30.0)
+-ALPHA_FAKER = np.deg2rad(65.0)
++ALPHA_WING  = _C.alpha_wing
++ALPHA_FAKER = _C.alpha_faker
+ 
+ _ROLE_CODE = {'anchor': 3, 'attacker': 1, 'support': 2, 'transit': 0}
+ 
+--- a/Neutralization_Behaviour.py	2026-09-24 19:35:20.706769297 +0530
++++ b/Neutralization_Behaviour.py	2026-09-24 19:35:36.574124152 +0530
+@@ -243,7 +243,10 @@
+ 
+     if not formation_ready:
+         nav_vec = cordon_pt - pos_i
+-        return patrol_behaviour.saturate(1.5 * nav_vec, p.v_max * STAGING_SPEED_FRAC)
++        # CHANGE 2026-09-24 (approved by user): p.staging_speed_frac (config)
++        # instead of the STAGING_SPEED_FRAC literal; same default 0.6.
++        return patrol_behaviour.saturate(
++            1.5 * nav_vec, p.v_max * getattr(p, 'staging_speed_frac', STAGING_SPEED_FRAC))
+ 
+     if sub_role == 'main':
+         return PP_FF.f_pure_pursuit(pos_i, epos_2d, p.v_max)
+@@ -481,7 +484,11 @@
+     # both DP's cutoff points and PP's cordon points for now -- see
+     # cordon_formation.assign_cordon_points for the theory on giving PP
+     # its own independently-tuned radius later.
+-    cutoff_radius = float(np.clip(p.rho_det_max * 0.15, 4.0, 12.0))
++    # CHANGE 2026-09-24 (approved by user): scale/min/max from config
++    # (cutoff_radius_scale/min/max) -- the keys existed, unread. Same defaults.
++    cutoff_radius = float(np.clip(p.rho_det_max * getattr(p, 'cutoff_radius_scale', 0.15),
++                                  getattr(p, 'cutoff_radius_min', 4.0),
++                                  getattr(p, 'cutoff_radius_max', 12.0)))
+ 
+     cutoff_pts = {}
+     cordon_pts = {}
+@@ -493,7 +500,10 @@
+     elif move_law == 'PP' and len(atk_idx) > 0:
+         cordon_pts = cordon_formation.assign_cordon_points(
+             atk_idx, epos_2d, evel_2d, sub_roles, side, cordon_radius=cutoff_radius)
+-        formation_ready, _spread = formation_readiness(dpos_2d, atk_idx, cordon_pts)
++        # CHANGE 2026-09-24 (approved by user): margin from config
++        # (formation_margin, default 1.05), was the function default.
++        formation_ready, _spread = formation_readiness(
++            dpos_2d, atk_idx, cordon_pts, margin=getattr(p, 'formation_margin', 1.05))
+ 
+     support_slots = _support_ring(dpos_2d, roles, anchor_idx, atk_idx, p)
+ 
+--- a/code_swarm_go2.py	2026-09-24 19:35:20.706769297 +0530
++++ b/code_swarm_go2.py	2026-09-24 19:35:36.574124152 +0530
+@@ -91,6 +91,12 @@
+     block_close_speed    = _CFG.block_close_speed
+     block_orbit_step_deg = _CFG.block_orbit_step_deg
+     block_brake_accel    = _CFG.block_brake_accel
++    # CHANGE 2026-09-24 (approved by user): previously-unread config keys.
++    staging_speed_frac   = _CFG.staging_speed_frac
++    formation_margin     = _CFG.formation_margin
++    cutoff_radius_scale  = _CFG.cutoff_radius_scale
++    cutoff_radius_min    = _CFG.cutoff_radius_min
++    cutoff_radius_max    = _CFG.cutoff_radius_max
+ 
+     # ── Flight-phase gate (F-7) ─────────────────────────────────────────
+     takeoff_alt          = _CFG.takeoff_alt

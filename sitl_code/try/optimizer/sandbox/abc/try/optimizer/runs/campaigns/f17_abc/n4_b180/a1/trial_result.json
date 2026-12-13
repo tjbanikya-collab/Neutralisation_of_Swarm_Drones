@@ -1,0 +1,105 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/sandbox/abc/try/optimizer/runs/campaigns/f17_abc/n4_b180/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "near miss (ground truth): px4_0-px4_1 0.59 m apart at t=36.8 s"
+  ],
+  "n": 4,
+  "enemy_spawn": [
+    -1.0,
+    -110.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9992817662305218,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 1.94,
+    "p95": 3.7,
+    "max": 3.77
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.88,
+    "first_engage": 31.0,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 7,
+    "disengagements": 6,
+    "wp_advances": 5
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 83.5,
+    "bearing_from_swarm_deg": 234.8,
+    "enemy_speed": 3.01,
+    "enemy_heading_deg": 344.5,
+    "aspect_deg": 70.3
+  },
+  "role_churn": {
+    "changes": 25,
+    "snapshots": 41,
+    "per_drone_per_min": 6.47
+  },
+  "contacts": [],
+  "avoidance": {
+    "time_frac": 0.1203,
+    "effort_mean": 0.0152,
+    "effort_p95": 0.1143,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 0.59,
+    "pair": [
+      "px4_0",
+      "px4_1"
+    ],
+    "t_s": 36.8,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  }
+}

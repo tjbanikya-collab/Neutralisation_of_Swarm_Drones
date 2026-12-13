@@ -1,0 +1,14 @@
+source     : /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n8/n8_joint_c2_switching_ab84216852/7ca60fe3ff_n8_ring110_b045_s1_e3/a1/swarm_config.yaml
+num_drones : 8  (+1 enemy = 9 vehicles)
+spawns     :
+   px4_0: E=    7.84  N=    0.00
+   px4_1: E=    5.54  N=    5.54
+   px4_2: E=    0.00  N=    7.84
+   px4_3: E=   -5.54  N=    5.54
+   px4_4: E=   -7.84  N=    0.00
+   px4_5: E=   -5.54  N=   -5.54
+   px4_6: E=   -0.00  N=   -7.84
+   px4_7: E=    5.54  N=   -5.54
+   px4_8: E=   76.78  N=   77.28 [enemy]
+frozen     : {'v_max': 10.0, 'rho_kill': 2.5, 'DT': 0.1, 'enemy_v_max': 10.0, 'enemy_rho_det': 15.0}
+enemy_seed: 1

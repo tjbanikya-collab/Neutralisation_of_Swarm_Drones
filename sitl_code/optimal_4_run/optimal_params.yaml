@@ -1,0 +1,73 @@
+# optimal_params.yaml -- EVERY configurable value for the N=4 optimal run.
+#
+#   tuned  = set by the optimizer (final incumbent, see tuned_values.yaml)
+#   fixed  = not searched; the production value used in every search trial
+#
+# swarm_config.py's §2-frozen mission specs are NOT here (they cannot be set
+# from a file): v_max=10.0, rho_kill=2.5, DT=0.1, enemy_v_max=10.0, enemy_rho_det=15.0.
+#
+# enemy_spawn is overwritten per scenario by set_scenario.py, which writes the
+# swarm_config.yaml the nodes actually load. Do not edit swarm_config.yaml by hand.
+
+num_drones:                4                      # fixed
+k_yaw:                     0.7469281894389137     # tuned
+omega_max_deg:             21.228750404944        # tuned
+confirm_ticks:             10                     # fixed
+rho_det_max:               100.0                  # fixed
+rho_det_min:               0.5                    # fixed
+rho_engage:                75.34683425221806      # tuned
+rho_disengage:             84.21944236335659      # tuned
+risk_trail_enter:          0.9290973492380696     # tuned
+risk_trail_exit:           1.0                    # tuned
+futility_enter:            0.598763652647078      # tuned
+futility_exit:             0.6456441658026725     # tuned
+futility_dist_scale:       100.0                  # fixed
+futility_window_s:         2.1099845218206337     # tuned
+futility_closing_ref:      2.3334038560430526     # tuned
+alpha_wing_deg:            35.98152198904648      # tuned
+alpha_faker_deg:           77.9835074452107       # tuned
+cutoff_radius_scale:       0.2746814718951334     # tuned
+cutoff_radius_min:         4.0                    # fixed
+cutoff_radius_max:         12.0                   # fixed
+dp_range_enter:            38.03894899381947      # tuned
+dp_range_exit:             34.29147996752359      # tuned
+reduced_team_risk:         0.8385823068381482     # tuned
+wing_mode:                 block                  # fixed
+block_standoff:            30.7511299727748       # tuned
+block_ready_tol:           3.898015427639636      # tuned
+block_max_wait_s:          16.72185618433671      # tuned
+block_close_speed:         5.291687867427441      # tuned
+block_orbit_step_deg:      40.0                   # fixed
+block_brake_accel:         1.5637268793667998     # tuned
+formation_d:               5.0                    # fixed
+formation_margin:          1.1489704513942371     # tuned
+formation_min_spacing:     6.0                    # fixed
+formation_lookahead_max:   10.0                   # fixed
+formation_hysteresis:      0.15                   # fixed
+patrol_mode:               virtual_structure      # fixed
+formation_speed_frac:      0.9153781036286022     # tuned
+formation_k:               0.8173392686357395     # tuned
+guard_enabled:             true                   # fixed
+guard_d_min:               1.5                    # fixed
+guard_a_brake:             6.0                    # fixed
+guard_tau:                 0.3                    # fixed
+guard_k_push:              2.0                    # fixed
+role_hysteresis:           0.15                   # fixed
+subrole_hysteresis:        0.15                   # fixed
+flank_swap_margin_m:       3.0                    # fixed
+staging_speed_frac:        0.635189268649313      # tuned
+rho_safe:                  3.0                    # fixed
+rho_obs_safe:              4.0                    # fixed
+rep_gain_drone:            2.0                    # fixed
+rep_gain_obstacle:         5.0                    # fixed
+a_max:                     8.0                    # fixed
+rho_sensor:                10.0                   # fixed
+waypoint_advance_dist:     10.0                   # fixed
+takeoff_alt:               10.0                   # fixed
+takeoff_alt_tol:           1.5                    # fixed
+takeoff_settle_ticks:      10                     # fixed
+k_alt:                     1.0                    # fixed
+v_z_max:                   3.0                    # fixed
+spawn_spacing:             5.0                    # fixed
+spawn_z:                   0.0                    # fixed
+enemy_spawn:               [100.0, 100.0]         # fixed

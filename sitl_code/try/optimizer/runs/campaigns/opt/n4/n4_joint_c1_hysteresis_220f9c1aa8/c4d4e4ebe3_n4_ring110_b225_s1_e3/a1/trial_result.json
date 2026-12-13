@@ -1,0 +1,286 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n4/n4_joint_c1_hysteresis_220f9c1aa8/c4d4e4ebe3_n4_ring110_b225_s1_e3/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "inside rho_safe: px4_0-px4_3 2.31 m (rho_safe 3.0 m)"
+  ],
+  "n": 4,
+  "enemy_spawn": [
+    -78.78,
+    -78.28
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 1,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9997435657753786,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.22,
+    "p95": 5.19,
+    "max": 6.5
+  },
+  "guard_hits": 27,
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 14.03,
+    "first_engage": 34.3,
+    "kill": 45.2,
+    "engage_to_kill_s": 10.9,
+    "engagements": 1,
+    "disengagements": 0,
+    "wp_advances": 7
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 88.8,
+    "bearing_from_swarm_deg": 254.0,
+    "enemy_speed": 2.98,
+    "enemy_heading_deg": 55.4,
+    "aspect_deg": 18.6
+  },
+  "role_churn": {
+    "changes": 2,
+    "snapshots": 11,
+    "per_drone_per_min": 3.0
+  },
+  "contacts": [],
+  "avoidance": {
+    "time_frac": 0.0083,
+    "effort_mean": 0.0008,
+    "effort_p95": 0.0,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 2.31,
+    "pair": [
+      "px4_0",
+      "px4_3"
+    ],
+    "t_s": 46.2,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  },
+  "kill_check": {
+    "closest": "px4_1",
+    "dist_2d": 2.66,
+    "dist_3d": 2.66,
+    "geometry_verified": true,
+    "source": "groundtruth",
+    "genuine": true
+  },
+  "metrics": {
+    "grid": {
+      "t0_s": -0.14,
+      "t1_s": 54.66,
+      "ticks": 549,
+      "flight_s": 40.6,
+      "engaged_s": 10.9
+    },
+    "modes": {
+      "engagements": 1,
+      "switches": 1,
+      "switches_per_min": 1.48,
+      "flaps": 0,
+      "fast_reengagements": 0,
+      "exit_causes": {
+        "kill": 1
+      },
+      "dwell_s": {
+        "mean": 10.9,
+        "p95": 10.9,
+        "max": 10.9
+      },
+      "list": [
+        {
+          "start_s": 34.3,
+          "end_s": 45.2,
+          "dur_s": 10.9,
+          "end": "kill",
+          "cause": [
+            "kill"
+          ],
+          "cause_inferred": false,
+          "entry": {
+            "risk_trail": 0.0,
+            "futility": 0.392
+          },
+          "exit": null
+        }
+      ]
+    },
+    "encirclement": {
+      "ticks": 109,
+      "gap_att_deg": {
+        "mean": 236.985,
+        "p95": 350.076,
+        "max": 351.868
+      },
+      "gap_all_deg": {
+        "mean": 245.468,
+        "p95": 352.354,
+        "max": 352.951
+      },
+      "enclosed_frac": 0.406,
+      "escape": {
+        "mean": 0.932,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "centroid_offset": {
+        "mean": 0.698,
+        "p95": 0.999,
+        "max": 0.999
+      },
+      "attacker_range_m": {
+        "mean": 30.951,
+        "p95": 63.04,
+        "max": 69.023
+      },
+      "min_enemy_dist_m": 1.616,
+      "crossing": {
+        "t_s": 41.56,
+        "engaged": true,
+        "since_engage_s": 7.25,
+        "escape": 1.0,
+        "centroid_offset": 0.338,
+        "gap_all_deg": 158.0,
+        "gap_att_deg": 158.0,
+        "attackers": 3,
+        "enemy_speed": 3.04
+      },
+      "opportunity": true,
+      "rho_det_max": 100.0
+    },
+    "transition": {
+      "accel_rms": 3.759,
+      "heading_rate_rms_dps": 32.661,
+      "tortuosity": 1.207,
+      "avoid_frac": 0.0,
+      "min_sep_m": 4.473,
+      "windows": 1
+    },
+    "recovery": {
+      "v_ref": 8.1,
+      "v_ref_source": "measured",
+      "tol_form_m": 1.0,
+      "aborts": 0,
+      "abort_time_lost_s": null,
+      "abort_recover_s": null,
+      "aborts_censored": 0,
+      "list": [
+        {
+          "after": "kill",
+          "censored": false,
+          "reason": null,
+          "time_to_recover_s": 6.95,
+          "progress_lost_m": 27.3,
+          "time_lost_s": 3.37,
+          "max_route_dev_m": 11.3
+        }
+      ]
+    },
+    "formation": {
+      "R_m": 5.0,
+      "fixed_orientation": true,
+      "join_route_s": 6.1,
+      "steady_s": 16.8,
+      "shape_s": 22.8,
+      "form_err_m": {
+        "mean": 0.08,
+        "p95": 0.205,
+        "max": 0.99
+      },
+      "form_err_frac_R": 0.016,
+      "route_cross_m": {
+        "mean": 0.779,
+        "p95": 1.656,
+        "max": 2.828
+      }
+    },
+    "resource": {
+      "engaged_s": 10.9,
+      "engaged_frac": 0.268,
+      "attackers_mean": 3.0,
+      "attackers_max": 3,
+      "support_mean": 0.0,
+      "anchor_mean": 1.0,
+      "attacker_s": 30.3,
+      "dist_engaged_m": 339.8
+    },
+    "spacing": {
+      "min_m": 2.31,
+      "p05_m": 4.56,
+      "median_m": 7.04,
+      "below_rho_safe_frac": 0.02,
+      "rho_safe": 3.0
+    },
+    "yaw": {
+      "cue_frac": 0.143,
+      "sat_frac": 0.086,
+      "climb_cues": 0,
+      "slow_cue_frac": 0.03,
+      "track_err_cued": 0.516,
+      "track_err_uncued": 0.685,
+      "derail_excess": -0.169,
+      "cmd_lag_s": 0.7,
+      "track_err_all": {
+        "mean": 0.6,
+        "p95": 1.566,
+        "max": 4.263
+      },
+      "omega_max_dps": 35.7,
+      "cue_point_err_deg": {
+        "mean": 12.27,
+        "p95": 52.014,
+        "max": 143.031
+      },
+      "cue_on_target_frac": 0.72,
+      "cue_facing_away_frac": 0.0
+    },
+    "source": "groundtruth",
+    "config_source": "config_full.json"
+  }
+}

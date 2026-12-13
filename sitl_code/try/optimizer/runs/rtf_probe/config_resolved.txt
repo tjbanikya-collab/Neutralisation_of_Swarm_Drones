@@ -1,0 +1,10 @@
+source     : built-in defaults
+num_drones : 5  (+1 enemy = 6 vehicles)
+spawns     :
+   px4_0: E=   -2.00  N=   -1.00
+   px4_1: E=    0.00  N=   -1.00
+   px4_2: E=    2.00  N=   -1.00
+   px4_3: E=   -2.00  N=    1.00
+   px4_4: E=    0.00  N=    1.00
+   px4_5: E=  100.00  N=  100.00 [enemy]
+frozen     : {'v_max': 10.0, 'rho_kill': 2.5, 'DT': 0.1, 'enemy_v_max': 10.0, 'enemy_rho_det': 15.0}

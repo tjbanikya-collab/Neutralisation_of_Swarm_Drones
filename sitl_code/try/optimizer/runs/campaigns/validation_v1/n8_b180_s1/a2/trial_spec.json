@@ -1,0 +1,29 @@
+{
+  "n": 8,
+  "duration": 90,
+  "stop_on_kill": 5,
+  "scenario": "ring110_b180",
+  "seed": 1,
+  "params": {},
+  "enemy_spawn": [
+    -1.0,
+    -110.5
+  ],
+  "id": "n8_b180_s1",
+  "attempt": 2,
+  "slot": 2,
+  "cmd": [
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/run_isolated.sh",
+    "2",
+    "-c",
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/validation_v1/n8_b180_s1/a2/swarm_config.yaml",
+    "-o",
+    "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/validation_v1/n8_b180_s1/a2",
+    "-d",
+    "90",
+    "--seed",
+    "1",
+    "--stop-on-kill",
+    "5"
+  ]
+}

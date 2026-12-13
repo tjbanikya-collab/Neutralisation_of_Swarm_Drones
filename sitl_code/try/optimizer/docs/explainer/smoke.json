@@ -1,0 +1,37 @@
+{
+ "min_per_candidate": 6.0,
+ "widths": [
+  0.34,
+  0.66
+ ],
+ "table": [
+  [
+   "Check",
+   "Result"
+  ],
+  [
+   "Block 1 (yaw): 2 candidates \u00d7 8 trials",
+   "16/16 OK first time, 0 retries, 10.9 min. Scores 0.408 (incumbent) and 0.406 (TPE sample); kill rate 0.5 each; 0 flight failures."
+  ],
+  [
+   "Campaign folder, state file, Optuna DB",
+   "runs/campaigns/opt/n5/\u2026_c1_yaw_\u2026, runs/optuna/n5_joint_smoke_state.json and .db all written; `show` prints history and the incumbent vs defaults."
+  ],
+  [
+   "Stop (Ctrl-C) mid-batch, block 2 (hysteresis)",
+   "Driver stopped after 3 trials had finished; running trials marked INTERRUPTED; no next batch started; 0 simulator processes left."
+  ],
+  [
+   "Resume",
+   "Same batch folder reopened; finished trials skipped ('2 already final'); only the rest re-flown; both candidates scored 8/8."
+  ],
+  [
+   "Simulator faults",
+   "3 INVALID_SIM retries in block 2 (real-time factor sag, one IMU starvation) \u2014 all recovered by retry."
+  ]
+ ],
+ "notes": [
+  "<b>Finding: one collision dominates a candidate's score.</b> The yaw-block winner was re-measured as the incumbent of the hysteresis block \u2014 same parameters, same 8 scenarios. It scored 0.406 the first time and 0.574 the second. Seven of the eight trials repeated closely (e.g. 0.522 \u2192 0.516, 0.438 \u2192 0.438, 0.463 \u2192 0.457); the eighth had a swarm\u2013swarm collision (FLIGHT_FAIL, cost 1.5) the second time and not the first. So common random numbers make trials <i>nearly</i> repeatable, but whether a close pass becomes a contact is not repeatable, and one contact moves an 8-trial mean by \u2248 0.14.",
+  "<b>Consequence and fix.</b> The yaw block adopted its winner on a 0.0014 difference, and the hysteresis block on 0.03 \u2014 both well inside that noise. Agreed with the user and implemented before the long runs: a block winner is re-flown together with the incumbent and adopted only if it still wins on the pooled trials (\u00a77). Also fixed: an interrupted attempt no longer uses up a trial's simulator-fault retries."
+ ]
+}

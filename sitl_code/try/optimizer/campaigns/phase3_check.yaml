@@ -1,0 +1,15 @@
+# Phase 3 check (2026-09-22, approved by the user: "1-2 check trials").
+# NOT the validation campaign. Only verifies, end to end on the applied
+# F-17 code: the new setpoints.csv recording, config_full.json, the
+# disengage-cause log line, and metrics.py / cost.py on fresh data.
+# Same geometry as two F-17 sandbox trials, so numbers are comparable.
+name: phase3_check
+stacks: 2
+stagger_s: 20
+retries: 1
+defaults:
+  duration: 90
+  stop_on_kill: 5
+trials:
+  - {id: n5_b090, n: 5, scenario: ring110_b090, seed: 1}
+  - {id: n3_b000, n: 3, scenario: ring110_b000, seed: 1}

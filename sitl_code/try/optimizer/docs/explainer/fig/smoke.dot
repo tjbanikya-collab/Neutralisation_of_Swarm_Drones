@@ -1,0 +1,14 @@
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.28;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, color="#8a8984", fillcolor="#f4f3ef", margin="0.16,0.06"];
+  edge [fontname="Helvetica", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+  a [label="unit / offline checks\nassignment = brute force · N propagation\nmetrics known-answer tests · fake-evaluator resume test"];
+  b [label="dry runs at defaults — validation_v1\n80 trials, N = 3…8  (SPEC §6.3 gate)"];
+  c [label="engagement rework check — rework_check\n32 trials, cordon vs wing blocking"];
+  d [label="enemy probe — 1 trial per enemy type"];
+  e [label="SMOKE SEARCH (N = 5, tag smoke)\n1 block × 2 candidates × 8 trials", fillcolor="#dbe8f8", color="#2a78d6"];
+  f [label="checks: both candidates scored · campaign dir · state file · `show`", shape=diamond, style="filled", fillcolor="#fdf3d6"];
+  g [label="Ctrl-C mid-batch → no orphan stack\n→ `run` again resumes the same batch", shape=diamond, style="filled", fillcolor="#fdf3d6"];
+  h [label="FULL SEARCHES\nN = 5, 3, 4, 6, 8 (joint) + N = 5 isolated", fillcolor="#d8f1e7", color="#1baf7a"];
+  a->b->c->d->e->f; f->g [label=" pass"]; g->h [label=" pass"];
+}

@@ -1,0 +1,166 @@
+{
+ "n": 5,
+ "mode": "isolated",
+ "incumbent": {
+  "block_brake_accel": 3.0,
+  "risk_trail_exit": 0.9783421468662595,
+  "alpha_faker_deg": 65.0,
+  "omega_max_deg": 30.0,
+  "staging_speed_frac": 0.42992213966237447,
+  "risk_trail_enter": 0.8309486559655832,
+  "formation_speed_frac": 0.9700171465682431,
+  "rho_disengage": 89.85076868169806,
+  "block_ready_tol": 5.0,
+  "k_yaw": 1.5,
+  "rho_engage": 51.59090923046732,
+  "formation_k": 1.69645696289544,
+  "cutoff_radius_scale": 0.15,
+  "futility_enter": 0.6739813085407999,
+  "futility_exit": 0.7497170709771175,
+  "futility_closing_ref": 2.9433855912263933,
+  "formation_margin": 1.5111054242372028,
+  "dp_range_exit": 16.9956615636352,
+  "alpha_wing_deg": 30.0,
+  "reduced_team_risk": 0.3564071443272099,
+  "futility_window_s": 3.29461388738061,
+  "block_standoff": 20.0,
+  "block_close_speed": 6.0,
+  "dp_range_enter": 37.24517383688634,
+  "block_max_wait_s": 10.0
+ },
+ "incumbent_cost": 0.3597116305929609,
+ "step": 6,
+ "history": [
+  {
+   "step": 0,
+   "cycle": 1,
+   "block": "yaw",
+   "best_cost": 0.41127590713296514,
+   "incumbent_cost_measured": 0.41127590713296514,
+   "adopted": false,
+   "confirm": null,
+   "kill_rate": 0.5,
+   "fail_rate": 0.0
+  },
+  {
+   "step": 1,
+   "cycle": 1,
+   "block": "hysteresis",
+   "best_cost": 0.409103270498433,
+   "incumbent_cost_measured": 0.4137260172620779,
+   "adopted": true,
+   "confirm": {
+    "best_first": 0.3054369814368993,
+    "best_repeat": 0.5127695595599666,
+    "best_pooled": 0.409103270498433,
+    "inc_first": 0.3992281795722519,
+    "inc_repeat": 0.42822385495190396,
+    "inc_pooled": 0.4137260172620779,
+    "campaign": "opt/n5/n5_isolated_c1_hysteresis_confirm_f54a0716d2"
+   },
+   "kill_rate": 1.0,
+   "fail_rate": 0.0
+  },
+  {
+   "step": 2,
+   "cycle": 1,
+   "block": "guidance",
+   "best_cost": 0.5003113945880056,
+   "incumbent_cost_measured": 0.49032387192989757,
+   "adopted": false,
+   "confirm": {
+    "best_first": 0.3363574613890098,
+    "best_repeat": 0.6642653277870012,
+    "best_pooled": 0.5003113945880056,
+    "inc_first": 0.5294900391942301,
+    "inc_repeat": 0.45115770466556504,
+    "inc_pooled": 0.49032387192989757,
+    "campaign": "opt/n5/n5_isolated_c1_guidance_confirm_d9f846ddb4"
+   },
+   "kill_rate": 0.875,
+   "fail_rate": 0.0
+  },
+  {
+   "step": 3,
+   "cycle": 1,
+   "block": "transition",
+   "best_cost": 0.46672017287159007,
+   "incumbent_cost_measured": 0.5810115583851885,
+   "adopted": true,
+   "confirm": {
+    "best_first": 0.3868426020081633,
+    "best_repeat": 0.5465977437350169,
+    "best_pooled": 0.46672017287159007,
+    "inc_first": 0.5829529357997222,
+    "inc_repeat": 0.5790701809706548,
+    "inc_pooled": 0.5810115583851885,
+    "campaign": "opt/n5/n5_isolated_c1_transition_confirm_2d47146b02"
+   },
+   "kill_rate": 0.75,
+   "fail_rate": 0.0
+  },
+  {
+   "step": 4,
+   "cycle": 1,
+   "block": "switching",
+   "best_cost": 0.46811703559019735,
+   "incumbent_cost_measured": 0.49103726912825835,
+   "adopted": true,
+   "confirm": {
+    "best_first": 0.3827348145782659,
+    "best_repeat": 0.5534992566021287,
+    "best_pooled": 0.46811703559019735,
+    "inc_first": 0.4160280869726407,
+    "inc_repeat": 0.566046451283876,
+    "inc_pooled": 0.49103726912825835,
+    "campaign": "opt/n5/n5_isolated_c1_switching_confirm_d6a6806599"
+   },
+   "kill_rate": 0.5,
+   "fail_rate": 0.0
+  },
+  {
+   "step": 5,
+   "block": "combined",
+   "cost": 0.3597116305929609,
+   "kill_rate": 0.75,
+   "fail_rate": 0.0
+  }
+ ],
+ "block_winners": {
+  "yaw": {
+   "k_yaw": 1.5,
+   "omega_max_deg": 30.0
+  },
+  "hysteresis": {
+   "rho_engage": 51.59090923046732,
+   "rho_disengage": 89.85076868169806,
+   "risk_trail_enter": 0.8309486559655832,
+   "risk_trail_exit": 0.9783421468662595,
+   "futility_enter": 0.6739813085407999,
+   "futility_exit": 0.7497170709771175,
+   "futility_window_s": 3.29461388738061,
+   "futility_closing_ref": 2.9433855912263933
+  },
+  "guidance": {
+   "alpha_wing_deg": 30.0,
+   "alpha_faker_deg": 65.0,
+   "cutoff_radius_scale": 0.15,
+   "block_standoff": 20.0,
+   "block_ready_tol": 5.0,
+   "block_max_wait_s": 10.0,
+   "block_close_speed": 6.0,
+   "block_brake_accel": 3.0
+  },
+  "transition": {
+   "formation_margin": 1.5111054242372028,
+   "staging_speed_frac": 0.42992213966237447,
+   "formation_speed_frac": 0.9700171465682431,
+   "formation_k": 1.69645696289544
+  },
+  "switching": {
+   "dp_range_enter": 37.24517383688634,
+   "dp_range_exit": 16.9956615636352,
+   "reduced_team_risk": 0.3564071443272099
+  }
+ }
+}

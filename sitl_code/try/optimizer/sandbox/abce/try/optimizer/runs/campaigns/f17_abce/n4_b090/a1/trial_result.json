@@ -1,0 +1,120 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/sandbox/abce/try/optimizer/runs/campaigns/f17_abce/n4_b090/a1",
+  "status": "FLIGHT_FAIL",
+  "reasons": [
+    "mid-air collision (ground truth): px4_0-px4_1 0.47 m at t=82.8 s"
+  ],
+  "warnings": [],
+  "n": 4,
+  "enemy_spawn": [
+    109.0,
+    -0.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9988393486768375,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.15,
+    "p95": 4.15,
+    "max": 6.02
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 14.01,
+    "first_engage": 21.7,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 7,
+    "disengagements": 6,
+    "wp_advances": 3
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 87.9,
+    "bearing_from_swarm_deg": 119.1,
+    "enemy_speed": 3.06,
+    "enemy_heading_deg": 279.8,
+    "aspect_deg": 19.3
+  },
+  "role_churn": {
+    "changes": 8,
+    "snapshots": 49,
+    "per_drone_per_min": 1.79
+  },
+  "contacts": [
+    {
+      "pair": [
+        "px4_0",
+        "px4_1"
+      ],
+      "t_s": 82.8,
+      "min_m": 0.47,
+      "phase": "engaged",
+      "roles": [
+        "ATTACKER [wing]",
+        "ATTACKER [wing]"
+      ]
+    }
+  ],
+  "avoidance": {
+    "time_frac": 0.1104,
+    "effort_mean": 0.0128,
+    "effort_p95": 0.1028,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 0.47,
+    "pair": [
+      "px4_0",
+      "px4_1"
+    ],
+    "t_s": 82.8,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  },
+  "collision": true
+}

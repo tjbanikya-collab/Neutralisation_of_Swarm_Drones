@@ -1,0 +1,65 @@
+--- a/patrol_behaviour.py
++++ b/patrol_behaviour.py
+@@ -116,6 +116,21 @@
+ _VS = {'n': None, 'perm': None, 'last': None}
+ 
+ 
++def reset_patrol_assignment():
++    """
++    CHANGE 2026-10-01 (F-21, approved by user): force the next patrol tick to
++    re-solve the slot assignment. Called by the swarm node when a drone's
++    flight-phase gate opens (mission release). The assignment used to be
++    solved on the very first control tick -- on the ground, before every
++    drone's position had arrived (placeholders at (0, 0)) -- and then held
++    through the climb, so at release drones flew straight to WRONG slots and
++    crossed (WORKLOG §38: wrong slots at release in 1/2/9/17/43 % of trials
++    at N=3/4/5/6/8; all 27 patrol-start contacts were in such trials).
++    Re-solving at release uses real positions, which is the identity.
++    """
++    _VS['last'] = None
++
++
+ def _patrol_virtual_structure(dpos_2d, current_wp_idx, p):
+     """
+     CHANGE 2026-09-21 (F-17, approved by user): patrol as a VIRTUAL STRUCTURE.
+--- a/code_swarm_go2.py
++++ b/code_swarm_go2.py
+@@ -765,6 +765,7 @@
+         # zero horizontal velocity and climbs on the altitude setpoint
+         # alone. Gating per-drone rather than fleet-wide so one slow
+         # climber doesn't hold up the others.
++        released_now = set()
+         for drone in self.drones:
+             if self._airborne[drone]:
+                 continue
+@@ -772,15 +773,29 @@
+                 self._alt_ok_ticks[drone] += 1
+                 if self._alt_ok_ticks[drone] >= self.p.takeoff_settle_ticks:
+                     self._airborne[drone] = True
++                    released_now.add(drone)
+                     self.get_logger().info(
+                         f'{drone} airborne at {self._alt[drone]:.1f} m '
+                         f'— mission control released')
+             else:
+                 self._alt_ok_ticks[drone] = 0
++        # CHANGE 2026-10-01 (F-21, approved by user): re-solve the patrol slot
++        # assignment on real positions at release (it was solved on the ground
++        # with placeholder positions and held -> drones crossed at release).
++        # The drone released this tick keeps zero horizontal velocity for this
++        # one tick: vel_cmds above were computed with the old assignment.
++        if released_now:
++            patrol_behaviour.reset_patrol_assignment()
+ 
+         for i, drone in enumerate(self.drones):
+-            if not self._airborne[drone]:
++            if not self._airborne[drone] or drone in released_now:
+                 vel_cmds[:, i] = np.zeros(2)
++                # CHANGE 2026-10-01 (F-21 part 2, approved by user): the slew
++                # limiter above stored the UN-gated patrol command, so during
++                # the climb each drone's _prev_vel_cmd ramped toward a hidden
++                # (wrong-slot) target and at release it carried that stale
++                # velocity for ~1.5 s (0.8 m/s per tick). Gated = at rest.
++                self._prev_vel_cmd[drone] = np.zeros(2)
+ 
+         # Camera cueing is gated on the same condition (SPEC §3.1: "must
+         # not fire while the drone is still climbing to hold altitude").

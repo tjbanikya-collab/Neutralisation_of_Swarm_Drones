@@ -1,0 +1,120 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/sandbox/abce/try/optimizer/runs/campaigns/f17_abce/n5_b090/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "inside rho_safe: px4_2-px4_3 1.25 m (rho_safe 3.0 m)"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    109.0,
+    -0.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 1,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9994036058981802,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.75,
+    "p95": 5.91,
+    "max": 6.86
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.89,
+    "first_engage": 21.6,
+    "kill": 45.9,
+    "engage_to_kill_s": 24.3,
+    "engagements": 3,
+    "disengagements": 2,
+    "wp_advances": 3
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 88.3,
+    "bearing_from_swarm_deg": 118.9,
+    "enemy_speed": 3.03,
+    "enemy_heading_deg": 279.5,
+    "aspect_deg": 19.4
+  },
+  "role_churn": {
+    "changes": 13,
+    "snapshots": 19,
+    "per_drone_per_min": 6.78
+  },
+  "contacts": [],
+  "avoidance": {
+    "time_frac": 0.1798,
+    "effort_mean": 0.0236,
+    "effort_p95": 0.1962,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 1.25,
+    "pair": [
+      "px4_2",
+      "px4_3"
+    ],
+    "t_s": 42.8,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  },
+  "kill_check": {
+    "closest": "px4_4",
+    "dist_2d": 2.09,
+    "dist_3d": 2.09,
+    "geometry_verified": true,
+    "source": "groundtruth",
+    "genuine": true
+  }
+}

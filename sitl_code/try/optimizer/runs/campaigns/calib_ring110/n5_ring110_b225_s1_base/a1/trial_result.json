@@ -1,0 +1,99 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/calib_ring110/n5_ring110_b225_s1_base/a1",
+  "status": "OK",
+  "reasons": [],
+  "warnings": [
+    "COLLISION: px4_0-px4_1 0.21 m apart at t=79.4 s",
+    "1 overrun(s) before airborne"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    -78.78,
+    -78.28
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.999546955342491,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.72,
+    "p95": 4.43,
+    "max": 5.15
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.3,
+    "enemy_airborne": 14.11,
+    "first_engage": 18.3,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 9,
+    "disengagements": 9,
+    "wp_advances": 1
+  },
+  "overruns": {
+    "total": 1,
+    "after_airborne": 0
+  },
+  "engage_geometry": {
+    "range_m": 85.5,
+    "bearing_from_swarm_deg": 232.4,
+    "enemy_speed": 3.12,
+    "enemy_heading_deg": 20.3,
+    "aspect_deg": 32.1
+  },
+  "min_separation": {
+    "m": 0.21,
+    "pair": [
+      "px4_0",
+      "px4_1"
+    ],
+    "t_s": 79.4,
+    "rho_safe": 3.0
+  }
+}

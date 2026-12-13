@@ -1,0 +1,113 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/collisions_vs_n/n3_b000/a1",
+  "status": "FLIGHT_FAIL",
+  "reasons": [
+    "mid-air collision (ground truth): px4_0-px4_1 0.35 m at t=28.2 s"
+  ],
+  "warnings": [],
+  "n": 3,
+  "enemy_spawn": [
+    -1.0,
+    109.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9995357156600759,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.36,
+    "p95": 3.68,
+    "max": 4.4
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 14.03,
+    "first_engage": 25.8,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 7,
+    "disengagements": 6,
+    "wp_advances": 4
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 86.4,
+    "bearing_from_swarm_deg": 25.0,
+    "enemy_speed": 3.0,
+    "enemy_heading_deg": 184.8,
+    "aspect_deg": 20.2
+  },
+  "role_churn": {
+    "changes": 12,
+    "snapshots": 45,
+    "per_drone_per_min": 3.81
+  },
+  "contacts": [
+    {
+      "pair": [
+        "px4_0",
+        "px4_1"
+      ],
+      "t_s": 28.0,
+      "min_m": 0.35,
+      "phase": "engaged",
+      "roles": [
+        "ATTACKER [main]",
+        "ATTACKER [wing]"
+      ]
+    }
+  ],
+  "avoidance": {
+    "time_frac": 0.0239,
+    "effort_mean": 0.0067,
+    "effort_p95": 0.0,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 0.35,
+    "pair": [
+      "px4_0",
+      "px4_1"
+    ],
+    "t_s": 28.2,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  },
+  "collision": true
+}

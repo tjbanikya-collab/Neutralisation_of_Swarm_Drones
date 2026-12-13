@@ -1,0 +1,149 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/sandbox/abc/try/optimizer/runs/campaigns/f17_abc/n5_b000/a1",
+  "status": "INVALID_SIM",
+  "reasons": [
+    "gz RTF fell to 0.917",
+    "mid-air collision (ground truth): px4_0-px4_1 0.29 m at t=39.4 s"
+  ],
+  "warnings": [],
+  "n": 5,
+  "enemy_spawn": [
+    -1.0,
+    109.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 1,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9172567876429,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.18,
+    "p95": 4.54,
+    "max": 5.77
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.95,
+    "first_engage": 17.9,
+    "kill": 78.9,
+    "engage_to_kill_s": 61.0,
+    "engagements": 6,
+    "disengagements": 5,
+    "wp_advances": 1
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 85.5,
+    "bearing_from_swarm_deg": 359.8,
+    "enemy_speed": 3.09,
+    "enemy_heading_deg": 206.3,
+    "aspect_deg": 26.5
+  },
+  "role_churn": {
+    "changes": 31,
+    "snapshots": 44,
+    "per_drone_per_min": 6.2
+  },
+  "contacts": [
+    {
+      "pair": [
+        "px4_0",
+        "px4_1"
+      ],
+      "t_s": 24.5,
+      "min_m": 0.49,
+      "phase": "engaged",
+      "roles": [
+        "ATTACKER [wing]",
+        "ATTACKER [wing]"
+      ]
+    },
+    {
+      "pair": [
+        "px4_0",
+        "px4_1"
+      ],
+      "t_s": 39.4,
+      "min_m": 0.29,
+      "phase": "engaged",
+      "roles": [
+        "ATTACKER [wing]",
+        "ATTACKER [main]"
+      ]
+    }
+  ],
+  "avoidance": {
+    "time_frac": 0.0806,
+    "effort_mean": 0.0108,
+    "effort_p95": 0.0667,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 0.29,
+    "pair": [
+      "px4_0",
+      "px4_1"
+    ],
+    "t_s": 39.4,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  },
+  "collision": true,
+  "kill_check": {
+    "closest": "px4_0",
+    "dist_2d": 2.79,
+    "dist_3d": 2.79,
+    "geometry_verified": true,
+    "source": "groundtruth",
+    "genuine": true
+  }
+}

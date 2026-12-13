@@ -1,0 +1,102 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/collisions_vs_n/n5_b180/a1",
+  "status": "INVALID_SIM",
+  "reasons": [
+    "gz RTF fell to 0.818"
+  ],
+  "warnings": [
+    "near miss (ground truth): px4_0-px4_3 0.50 m apart at t=19.9 s"
+  ],
+  "n": 5,
+  "enemy_spawn": [
+    -1.0,
+    -110.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.8176696782122307,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 2.72,
+    "p95": 5.55,
+    "max": 8.1
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.1,
+    "enemy_airborne": 13.97,
+    "first_engage": 18.2,
+    "kill": null,
+    "engage_to_kill_s": null,
+    "engagements": 5,
+    "disengagements": 5,
+    "wp_advances": 1
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 84.5,
+    "bearing_from_swarm_deg": 176.1,
+    "enemy_speed": 3.01,
+    "enemy_heading_deg": 343.2,
+    "aspect_deg": 12.9
+  },
+  "min_separation": {
+    "m": 0.5,
+    "pair": [
+      "px4_0",
+      "px4_3"
+    ],
+    "t_s": 19.9,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  }
+}

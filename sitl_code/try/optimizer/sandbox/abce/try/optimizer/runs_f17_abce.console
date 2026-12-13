@@ -1,0 +1,74 @@
+[17:34:08] campaign f17_abce: 20 trials, 0 already final, 20 to run on 4 stacks (stagger 20 s)
+[17:34:08] start  slot 1  n3_b000  (attempt 1)
+[17:34:28] start  slot 2  n3_b090  (attempt 1)
+[17:34:48] start  slot 3  n3_b180  (attempt 1)
+[17:35:08] start  slot 4  n3_b270  (attempt 1)
+[17:36:37] end    slot 1  n3_b000  OK  (149.2 s)
+[17:36:37] start  slot 1  n4_b000  (attempt 1)
+[17:36:51] end    slot 4  n3_b270  OK  (103.2 s)  kill 42.3s @ 1.42 m
+[17:36:54] end    slot 2  n3_b090  OK  (146.2 s)
+[17:36:57] start  slot 2  n4_b090  (attempt 1)
+[17:37:14] end    slot 3  n3_b180  INVALID_SIM -> retry  (146.3 s)  [1 accel timeouts (PX4 starved of IMU data); mid-air collision (ground truth): px4_1-px4_2 0.49 m at t=65.6 s]
+[17:37:17] start  slot 3  n4_b180  (attempt 1)
+[17:37:37] start  slot 4  n4_b270  (attempt 1)
+[17:38:10] end    slot 1  n4_b000  FLIGHT_FAIL  (93.2 s)  kill 29.0s @ None m  [px4_0 attitude failure x1; px4_0 failsafe x1]
+[17:38:10] start  slot 1  n5_b000  (attempt 1)
+[17:39:22] end    slot 2  n4_b090  FLIGHT_FAIL  (145.2 s)  [mid-air collision (ground truth): px4_0-px4_1 0.47 m at t=82.8 s]
+[17:39:22] start  slot 2  n5_b090  (attempt 1)
+[17:39:23] end    slot 4  n4_b270  OK  (106.2 s)  kill 41.7s @ 0.94 m
+[17:39:42] end    slot 3  n4_b180  OK  (145.2 s)
+[17:39:42] start  slot 3  n5_b180  (attempt 1)
+[17:40:02] start  slot 4  n5_b270  (attempt 1)
+[17:40:43] end    slot 1  n5_b000  FLIGHT_FAIL  (152.3 s)  kill 89.6s @ 2.88 m  [mid-air collision (ground truth): px4_1-px4_2 0.34 m at t=82.6 s]
+[17:40:43] start  slot 1  n6_b000  (attempt 1)
+[17:41:20] end    slot 2  n5_b090  OK  (117.2 s)  kill 45.9s @ 2.09 m
+[17:41:20] start  slot 2  n6_b090  (attempt 1)
+[17:41:27] end    slot 3  n5_b180  FLIGHT_FAIL  (104.2 s)  kill 37.8s @ 2.51 m  [mid-air collision (ground truth): px4_0-px4_2 0.39 m at t=36.1 s]
+[17:41:40] start  slot 3  n6_b180  (attempt 1)
+[17:42:19] end    slot 1  n6_b000  INVALID_SIM -> retry  (96.1 s)  kill 24.4s @ 1.8 m  [1 accel timeouts (PX4 starved of IMU data); px4_3 attitude failure x1]
+[17:42:19] start  slot 1  n6_b270  (attempt 1)
+[17:42:32] end    slot 4  n5_b270  FLIGHT_FAIL  (149.3 s)  [px4_4 attitude failure x1; mid-air collision (ground truth): px4_3-px4_4 0.41 m at t=73.2 s]
+[17:42:39] start  slot 4  n8_b000  (attempt 1)
+[17:43:53] end    slot 2  n6_b090  FLIGHT_FAIL  (153.3 s)  [px4_4 attitude failure x1; mid-air collision (ground truth): px4_0-px4_4 0.05 m at t=81.7 s]
+[17:43:53] start  slot 2  n8_b090  (attempt 1)
+[17:44:13] end    slot 3  n6_b180  FLIGHT_FAIL  (153.3 s)  [px4_5 failsafe x1; mid-air collision (ground truth): px4_3-px4_5 0.24 m at t=85.2 s]
+[17:44:13] start  slot 3  n8_b180  (attempt 1)
+[17:44:52] end    slot 1  n6_b270  INVALID_SIM -> retry  (153.4 s)  [gz RTF fell to 0.824; mid-air collision (ground truth): px4_0-px4_3 0.23 m at t=40.1 s]
+[17:44:52] start  slot 1  n8_b270  (attempt 1)
+[17:45:15] end    slot 4  n8_b000  INVALID_SIM -> retry  (156.4 s)  kill 75.8s @ 2.35 m  [gz RTF fell to 0.709; mid-air collision (ground truth): px4_2-px4_3 0.31 m at t=35.3 s]
+[17:45:15] start  slot 4  n3_b180  (attempt 2)
+[17:46:02] end    slot 2  n8_b090  FLIGHT_FAIL  (129.3 s)  kill 45.8s @ 0.96 m  [px4_4 attitude failure x1; px4_7 attitude failure x1]
+[17:46:02] start  slot 2  n6_b000  (attempt 2)
+[17:46:57] end    slot 3  n8_b180  FLIGHT_FAIL  (164.4 s)  [px4_4 attitude failure x1; mid-air collision (ground truth): px4_0-px4_4 0.29 m at t=39.2 s]
+[17:46:57] start  slot 3  n6_b270  (attempt 2)
+[17:47:37] end    slot 1  n8_b270  INVALID_SIM -> retry  (165.4 s)  [gz RTF fell to 0.831; mid-air collision (ground truth): px4_1-px4_5 0.22 m at t=52.6 s]
+[17:47:37] start  slot 1  n8_b000  (attempt 2)
+[17:47:39] end    slot 4  n3_b180  OK  (144.3 s)
+[17:47:57] start  slot 4  n8_b270  (attempt 2)
+[17:48:40] end    slot 2  n6_b000  INVALID_SIM -> retry  (157.3 s)  [1 accel timeouts (PX4 starved of IMU data); px4_3 attitude failure x1]
+[17:48:40] start  slot 2  n6_b000  (attempt 3)
+[17:48:54] end    slot 3  n6_b270  FLIGHT_FAIL  (116.3 s)  kill 42.3s @ 0.95 m  [px4_5 attitude failure x1; mid-air collision (ground truth): px4_3-px4_5 0.35 m at t=20.4 s]
+[17:50:21] end    slot 1  n8_b000  FLIGHT_FAIL  (163.3 s)  [px4_2 attitude failure x1; px4_7 attitude failure x1]
+[17:50:29] end    slot 2  n6_b000  OK  (109.2 s)  kill 38.9s @ 2.49 m
+[17:50:38] end    slot 4  n8_b270  FLIGHT_FAIL  (160.4 s)  [mid-air collision (ground truth): px4_4-px4_7 0.23 m at t=21.9 s]
+trial                                    status       try  engage   kill kill d   rng   brg aspect min sep   wall
+n3_b000                                  OK             1    17.9 - -    85   360     26    0.98    149
+n3_b090                                  OK             1    22.0 - -    85   120     20    1.05    146
+n3_b180                                  OK             2    31.2 - -    83   235     70    0.66    144
+n3_b270                                  OK             1    35.2   42.3   1.42    84   288     21    0.85    103
+n4_b000                                  FLIGHT_FAIL    1    17.9   29.0 -    87   360     26    0.48     93
+n4_b090                                  FLIGHT_FAIL    1    21.7 - -    88   119     19    0.47    145
+n4_b180                                  OK             1    31.2 - -    84   234     70    0.55    145
+n4_b270                                  OK             1    34.9   41.7   0.94    86   287     20    1.73    106
+n5_b000                                  FLIGHT_FAIL    1    17.9   89.6   2.88    86   360     26    0.34    152
+n5_b090                                  OK             1    21.6   45.9   2.09    88   119     19    1.25    117
+n5_b180                                  FLIGHT_FAIL    1    31.1   37.8   2.51    84   235     71    0.39    104
+n5_b270                                  FLIGHT_FAIL    1    34.9 - -    87   287     19    0.41    149
+n6_b000                                  OK             3    17.8   38.9   2.49    88   360     26    0.52    109
+n6_b090                                  FLIGHT_FAIL    1    22.0 - -    86   120     21    0.05    153
+n6_b180                                  FLIGHT_FAIL    1    31.1 - -    86   234     70    0.24    153
+n6_b270                                  FLIGHT_FAIL    2    35.1   42.3   0.95    88   286     19    0.35    116
+n8_b000                                  FLIGHT_FAIL    2    17.8 - -    89   360     26    0.32    163
+n8_b090                                  FLIGHT_FAIL    1    21.8   45.8   0.96    90   120     21    0.36    129
+n8_b180                                  FLIGHT_FAIL    1    31.8 - -    87   236     71    0.29    164
+n8_b270                                  FLIGHT_FAIL    2    35.3 - -    90   284     17    0.23    160

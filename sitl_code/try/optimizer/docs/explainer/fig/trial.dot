@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.3;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, color="#8a8984", fillcolor="#f4f3ef", margin="0.16,0.06"];
+  edge [fontname="Helvetica", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+  a [label="campaign picks next trial\n(scenario, seed, enemy X, N, θ)"];
+  b [label="validate θ against swarm_config\n(frozen §2 keys rejected)"];
+  c [label="stray guard: no px4 / gz / node alive"];
+  d [label="bring up: XRCE agent → Gazebo → N+1 PX4\n(~35 s)"];
+  e [label="spawn gate: Gazebo poses = node spawn table?", shape=diamond, style="filled", fillcolor="#fdf3d6"];
+  f [label="start swarm node (θ) + enemy node + recorders"];
+  g [label="fly: up to 90 s\nenemy starts 110 m out on a bearing\nstop 5 s after a kill"];
+  h [label="teardown by process group; verify 0 strays"];
+  i [label="trial_summary.py → verdict", shape=diamond, style="filled", fillcolor="#fdf3d6"];
+  ok [label="OK\nscored (soft cost 0–1)", fillcolor="#d8f1e7", color="#1baf7a"];
+  ff [label="FLIGHT_FAIL\ncollision · attitude fail · failsafe\nscored at hard_fail = 1.5", fillcolor="#fbe3d9", color="#eb6834"];
+  bad [label="INVALID_SIM / INCOMPLETE / TIMEOUT\nsimulator's fault → retried (≤ 3)", fillcolor="#eeeeea"];
+  a->b->c->d->e; e->f [label=" yes"]; e->bad [label=" no"]; f->g->h->i;
+  i->ok; i->ff; i->bad; bad->a [label=" retry", style=dashed, constraint=false];
+}

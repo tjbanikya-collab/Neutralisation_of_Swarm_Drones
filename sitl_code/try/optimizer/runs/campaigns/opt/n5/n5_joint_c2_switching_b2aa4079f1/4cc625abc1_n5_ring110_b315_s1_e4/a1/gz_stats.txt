@@ -1,0 +1,4 @@
+sim_time { sec: 49 nsec: 480000000 } real_time { sec: 53 nsec: 13324547 } iterations: 12370 real_time_factor: 0.99991000809927111 step_size { nsec: 4000000 } 
+sim_time { sec: 64 nsec: 620000000 } real_time { sec: 68 nsec: 153324644 } iterations: 16155 real_time_factor: 1.0000037500140626 step_size { nsec: 4000000 } 
+sim_time { sec: 79 nsec: 760000000 } real_time { sec: 83 nsec: 293322064 } iterations: 19940 real_time_factor: 1.000825931600053 step_size { nsec: 4000000 } 
+sim_time { sec: 94 nsec: 892000000 } real_time { sec: 98 nsec: 425321593 } iterations: 23723 real_time_factor: 1.0000330010890359 step_size { nsec: 4000000 } 

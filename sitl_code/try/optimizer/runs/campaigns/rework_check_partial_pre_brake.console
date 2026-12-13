@@ -1,0 +1,23 @@
+[18:53:38] campaign rework_check: 32 trials, 0 already final, 32 to run on 4 stacks (stagger 20 s, vehicle budget 24)
+[18:53:38] start  slot 1  n8_b000_cordon  (attempt 1)
+[18:53:58] start  slot 2  n8_b000_block  (attempt 1)
+[18:54:18] start  slot 3  n5_b000_cordon  (attempt 1)
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[18:56:18] end    slot 1  n8_b000_cordon  OK  (160.5 s)
+[18:56:18] start  slot 1  n5_b000_block  (attempt 1)
+[18:56:36] end    slot 2  n8_b000_block  INVALID_SIM -> retry  (158.7 s)  [gz RTF fell to 0.738]
+[18:56:38] start  slot 2  n8_b045_cordon  (attempt 1)
+[18:56:42] end    slot 3  n5_b000_cordon  INCOMPLETE -> retry  (144.7 s)  [swarm node never came up or no telemetry recorded]
+[18:56:58] start  slot 3  n8_b045_block  (attempt 1)
+[18:57:45] signal 15: stopping all stacks
+[18:57:45] end    slot 1  n5_b000_block  INTERRUPTED  (87.3 s)  kill 28.2s @ 0.69 m  [interrupted]
+[18:57:45] end    slot 2  n8_b045_cordon  INTERRUPTED  (67.1 s)  [interrupted; swarm never fully airborne]
+[18:57:45] end    slot 3  n8_b045_block  INTERRUPTED  (47.1 s)  [interrupted; swarm node never came up or no telemetry recorded]
+trial                                    status       try  engage   kill kill d   rng   brg aspect min sep   wall
+n8_b000_cordon                           OK             1    18.2 - -    90   358     29    1.34    160
+n8_b000_block                            INVALID_SIM    1    17.9 - -    88   357     30    0.53    159
+n5_b000_cordon                           INCOMPLETE     1 - - - - - - -    145
+n5_b000_block                            INTERRUPTED    1    18.1   28.2   0.69    87   357     29    1.94     87
+n8_b045_cordon                           INTERRUPTED    1 - - - - - - -     67
+n8_b045_block                            INTERRUPTED    1 - - - - - - -     47

@@ -1,0 +1,117 @@
+# Recording scenarios (select with set_scenario.py / launch_all.sh).
+#  tested_for_recording: runs of THIS folder's launch_all.sh on 2026-10-05 -- one
+#     simulation alone with the Gazebo GUI, i.e. exactly how you record. Trust these.
+#  flown_in_optimizer: the optimizer's trials with these exact values. They ran 2-4
+#     simulations at once, and outcomes can differ from a lone run (see README).
+# Times = s after the nodes start. Add your own by copying an entry, or use
+# an ad-hoc name like go2:s1:b090 (find_scenarios.py lists candidates).
+rec1_kill_go2:
+  enemy: 2
+  seed: 1
+  enemy_spawn:
+  - -111.0
+  - -0.5
+  bearing: 270 deg on the 110 m ring
+  what: RECORDING 1 -- successful neutralization, enemy_2
+  expected: engage ~36 s, neutralized at ~47 s; no return to patrol
+  tested_for_recording:
+  - engage 36, KILL 47   (no GUI)
+  - engage 36, KILL 47
+  flown_in_optimizer:
+  - engage 36, KILL 47
+  - engage 36, KILL 47
+rec2_returns_go2:
+  enemy: 2
+  seed: 2
+  enemy_spawn:
+  - -78.78
+  - -78.28
+  bearing: 225 deg on the 110 m ring
+  what: RECORDING 2 -- two returns to patrol, enemy_2
+  expected: engage ~36 s, return ~48 s, re-engage ~49 s, return ~59 s (each return is a short turn-back; no kill within 100 s)
+  tested_for_recording:
+  - engage 36, return 48 (risk_trail), engage 49, return 59 (risk_trail)
+  - engage 36, return 48 (risk_trail), engage 49, return 59 (risk_trail)
+  flown_in_optimizer:
+  - engage 36, return 48 (risk_trail), engage 49, return 59 (risk_trail)
+rec3_go3:
+  enemy: 3
+  seed: 1
+  enemy_spawn:
+  - 76.78
+  - 77.28
+  bearing: 045 deg on the 110 m ring
+  what: RECORDING 3 -- mission vs enemy_3 (flee-nearest), ends in a kill
+  expected: engage ~19 s, neutralized at ~38-41 s
+  tested_for_recording:
+  - engage 19, KILL 41
+  flown_in_optimizer:
+  - engage 19, KILL 38
+  - engage 19, KILL 38
+rec2b_long_return_go2:
+  enemy: 2
+  seed: 1
+  enemy_spawn:
+  - -1.0
+  - 109.5
+  bearing: 000 deg on the 110 m ring
+  what: 'alternative for recording 2: ONE long, clearly visible return, then the kill'
+  expected: engage ~19 s, return ~46-49 s, ~33 s of patrol, re-engage ~81-83 s, neutralized ~96 s (let it run ~100 s)
+  tested_for_recording:
+  - engage 19, return 46 (risk_trail), engage 81, KILL 96
+  - engage 19, return 49 (risk_trail), engage 83
+  flown_in_optimizer:
+  - engage 18, return 49 (risk_trail), engage 83
+  - engage 18, return 46 (risk_trail), engage 81
+rec1b_kill_go2:
+  enemy: 2
+  seed: 1
+  enemy_spawn:
+  - -1.0
+  - -110.5
+  bearing: 180 deg on the 110 m ring
+  what: backup for recording 1 (enemy_2 kill) -- not tested for recording
+  expected: engage ~32 s, neutralized at ~42-48 s
+  tested_for_recording: []
+  flown_in_optimizer:
+  - engage 32, KILL 48
+  - engage 32, KILL 42
+rec3b_go3_evasion:
+  enemy: 3
+  seed: 2
+  enemy_spawn:
+  - -1.0
+  - -110.5
+  bearing: 180 deg on the 110 m ring
+  what: 'backup for recording 3: enemy_3 evading, 4 returns -- not tested for recording'
+  expected: engage ~33 s, returns at ~45/56/59/61 s (risk_trail, then futility), re-engage ~89 s
+  tested_for_recording: []
+  flown_in_optimizer:
+  - engage 33, return 45 (risk_trail), engage 46, return 56 (risk_trail), engage 57, return 59 (futility), engage 60, return 61 (futility), engage 89
+rec4_showcase_go5:
+  enemy: 5
+  seed: 2
+  enemy_spawn:
+  - -1.0
+  - 109.5
+  bearing: 000 deg on the 110 m ring
+  what: RECORDING 4 (video enemy go5) -- evasion, two returns, re-engagements, kill
+  expected: engage ~19 s, enemy notices at 40 m and evades, return ~30 s, long patrol, re-engage ~91 s, return ~102 s, re-engage ~103 s, enemy TIRED, neutralized ~112 s (let it run ~120 s)
+  tested_for_recording:
+  - engage 19, return 30 (risk_trail), engage 91, return 102 (risk_trail), engage 103, KILL 112
+  - engage 19, return 30 (risk_trail), engage 92, return 102 (risk_trail), engage 103, KILL 112
+  flown_in_optimizer:
+  - (none -- go5 is the video enemy, written after the optimization)
+rec4b_showcase_go5:
+  enemy: 5
+  seed: 1
+  enemy_spawn:
+  - -1.0
+  - 109.5
+  bearing: 000 deg on the 110 m ring
+  what: 'alternative go5 showcase: three returns before the kill'
+  expected: engage ~19 s, returns ~30 / ~84 / ~130 s with long patrols between, neutralized ~140 s (let it run ~150 s)
+  tested_for_recording:
+  - engage 19, return 30 (risk_trail), engage 70, return 84 (risk_trail), engage 119, return 130 (risk_trail), engage 131, KILL 140
+  flown_in_optimizer:
+  - (none -- go5 is the video enemy, written after the optimization)

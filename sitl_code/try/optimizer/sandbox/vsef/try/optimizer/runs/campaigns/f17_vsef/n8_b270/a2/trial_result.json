@@ -1,0 +1,156 @@
+{
+  "run_dir": "/home/tanjoy/Algorithm/sitl_code/try/optimizer/sandbox/vsef/try/optimizer/runs/campaigns/f17_vsef/n8_b270/a2",
+  "status": "FLIGHT_FAIL",
+  "reasons": [
+    "mid-air collision (ground truth): px4_4-px4_6 0.28 m at t=83.1 s"
+  ],
+  "warnings": [],
+  "n": 8,
+  "enemy_spawn": [
+    -111.0,
+    -0.5
+  ],
+  "seed": 1,
+  "diagnostic_only": false,
+  "vehicles": {
+    "px4_0": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_1": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_2": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_3": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_4": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_5": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_6": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_7": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    },
+    "px4_8": {
+      "armed": true,
+      "takeoff": true,
+      "attitude_failures": 0,
+      "failsafes": 0,
+      "accel_timeouts": 0
+    }
+  },
+  "rtf_min": 0.9823337105494782,
+  "spawn_check_ok": true,
+  "loop_ms": {
+    "mean": 3.68,
+    "p95": 8.12,
+    "max": 10.94
+  },
+  "node_errors": 0,
+  "node_error_lines": [],
+  "events": {
+    "swarm_airborne": 14.61,
+    "enemy_airborne": null,
+    "first_engage": 44.9,
+    "kill": 88.6,
+    "engage_to_kill_s": 43.7,
+    "engagements": 3,
+    "disengagements": 2,
+    "wp_advances": 6
+  },
+  "overruns": {
+    "total": 0,
+    "after_airborne": 0
+  },
+  "world_source": "groundtruth",
+  "engage_geometry": {
+    "range_m": 87.9,
+    "bearing_from_swarm_deg": 287.2,
+    "enemy_speed": 0.0,
+    "enemy_heading_deg": null,
+    "aspect_deg": null
+  },
+  "role_churn": {
+    "changes": 90,
+    "snapshots": 42,
+    "per_drone_per_min": 15.7
+  },
+  "contacts": [
+    {
+      "pair": [
+        "px4_4",
+        "px4_6"
+      ],
+      "t_s": 83.1,
+      "min_m": 0.28,
+      "phase": "engaged",
+      "roles": [
+        "ATTACKER [wing]",
+        "ATTACKER [faker]"
+      ]
+    }
+  ],
+  "avoidance": {
+    "time_frac": 0.0825,
+    "effort_mean": 0.0134,
+    "effort_p95": 0.1134,
+    "source": "groundtruth"
+  },
+  "min_separation": {
+    "m": 0.28,
+    "pair": [
+      "px4_4",
+      "px4_6"
+    ],
+    "t_s": 83.1,
+    "rho_safe": 3.0,
+    "source": "groundtruth"
+  },
+  "collision": true,
+  "kill_check": {
+    "closest": "px4_6",
+    "dist_2d": 1.84,
+    "dist_3d": 9.3,
+    "geometry_verified": true,
+    "source": "groundtruth",
+    "genuine": true
+  }
+}

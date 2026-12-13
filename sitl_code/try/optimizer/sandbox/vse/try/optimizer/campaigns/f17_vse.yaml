@@ -1,0 +1,27 @@
+# F-17 candidate VSE: N-scaled ring + ring spawn + VIRTUAL-STRUCTURE patrol + engagement stickiness + spread supports.
+name: f17_vse
+stacks: 4
+stagger_s: 20
+retries: 2
+defaults: {duration: 90, stop_on_kill: 5}
+trials:
+  - {id: n3_b000, n: 3, scenario: ring110_b000, seed: 1}
+  - {id: n3_b090, n: 3, scenario: ring110_b090, seed: 1}
+  - {id: n3_b180, n: 3, scenario: ring110_b180, seed: 1}
+  - {id: n3_b270, n: 3, scenario: ring110_b270, seed: 1}
+  - {id: n4_b000, n: 4, scenario: ring110_b000, seed: 1}
+  - {id: n4_b090, n: 4, scenario: ring110_b090, seed: 1}
+  - {id: n4_b180, n: 4, scenario: ring110_b180, seed: 1}
+  - {id: n4_b270, n: 4, scenario: ring110_b270, seed: 1}
+  - {id: n5_b000, n: 5, scenario: ring110_b000, seed: 1}
+  - {id: n5_b090, n: 5, scenario: ring110_b090, seed: 1}
+  - {id: n5_b180, n: 5, scenario: ring110_b180, seed: 1}
+  - {id: n5_b270, n: 5, scenario: ring110_b270, seed: 1}
+  - {id: n6_b000, n: 6, scenario: ring110_b000, seed: 1}
+  - {id: n6_b090, n: 6, scenario: ring110_b090, seed: 1}
+  - {id: n6_b180, n: 6, scenario: ring110_b180, seed: 1}
+  - {id: n6_b270, n: 6, scenario: ring110_b270, seed: 1}
+  - {id: n8_b000, n: 8, scenario: ring110_b000, seed: 1}
+  - {id: n8_b090, n: 8, scenario: ring110_b090, seed: 1}
+  - {id: n8_b180, n: 8, scenario: ring110_b180, seed: 1}
+  - {id: n8_b270, n: 8, scenario: ring110_b270, seed: 1}

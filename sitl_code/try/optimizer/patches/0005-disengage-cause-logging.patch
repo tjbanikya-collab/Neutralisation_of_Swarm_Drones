@@ -1,0 +1,50 @@
+--- try/code_swarm_go2.py
++++ try/code_swarm_go2.py  (Phase 3 cause logging -- APPLIED 2026-09-22, approved by user)
+@@ -544,6 +544,16 @@
+                          enemy_out_of_range or
+                          risk_trail >= self.p.risk_trail_exit or
+                          futility > self.p.futility_exit)
++            # CHANGE 2026-09-22 (Phase 3, approved by user): record WHICH exit
++            # condition(s) fired, for the mode-switch-cause metric (SPEC §5).
++            # The log used to say only "Disengaged", so an abort by
++            # risk_trail could not be told from one by futility. Logging
++            # only -- in_patrol above is unchanged.
++            _exit_causes = [name for name, hit in (
++                ('enemy_lost', not self.enemy_active),
++                ('out_of_range', enemy_out_of_range),
++                ('risk_trail', risk_trail >= self.p.risk_trail_exit),
++                ('futility', futility > self.p.futility_exit)) if hit]
+         else:
+             # Currently patrolling: use the TIGHT entry thresholds.
+             in_patrol = (not self.enemy_active or
+@@ -564,7 +574,13 @@
+                     self._confirm_ticks_elapsed = 0
+                     self._confirmed = False
+                     Neutralization_Behaviour.reset_pre_attack()
+-                    self.get_logger().info('Disengaged — back on patrol')
++                    # CHANGE 2026-09-22 (Phase 3, approved by user): cause and
++                    # the values behind it appended; the prefix is unchanged so
++                    # existing log parsers still match.
++                    self.get_logger().info(
++                        f'Disengaged — back on patrol | cause={",".join(_exit_causes)} '
++                        f'risk_trail={risk_trail:.3f} futility={futility:.3f} '
++                        f'out_of_range={disengage_count}/{self.p.NUM_DRONES}')
+                 vel_cmds = patrol_behaviour.execute_patrol(
+                     dpos_2d, self.current_wp_idx, self.p)
+                 _roles_log    = None  # all TRANSIT during patrol
+@@ -574,9 +590,14 @@
+                     self._engaging = True
+                     Neutralization_Behaviour._pre_attack_wp  = self.current_wp_idx
+                     Neutralization_Behaviour._pre_attack_pos = dpos_2d.copy()
++                    # CHANGE 2026-09-22 (Phase 3, approved by user): entry-side
++                    # values appended (prefix unchanged), so each engagement's
++                    # margin to the entry thresholds is on record.
+                     self.get_logger().info(
+                         f'Engaging enemy at ENU '
+-                        f'({self.epos_2d[0]:.1f}, {self.epos_2d[1]:.1f})')
++                        f'({self.epos_2d[0]:.1f}, {self.epos_2d[1]:.1f}) | '
++                        f'risk_trail={risk_trail:.3f} futility={futility:.3f} '
++                        f'in_range={engage_count}/{self.p.NUM_DRONES}')
+                 vel_cmds, _roles_log, _sub_roles_log = \
+                     Neutralization_Behaviour.execute_neutralization(
+                         dpos_2d, dvel_2d,

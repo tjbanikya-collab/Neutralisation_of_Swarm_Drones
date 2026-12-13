@@ -1,0 +1,7 @@
+[15:12:16] campaign f19_check: 1 trials, 0 already final, 1 to run on 1 stacks (stagger 20 s, vehicle budget 24)
+[15:12:16] start  slot 1  n5_b090  (attempt 1)
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[15:14:48] end    slot 1  n5_b090  OK  (151.3 s)
+trial                                    status       try  engage   kill kill d   rng   brg aspect min sep   wall
+n5_b090                                  OK             1    22.7 - -    85   120     24    1.20    151
