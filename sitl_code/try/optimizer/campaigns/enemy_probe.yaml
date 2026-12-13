@@ -1,7 +1,0 @@
-name: enemy_probe
-stacks: 4
-defaults: {n: 5, duration: 90, stop_on_kill: 5}
-matrix:
-  scenario: [ring110_b090]
-  seed: [1]
-  enemy: [1, 2, 3, 4]

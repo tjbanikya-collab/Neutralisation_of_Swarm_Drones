@@ -1,93 +1,0 @@
-==============================================================
- trial      : repeat_1
- drones     : 5 swarm + 1 enemy (px4_5) = 6 vehicles
- duration   : 90s
- world      : default (headless, server-only)
- ROS domain : 0
- config     : built-in defaults
- logs       : /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/repeat_1
-==============================================================
-
-[1/4] micro-XRCE-DDS agent
-  started xrce-agent             pid=30155   log=xrce_agent.log
-
-[2/4] PX4 SITL x 6 (+ headless gazebo)
-  started px4_0                  pid=30164   log=px4_0.log
-  ready   gazebo world           (1s)
-  started px4_1                  pid=30388   log=px4_1.log
-  started px4_2                  pid=30593   log=px4_2.log
-  started px4_3                  pid=30968   log=px4_3.log
-  started px4_4                  pid=31181   log=px4_4.log
-  started px4_5(enemy)           pid=31560   log=px4_5.log
-
-  configuring vehicles for headless arming (NAV_DLL_ACT=0)
-    px4_0 NAV_DLL_ACT=0
-    px4_1 NAV_DLL_ACT=0
-    px4_2 NAV_DLL_ACT=0
-    px4_3 NAV_DLL_ACT=0
-    px4_4 NAV_DLL_ACT=0
-    px4_5 NAV_DLL_ACT=0
-  ready   px4_0 telemetry        (0s)
-  ready   px4_5 telemetry        (9s)
-
-[3/4] verifying telemetry actually flows
-  ready   px4_0 publishing real samples
-
-  settling for 8s before starting control nodes
-
-[4/4] control nodes
-  started recorder               pid=33191   log=recorder.log
-  started swarm-node             pid=33193   log=swarm_node.log
-  started enemy-node             pid=33195   log=enemy_node.log
-
--- running for 90s --
-  5s / 90s  10s / 90s  15s / 90s  20s / 90s  25s / 90s  30s / 90s  35s / 90s  40s / 90s  45s / 90s  50s / 90s  55s / 90s  60s / 90s  65s / 90s  70s / 90s  75s / 90s  80s / 90s  85s / 90s  90s / 90s
-
--- teardown --
-  TERM cpu-sampler (pgid 33198)
-  TERM gz-stats (pgid 33197)
-  TERM enemy-node (pgid 33195)
-  TERM swarm-node (pgid 33193)
-  TERM recorder (pgid 33191)
-  TERM px4_5(enemy) (pgid 31560)
-  TERM px4_4 (pgid 31181)
-  TERM px4_3 (pgid 30968)
-  TERM px4_2 (pgid 30593)
-  TERM px4_1 (pgid 30388)
-  TERM px4_0 (pgid 30164)
-  TERM xrce-agent (pgid 30155)
-[1]   Terminated              "$@" > "$log" 2>&1 < /dev/null
-[11]-  Terminated              ( for _ in $(seq 1 6);
-do
-    sleep $(( DURATION / 6 > 0 ? DURATION / 6 : 1 )); gz topic -e -t /world/"$WORLD"/stats -n 1 2> /dev/null | tr '\n' ' ' | sed 's/  */ /g'; echo;
-done ) > "$OUTDIR/gz_stats.txt" 2>&1
-[12]+  Terminated              ( while true; do
-    date +%s; top -b -n1 -w 200 | sed -n '8,24p'; sleep 2;
-done ) > "$OUTDIR/cpu.log" 2>&1
--- logs in /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/repeat_1 --
-
-=============================== SUMMARY ===============================
--- swarm node --
-[INFO] [1789984265.366874731] [swarm_node]: Swarm node up | N=5 | config: built-in defaults
-[INFO] [1789984265.467993391] [swarm_node]: GPS-IMU init | swarm ENU centre (-1.0, -0.5) | starting at WP 4
-  WP advances     : 5
-  engagements     : 6
-  disengagements  : 5
-  neutralizations : 0
-  last timing     :
-     [INFO] [1789984345.370185830] [swarm_node]: [TIMING] N=5 loop ms mean=3.20 p95=5.19 max=6.62 budget=100 overruns=0 arm_cmds=50 rejected_samples=0
-  loop overruns   : 0
-  errors          : 0   (+2 expected shutdown exception)
-  stale-position  : 0
--- vehicles --
-  px4_0    ok             accel_timeouts=0 gcs_fail=0
-  px4_1    ok             accel_timeouts=0 gcs_fail=0
-  px4_2    ok             accel_timeouts=0 gcs_fail=0
-  px4_3    ok             accel_timeouts=0 gcs_fail=0
-  px4_4    ok             accel_timeouts=0 gcs_fail=0
-  px4_5    ok             accel_timeouts=0 gcs_fail=0
--- enemy node --
-[INFO] [1789984265.256057923] [enemy_node]: [Enemy] N=5 swarm drones, self=px4_5 | config: built-in defaults
-  [INFO] [1789984350.261448476] [enemy_node]: [Enemy] mode=WANDER | ENU pos=(23.9, 126.6) | target=(24.6, -32.7) | vel_enu=(0.01, -3.00) | swarm_c=(39.1, 37.8)
-=======================================================================
-full logs: /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/repeat_1

@@ -1,9 +1,0 @@
-source     : /home/tanjoy/Algorithm/sitl_code/try/optimizer/runs/campaigns/opt/n3/n3_joint_c1_yaw_ba3f2bb02b/4ae52af58f_n3_ring110_b270_s1_e2/a1/swarm_config.yaml
-num_drones : 3  (+1 enemy = 4 vehicles)
-spawns     :
-   px4_0: E=    5.00  N=    0.00
-   px4_1: E=   -2.50  N=    4.33
-   px4_2: E=   -2.50  N=   -4.33
-   px4_3: E= -111.00  N=   -0.50 [enemy]
-frozen     : {'v_max': 10.0, 'rho_kill': 2.5, 'DT': 0.1, 'enemy_v_max': 10.0, 'enemy_rho_det': 15.0}
-enemy_seed: 1

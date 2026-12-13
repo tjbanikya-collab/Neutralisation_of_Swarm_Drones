@@ -1,9 +1,0 @@
-digraph G {
-  rankdir=LR; nodesep=0.25; ranksep=0.35;
-  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, color="#8a8984", fillcolor="#f4f3ef", margin="0.14,0.06"];
-  edge [color="#52514e", arrowsize=0.7];
-  d [label="defaults"];
-  y [label="tune yaw"]; h [label="tune hysteresis"]; g [label="tune guidance"]; t [label="tune transition"]; w [label="tune switching"];
-  m [label="combine the 5 winners\n→ evaluate once", fillcolor="#fbe3d9", color="#eb6834"];
-  d->y; d->h; d->g; d->t; d->w; y->m; h->m; g->m; t->m; w->m;
-}

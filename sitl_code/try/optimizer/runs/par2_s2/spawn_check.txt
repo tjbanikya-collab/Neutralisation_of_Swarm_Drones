@@ -1,8 +1,0 @@
-  vehicle         table E,N       gazebo E,N  error
-  px4_0      -5.00,  -2.50    -2.50,  -5.00   3.54 m   <-- MISMATCH
-  px4_1       0.00,  -2.50    -2.50,  -0.00   3.54 m   <-- MISMATCH
-  px4_2       5.00,  -2.50    -2.50,   5.00  10.61 m   <-- MISMATCH
-  px4_3      -5.00,   2.50     2.50,  -5.00  10.61 m   <-- MISMATCH
-  px4_4       0.00,   2.50     2.50,  -0.00   3.54 m   <-- MISMATCH
-  px4_5     100.00, 100.00   100.00, 100.00   0.00 m
-spawn check FAILED: 5 vehicle(s) are not where the nodes think they are (tol 0.5 m). Every world-frame result from this trial would be wrong.
