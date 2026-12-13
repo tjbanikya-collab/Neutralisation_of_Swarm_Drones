@@ -1,29 +1,20 @@
-# Build and compiled outputs
-build/
-devel/
-install/
-*.o
-*.so
-*.a
-*.bin
-*.elf
-
-# Logs, bags, telemetry, and simulation recordings
-logs/
-*.log
-*.tlog
-*.ulg
-*.bag
-*.db3
-*.csv
-*.mp4
-
-# Python / virtual environments / caches
 __pycache__/
-*.pyc
-venv/
-.venv/
-env/
-
-# Old backups
-*_backup_*/
+*.py[cod]
+*$py.class
+build/
+install/
+log/
+logs/
+runs/
+results/
+campaigns/
+sandbox/
+*.npz
+*.bag
+*.csv
+*.log
+*.rviz~
+.DS_Store
+*.pdf
+c_config/
+git token
